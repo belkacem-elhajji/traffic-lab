@@ -1,0 +1,1 @@
+<configuration><input><net-file value="light-fixed30.net.xml" /><route-files value="light-3000.rou.xml" /></input><time><end value="1596" /></time><processing><time-to-teleport value="-1" /></processing><random_number><seed value="13000" /></random_number></configuration>

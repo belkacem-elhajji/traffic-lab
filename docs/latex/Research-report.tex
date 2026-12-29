@@ -1,0 +1,973 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,graphicx,tikz}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage[hidelinks,pdfauthor={Traffic Lab},pdftitle={Double DQN and Max Pressure on a two-intersection corridor}]{hyperref}
+\definecolor{accent}{RGB}{27,67,86}
+\definecolor{grey}{gray}{.34}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\linespread{1.06}
+\raggedbottom
+\emergencystretch=1.5em
+\makeatletter
+\newcommand{\runningtitle}{Study overview}
+\def\ps@paper{\def\@oddhead{\vbox{\hbox to\textwidth{\small\textcolor{accent}{\textsc{Traffic signal control}}\hfil\itshape\runningtitle}\vskip4pt\hrule height .35pt}}\def\@oddfoot{\small\textcolor{grey}{Traffic Lab}\hfil\thepage}}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.2ex plus -.2ex}{.9ex}{\Large\bfseries\color{accent}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{.5ex}{\normalsize\bfseries}}
+\long\def\@makecaption#1#2{\vskip 6pt{\small\noindent\textbf{#1.}\enspace #2\par}\vskip 4pt}
+\makeatother
+\pagestyle{paper}
+\newcommand{\toprule}{\noalign{\hrule height .8pt\vskip 3pt}}
+\newcommand{\midrule}{\noalign{\vskip 3pt\hrule height .35pt\vskip 3pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 3pt\hrule height .8pt}}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\fig}[1]{\refstepcounter{figure}\par\smallskip{\small\noindent\textcolor{accent}{\textbf{Figure \thefigure.}}\enspace #1\par}\medskip}
+\newcommand{\tabcap}[1]{\refstepcounter{table}\par\medskip{\small\noindent\textcolor{accent}{\textbf{Table \thetable.}}\enspace #1\par}\smallskip}
+\newcommand{\phase}[2]{\noindent{\small\itshape Phases #1.\enspace #2}\par\medskip}
+\begin{document}
+\phantomsection\label{pg1}\thispagestyle{plain}
+\begin{center}
+{\fontsize{22}{26}\selectfont\bfseries Double DQN and Max Pressure\\on a two-intersection corridor\par}
+\vspace{7pt}
+{\large Delay, queue spillback and secondary-road service in SUMO\par}
+\vspace{13pt}
+{\large Traffic Lab\par}
+\end{center}
+\vspace{6pt}
+\begin{list}{}{\leftmargin=5mm\rightmargin=5mm}
+\item\small\noindent\textbf{Abstract.}
+Max Pressure achieved lower mean delay than each of three learned controllers in light and directional traffic. Fixed 42-second timing had the lowest mean during surges. The comparison used 24 unseen demand traces and five training seeds per learned design. Of 480 simulations, 479 finished. One pressure-guided agent left 579 vehicles unfinished.
+
+Agent B, the learned controller chosen before testing, incurred 191.6 seconds more delay per vehicle than Max Pressure on seven shared directional traces (95\% interval 134.9 to 253.0). Waiting to enter the network accounted for 152.9 seconds of that gap. During surges, B saved 28.3 seconds on average, with an interval spanning both gains and losses. B also missed the study's secondary-road service criterion.
+\end{list}
+\section{Where does the delay occur?}
+A full approach can prevent a new vehicle from entering the simulation. Until a space opens, that vehicle adds nothing to the queue visible to a roadside detector. Its driver is already waiting. Counting this time changes how we interpret the two signals in Figure~1.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[line width=4pt,black!15] (-5.8,0)--(5.8,0);
+\foreach \x/\top/\bot/\j in {-2.25/2/3/1,2.25/4/5/2}{
+\draw[line width=4pt,black!15] (\x,1.15)--(\x,-1.15);
+\draw[->,thick] (\x,1.15)--(\x,.33);
+\draw[->,thick] (\x,-1.15)--(\x,-.33);
+\node[above] at (\x,1.15) {$-\mathrm{E}\top$};
+\node[below] at (\x,-1.15) {$-\mathrm{E}\bot$};
+\node[draw,fill=white,inner sep=3pt,thick] at (\x,0) {J\j};}
+\draw[->,thick] (-5.8,0)--(-2.66,0);
+\draw[->,thick] (5.8,0)--(2.66,0);
+\draw[<->,thick] (-1.84,0)--(1.84,0);
+\node[above] at (0,0) {300 m};
+\node[left] at (-5.8,0) {E0};
+\node[right] at (5.8,0) {$-$E6};
+\end{tikzpicture}
+\end{center}
+\fig{The two signalized junctions. Arrows mark incoming traffic and the two-way link. E0 and $-$E6 feed the corridor from its ends. The other four origins feed the secondary roads. Each trip is classified by its entry road.}
+\noindent We measured each trip from its scheduled departure. We required lower network delay and no increase in mean or 95th-percentile delay on any side road. A second pressure controller used the same four green extensions as the learned agents, allowing a comparison under the same decision schedule.
+
+\newpage
+\renewcommand{\runningtitle}{Study overview}\phantomsection\label{pg2}
+\section*{Contents}
+\newcommand{\grouphead}[1]{\par\bigskip\noindent\textcolor{accent}{\textbf{#1}}\par\smallskip}
+\newcommand{\entryline}[2]{\vspace{2pt}\noindent\hyperref[#1]{#2\hfill\pageref*{#1}}\par}
+\grouphead{Test results}
+\entryline{pg1}{The corridor and the research question}
+\entryline{pg19}{Demand, signal timing and controller definitions}
+\entryline{pg20}{All eight controllers on held-out traffic}
+\entryline{pg21}{Entry delay and the six origin roads}
+\entryline{pg22}{Paired comparisons and uncertainty}
+\entryline{sensitivity}{Sensitivity to individual traces and unfinished trips}
+
+\grouphead{Development experiments}
+\entryline{pg3}{Original implementation and recovered results}
+\entryline{pg4}{Detector counts, phase timing and the evaluation horizon}
+\entryline{pg5}{First training runs and multi-step returns}
+\entryline{pg7}{When the agents learned to hold green}
+\entryline{pg9}{Replay balance and the cost of switching}
+\entryline{pg11}{Gridlock, warning rules and controlled interventions}
+\entryline{pg13}{How long to extend green}
+\entryline{pg14}{Shared control and the choice of Agent B}
+\entryline{pg15}{Junction substitutions and secondary-road costs}
+\entryline{pg17}{Arrival estimates and pressure-guided learning}
+
+\grouphead{Simulation evidence and conclusions}
+\entryline{pg23}{SUMO screenshots of normal traffic, congestion and gridlock}
+\entryline{pg26}{Interpretation, limitations and references}
+\entryline{pg27}{Reproducing the comparisons}
+
+\bigskip
+\noindent\textbf{Reading the results.} The test compares frozen controllers on identical demand. Earlier experiments used different validation samples to diagnose specific failures. Only compare numbers across tables when the traces, decision rules and scoring windows match. Phase numbers refer to the experiment records in the repository.
+\newpage
+\renewcommand{\runningtitle}{Held-out evaluation}\phantomsection\label{pg19}
+\section{Test design and controller definitions}
+\noindent{\small\itshape Phase 50. Locked test panel and primary comparison}\par\medskip
+\subsection{Demand and signal timing}
+The simulation used Eclipse SUMO 1.22.0 and its TraCI interface \cite{sumo}. Each origin independently generated at most one trip per second for 1,500 seconds. Each request selected one of five allowed routes uniformly. A common route file and simulator seed exposed every controller to the same requests. The simulation started empty, with no warm-up, and continued until all trips finished or the clock reached 6,000 seconds.
+\tabcap{Probability of a request in a one-second interval. The last column gives the range of scheduled vehicles across the eight traces in each regime.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccr@{}}
+\toprule
+Regime & E0 & $-$E6 & Each side road & Vehicles\\\midrule
+Light & .040 & .040 & .040 & 338--378\\
+Directional & .340 & .110 & .045 & 892--957\\
+Surge, off peak & .060 & .060 & .060 & \\
+Surge, 375--1,124 s & .260 & .260 & .260 & 1,378--1,480\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+Both junctions alternated between the two road axes. Green lasted 30 to 60 seconds, with a three-second yellow at every change. The two fixed controllers used 30 or 42 seconds of green. The actuated controller switched when the red approaches had a queue and the green approaches were empty.
+
+\subsection{Pressure and learned controllers}
+For an incoming lane $i$, let $q_i$ denote the number of halted vehicles and $D_i$ the set of downstream lanes. Our implementation of pressure control \cite{pressure} uses equal turning weights. It scores each phase $h$ by
+\[
+ P_h=\sum_{i\in h}\left(q_i-\frac{1}{|D_i|}\sum_{j\in D_i}q_j\right).
+\]
+After the minimum green, Max Pressure checks the opposing score every second and switches if that score is higher. The matched pressure rule makes one decision at 30 seconds, using the same four extensions as the learned agents. It switches for a negative current-minus-opposing pressure gap and otherwise adds 5, 10 or 15 seconds as the gap increases.
+
+Both junctions share a dueling Double DQN. The online network selects the next action and the target network evaluates it \cite{ddqn}. Agent B uses 32 inputs and a cost based on outstanding trips and local stops. It scales the discounted cost of each interval to the equivalent of 33 seconds to reduce bias toward shorter decisions.
+
+The approach encoder uses 74 inputs, including arrival estimates and entry queues, and penalizes persistent queues. The hybrid adds a pressure preference to Agent B's action values. Each five-second step away from the preferred action costs 0.10 in the action score. The learned network can override this preference.
+
+\subsection{Training and test isolation}
+Each design used five independent initializations and 30 training episodes per seed. The networks received 1,920 optimizer updates each. We froze episode 30, disabled exploration and applied all 15 models and five rule controllers to each of the 24 test traces. No test outcome informed checkpoint selection.
+\newpage
+\renewcommand{\runningtitle}{Held-out evaluation}\phantomsection\label{pg20}
+\section{Held-out network performance}
+One run reached the 6,000-second cap. On directional trace 3001, hybrid seed 37 left 579 vehicles unfinished, including 393 waiting to enter. The other 479 runs cleared all scheduled trips. SUMO recorded no collisions or teleports.
+
+For a completed trip $i$, delay is $d_i=(e_i-s_i)+\ell_i$, where $s_i$ is scheduled departure, $e_i$ is actual entry and $\ell_i$ is SUMO time loss after entry. We first average over vehicles within a run, then weight traces and training seeds equally. To avoid comparing different traffic samples, Table~\ref{tab:overall} excludes trace 3001 from every directional delay estimate.
+\tabcap{Mean delay per scheduled vehicle, in seconds. Bold entries mark the lowest observed mean in each column. The failure count uses the full test panel.}\label{tab:overall}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Controller & Light & Directional & Surge & Failures\\\midrule
+Fixed 30 s & 30.24 & 687.57 & 1,040.05 & 0/24\\
+Fixed 42 s & 36.05 & 739.46 & \textbf{1,019.22} & 0/24\\
+Actuated & 34.49 & 601.93 & 1,098.36 & 0/24\\
+Max Pressure & \textbf{29.54} & \textbf{449.95} & 1,071.79 & 0/24\\
+Matched pressure & 29.96 & 534.38 & 1,054.79 & 0/24\\\midrule
+Agent B & 35.56 & 641.59 & 1,043.53 & 0/120\\
+Approach encoder & 36.28 & 748.50 & 1,090.48 & 0/120\\
+Hybrid & 36.07 & 745.26 & 1,065.40 & 1/120\\
+\bottomrule
+\end{tabular*}
+
+\subsection{How consistent was the difference?}
+Agent B had the lowest mean among learned designs in each regime. After averaging over seeds, B lost to Max Pressure on every light and directional trace. During surges, the largest gain for B was 197 seconds per vehicle on trace 3014.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \offset/\lab/\start/\span/\lo/\mu/\hi/\points in {
+0/Light/0/10/3.45/6.02/8.26/{1.47,6.49,7.88,6.01,5.28,8.87,5.66,6.49},
+5.2/Directional/100/180/134.89/191.64/253.02/{207.17,192.02,196.58,172.32,153.94,198.54,195.42,232.66},
+10.4/Surge/-200/300/-96.81/-28.26/30.31/{-62.66,-19.69,-44,35.49,-197.14,10.16,34.60,17.18}}{
+\begin{scope}[xshift=\offset cm]
+\node at (2,2.7) {\lab};
+\draw[grey] (0,0)--(4,0);
+\foreach \t in {0,2,4}{
+\draw (\t,0)--(\t,-.08);
+\pgfmathtruncatemacro{\tick}{\start+\t*\span/4}
+\node[below,font=\footnotesize] at (\t,-.08) {\tick};}
+\ifnum\start<0 \draw[dashed,black!55] ({-4*\start/\span},0)--++(0,2.35);\fi
+\foreach \x [count=\n] in \points{
+\draw[black!75] ({4*(\x-\start)/\span},{.04+.21*\n}) circle (1.7pt);}
+\draw[accent,very thick] ({4*(\lo-\start)/\span},2.12)--({4*(\hi-\start)/\span},2.12);
+\fill[accent] ({4*(\mu-\start)/\span},2.12) circle (2.5pt);
+\end{scope}}
+\node at (7.2,-.8) {Mean delay difference (s), Agent B minus Max Pressure};
+\end{tikzpicture}
+\end{center}
+\fig{Filled points show the mean on shared completions and lines show paired 95\% intervals. Open points show all eight trace differences, each averaged over five seeds. Traces run from earliest at the bottom to latest at the top. Horizontal scales differ. Positive values favor Max Pressure.}
+\noindent The directional difference was $+191.64$ s (95\% interval $134.89$ to $253.02$). Including trace 3001, which both primary controllers finished, increased the gap to $193.58$ s. The light-traffic gap was $+6.02$ s ($3.45$ to $8.26$). The surge estimate of $-28.26$ s ($-96.81$ to $30.31$) is compatible with either controller having lower mean delay.
+\newpage
+\renewcommand{\runningtitle}{Held-out evaluation}\phantomsection\label{pg21}
+\section{Entry delay and service by road}
+\subsection{Where directional traffic lost time}
+Most of the gap between the two primary controllers accumulated before vehicles entered the network. On the seven shared directional traces, vehicles waited an average of 383.11 seconds to enter under Agent B and 230.24 seconds under Max Pressure. The difference of 152.87 seconds accounts for about 80\% of the 191.64-second delay gap. An evaluation limited to vehicles already on the road would miss this cost.
+\begin{center}
+\begin{tikzpicture}[x=.017cm,y=.75cm,font=\small]
+\foreach \y/\lab/\a/\b/\n/\m in {2/Agent B/383.11/641.59/383/258,1/Max Pressure/230.24/449.95/230/220}{
+\node[left] at (-6,\y) {\lab};
+\fill[accent] (0,\y-.27) rectangle (\a,\y+.27);
+\fill[black!15] (\a,\y-.27) rectangle (\b,\y+.27);
+\node[white] at ({\a/2},\y) {\n};
+\node at ({(\a+\b)/2},\y) {\m};}
+\fill[accent] (0,.06) rectangle (14,.34);
+\node[right] at (18,.2) {Waiting for entry};
+\fill[black!15] (310,.06) rectangle (324,.34);
+\node[right] at (328,.2) {Time loss after entry};
+\end{tikzpicture}
+\end{center}
+\fig{Mean components of directional delay, in seconds per scheduled vehicle. Labels show the nearest second.}
+\subsection{Distribution across origins}
+During directional demand, Max Pressure's largest gains were at the two ends of the corridor. The mean advantage exceeded four minutes at each end. At J1, Agent B reduced the observed means on both secondary roads. At J2, it increased both. All four intervals for the mean differences include zero.
+\tabcap{Agent B minus Max Pressure, in seconds. Each pair reports the difference in mean delay and in the per-run 95th percentile. A positive value means Agent B imposed more delay.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Light} & \multicolumn{2}{c}{Directional} & \multicolumn{2}{c}{Surge}\\
+Origin & Mean & 95th & Mean & 95th & Mean & 95th\\\midrule
+E0 & $+3.0$ & $+3.3$ & $+254.5$ & $+443.7$ & $+37.1$ & $+60.7$\\
+$-$E6 & $+4.2$ & $+12.6$ & $+288.3$ & $+443.0$ & $+74.5$ & $+65.3$\\\midrule
+$-$E2 & $+8.9$ & $+19.5$ & $-14.8$ & $-37.1$ & $-4.1$ & $-59.8$\\
+$-$E3 & $+6.7$ & $+14.8$ & $-1.3$ & $+10.5$ & $-48.9$ & $-125.8$\\
+$-$E4 & $+6.1$ & $+15.6$ & $+10.8$ & $+78.9$ & $+2.9$ & $-53.0$\\
+$-$E5 & $+7.3$ & $+17.9$ & $+41.3$ & $+220.2$ & $-237.9$ & $-272.0$\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The distinction between the mean and the upper tail matters. On $-$E3, for example, the directional mean fell by 1.3 seconds while the 95th percentile rose by 10.5 seconds. The study specified that neither measure should rise on a secondary road. Agent B failed that criterion. The measurements describe complete trips by origin, so they cannot identify the particular signal that caused a delay.
+
+During surges, the largest observed benefit from Agent B occurred on $-$E5, where average delay fell by 237.9 seconds. At the opposite end of the network, trips from $-$E6 took 74.5 seconds longer on average. These differences explain why a network-wide mean alone gives an incomplete picture of service.
+\newpage
+\renewcommand{\runningtitle}{Held-out evaluation}\phantomsection\label{pg22}
+\subsection*{Where did Agent B gain or lose time?}
+Each point estimates Agent B's mean delay minus the named comparator's delay in seconds per scheduled vehicle. Points left of zero favor B. Horizontal lines show paired 95\% bootstrap intervals. The vertical line in each panel marks equal delay.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.78cm]
+\node[above] at (0.00000,7.55) {\textbf{Light}};
+\draw[grey] (0.00000,.55)--(0.00000,7.5);
+\draw[grey!40] (-1.38000,.55)--(1.38000,.55);
+\node[below] at (-1.38,.55) {$-10$};
+\node[below] at (0.00,.55) {$0$};
+\node[below] at (1.38,.55) {$10$};
+\node[left] at (-1.38000,7) {Fixed 30};
+\draw[accent,thick] (0.43289,7)--(1.02163,7);
+\fill[accent] (0.73356,7) circle (2.1pt);
+\node[left] at (-1.38000,6) {Fixed 42};
+\draw[accent,thick] (-0.40244,6)--(0.22071,6);
+\fill[accent] (-0.06796,6) circle (2.1pt);
+\node[left] at (-1.38000,5) {Actuated};
+\draw[accent,thick] (-0.22373,5)--(0.52198,5);
+\fill[accent] (0.14809,5) circle (2.1pt);
+\node[left] at (-1.38000,4) {Max Pressure};
+\draw[accent,thick] (0.47662,4)--(1.14014,4);
+\fill[accent] (0.83067,4) circle (2.1pt);
+\node[left] at (-1.38000,3) {Matched pressure};
+\draw[accent,thick] (0.44393,3)--(1.05786,3);
+\fill[accent] (0.77185,3) circle (2.1pt);
+\node[left] at (-1.38000,2) {Approach encoder};
+\draw[accent,thick] (-0.33577,2)--(0.10229,2);
+\fill[accent] (-0.09988,2) circle (2.1pt);
+\node[left] at (-1.38000,1) {Hybrid};
+\draw[accent,thick] (-0.55260,1)--(0.30869,1);
+\fill[accent] (-0.07107,1) circle (2.1pt);
+\node[above] at (3.83000,7.55) {\textbf{Directional}};
+\draw[grey] (3.83000,.55)--(3.83000,7.5);
+\draw[grey!40] (2.45000,.55)--(5.21000,.55);
+\node[below] at (2.45,.55) {$-300$};
+\node[below] at (3.83,.55) {$0$};
+\node[below] at (5.21,.55) {$300$};
+\draw[accent,thick] (3.34183,7)--(3.89658,7);
+\fill[accent] (3.61843,7) circle (2.1pt);
+\draw[accent,thick] (3.11654,6)--(3.65750,6);
+\fill[accent] (3.37977,6) circle (2.1pt);
+\draw[accent,thick] (3.70632,5)--(4.33629,5);
+\fill[accent] (4.01242,5) circle (2.1pt);
+\draw[accent,thick] (4.45048,4)--(4.99386,4);
+\fill[accent] (4.71156,4) circle (2.1pt);
+\draw[accent,thick] (4.05063,3)--(4.60082,3);
+\fill[accent] (4.32318,3) circle (2.1pt);
+\draw[accent,thick] (2.90514,2)--(3.80137,2);
+\fill[accent] (3.33820,2) circle (2.1pt);
+\draw[accent,thick] (2.96664,1)--(3.71693,1);
+\fill[accent] (3.35304,1) circle (2.1pt);
+\node[above] at (7.66000,7.55) {\textbf{Surge}};
+\draw[grey] (7.66000,.55)--(7.66000,7.5);
+\draw[grey!40] (6.28000,.55)--(9.04000,.55);
+\node[below] at (6.28,.55) {$-150$};
+\node[below] at (7.66,.55) {$0$};
+\node[below] at (9.04,.55) {$150$};
+\draw[accent,thick] (7.24876,7)--(8.13230,7);
+\fill[accent] (7.69200,7) circle (2.1pt);
+\draw[accent,thick] (7.51570,6)--(8.27393,6);
+\fill[accent] (7.88356,6) circle (2.1pt);
+\draw[accent,thick] (6.48312,5)--(7.70045,5);
+\fill[accent] (7.15552,5) circle (2.1pt);
+\draw[accent,thick] (6.76938,4)--(7.93885,4);
+\fill[accent] (7.40004,4) circle (2.1pt);
+\draw[accent,thick] (6.85908,3)--(8.17164,3);
+\fill[accent] (7.55641,3) circle (2.1pt);
+\draw[accent,thick] (6.76421,2)--(7.74254,2);
+\fill[accent] (7.22806,2) circle (2.1pt);
+\draw[accent,thick] (7.03538,1)--(7.86122,1);
+\fill[accent] (7.45869,1) circle (2.1pt);
+\end{tikzpicture}
+\end{center}
+\fig{Held-out delay contrasts from the common completion panel. Each column has its own scale. Light and surge use eight traces each, directional uses seven. The last two rows compare learned designs. Intervals describe individual comparisons without a multiple-testing adjustment.}
+
+In directional traffic B improved on both learned variants and fixed 42, yet lost to both pressure controllers. Under surge demand every interval includes zero. A ranking by the point estimates alone would conceal that uncertainty.
+
+\subsection*{Directional delay by entry road}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.021cm,y=.69cm]
+\foreach \x in {-100,0,100,200,300,400}{
+\draw[grey!30] (\x,.5)--(\x,6.5);
+\node[below] at (\x,.5) {$\x$};}
+\draw[grey] (0,.5)--(0,6.5);
+\node[left] at (-100,6) {Main E0};
+\draw[accent,thick] (187.0556,6)--(320.3273,6);
+\fill[accent] (254.5459,6) circle (2.1pt);
+\node[left] at (-100,5) {Main $-$E6};
+\draw[accent,thick] (171.6564,5)--(421.4373,5);
+\fill[accent] (288.3215,5) circle (2.1pt);
+\node[left] at (-100,4) {J1 side $-$E2};
+\draw[accent,thick] (-35.8711,4)--(6.6673,4);
+\fill[accent] (-14.8333,4) circle (2.1pt);
+\node[left] at (-100,3) {J1 side $-$E3};
+\draw[accent,thick] (-14.1977,3)--(11.5808,3);
+\fill[accent] (-1.2978,3) circle (2.1pt);
+\node[left] at (-100,2) {J2 side $-$E4};
+\draw[accent,thick] (-57.6000,2)--(89.9876,2);
+\fill[accent] (10.8490,2) circle (2.1pt);
+\node[left] at (-100,1) {J2 side $-$E5};
+\draw[accent,thick] (-52.8162,1)--(149.2001,1);
+\fill[accent] (41.2521,1) circle (2.1pt);
+\node[below] at (150,-.4) {Agent B minus Max Pressure (s)};
+\end{tikzpicture}
+\end{center}
+\fig{The same paired comparison, grouped by the road where each trip began. Both main-road intervals lie above zero. The four secondary-road intervals span zero.}
+
+The largest estimated disadvantage was on $-$E6, about 288 seconds per vehicle. The wide interval on $-$E5 admits both an improvement and substantial harm. Establishing fair service would require a prespecified tolerance for each road and more independent traces.
+\newpage
+\renewcommand{\runningtitle}{Held-out evaluation}\phantomsection\label{sensitivity}
+\section{How much depends on one trace?}
+\subsection{The surge result varies by demand and training seed}
+Agent B and Max Pressure each had the lower mean delay on four of eight surge traces. The size of the difference varied sharply. On trace 3014 all five versions of B beat pressure. On each of the other seven traces the sign depended on which trained model ran the signal.
+
+\begin{center}
+\begin{tikzpicture}[x=.024cm,y=.56cm,font=\small]
+\foreach \x in {-300,-200,-100,0,100}{
+\draw[grey!25] (\x,.5)--(\x,8.5);
+\node[below] at (\x,.5) {$\x$};}
+\draw[grey] (0,.5)--(0,8.5);
+\node[left] at (-320,9) {Trace};
+\node[right] at (140,9) {Mean (s)};
+\node[above,accent] at (-165,8.6) {Lower delay with B};
+\node[above] at (75,8.6) {Pressure};
+\foreach \y/\id/\avg/\vals in {
+8/3002/-62.7/{-174.4,-58.4,2.7,-127.1,43.9},
+7/3005/-19.7/{96.7,-76.0,-15.6,-35.7,-67.8},
+6/3008/-44.0/{-84.8,-20.8,-132.1,-5.6,23.4},
+5/3011/35.5/{65.5,56.1,-6.3,-33.2,95.4},
+4/3014/-197.1/{-157.2,-35.5,-307.6,-257.0,-228.5},
+3/3017/10.2/{21.3,111.0,-94.2,-29.6,42.3},
+2/3020/34.6/{53.4,25.0,-13.0,-3.9,111.4},
+1/3023/17.2/{118.8,14.4,-55.8,-78.1,86.7}}{
+\node[left] at (-320,\y) {\id};
+\draw[grey!15] (-320,\y)--(135,\y);
+\foreach \v [count=\k] in \vals{
+\draw[grey,fill=white] (\v,{\y+(\k-3)*.10}) circle (1.9pt);}
+\fill[accent] (\avg,\y) circle (2.7pt);
+\node[anchor=east] at (197,\y) {$\avg$};}
+\node[below] at (-90,-.4) {Delay difference per vehicle (s), B minus Max Pressure};
+\end{tikzpicture}
+\end{center}
+\fig{Each open circle represents one training seed against the same rule controller. Filled circles show the five-seed mean. Small vertical offsets separate seeds within each trace.}
+
+The eight-trace estimate was $-28.26$ s. As a sensitivity check, we recomputed the mean eight times, leaving out one trace at a time. The estimates ranged from $-37.37$ to $-4.13$ s. Omitting 3014 gave the smallest advantage. This descriptive check uses the same data as the primary estimate. It provides no independent confirmation.
+
+\subsection{Counting the hybrid's unfinished trips}
+On directional trace 3001, hybrid seed 37 finished only 362 of 941 trips. To include every scheduled vehicle, we also measured elapsed time from scheduled departure to exit or the 6,000 s cutoff, whichever came first. This includes free-flow travel and understates the eventual duration of unfinished trips.
+\tabcap{Directional traffic. Mean elapsed time uses all eight traces. The right column averages each run's 95th percentile of delay on the seven shared completions. Both columns use seconds.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Controller & Elapsed time, capped & 95th percentile of delay\\\midrule
+Max Pressure & 488.15 & 1,374.72\\
+Matched pressure & 571.72 & 1,538.41\\
+Agent B & 681.73 & 1,770.33\\
+Approach encoder & 784.67 & 1,956.38\\
+Hybrid & 844.28 & 2,003.52\\
+\bottomrule
+\end{tabular*}
+\newpage
+\renewcommand{\runningtitle}{Learning and action duration}\phantomsection\label{pg3}
+\section{The original controller and its reported results}
+\phase{1--2}{Recovery of the original implementation and results}
+The original PyCharm project simulated a corridor with two traffic lights. One agent controlled each junction through TraCI. The junctions were coupled by a short two-way link. A decision to discharge traffic from J1 could therefore consume the space needed by J2, even if the decision improved the queue seen by the first agent.
+
+Each controller used four 60-metre detector zones. Its network took 13 inputs and produced two action values. Three hidden layers of 128 units used layer normalization and Leaky ReLU activations. The observation included detector densities, a phase index, stopped fraction, relative speed, elapsed episode time, vehicle count and a rolling wait statistic. Three input positions were always zero. The elapsed time feature described the episode, so it could not tell the network how long the current green had been active.
+
+\subsection{What the first evaluation showed}
+The academic report described 100 evaluation episodes per controller and ten-episode moving averages. The following readings come from its discussion. No paired table of individual episodes survived in the project directories.
+\tabcap{Approximate values reported in the original project. The sampling population was vehicles present in the network at observation times.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Snapshot measure & Learned control & Fixed timing\\\midrule
+Current waiting time & 7.5--8.0 s & 3.2 s\\
+Mean speed & 5.0 m/s & 7.4--7.6 m/s\\
+Vehicles present & 24--26 & 15.5\\
+Fraction waiting & 45\% & 24\%\\
+Wait among stopped vehicles, late in trial & 15.0 s & 10.3 s\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The reported reward favored the agents. The traffic measures pointed in the other direction. A larger population might indicate that demand was higher, that traffic cleared more slowly, or both. The learned policy used seeds starting at 1,000. The fixed baseline began at 42 for its first 20 episodes and then sampled seeds randomly. The surviving plots therefore could not separate these explanations.
+
+\subsection{Why the saved networks were not reused}
+The audit checked 116 original files and examined nine saved checkpoints representing four candidate pairs and an additional file. Each compatible network contained 35,842 parameters. The detector ordering could be reconstructed, but the available records did not identify which pair produced the historical charts.
+
+More importantly, the saved policy depended on the old meaning of its two actions. Once switching and green timing changed, the same network output would produce a different physical intervention. We retained the original files as evidence and trained the replacement policies from fresh weights.
+\newpage
+\renewcommand{\runningtitle}{Learning and action duration}\phantomsection\label{pg4}
+\section{Rebuilding the comparison}
+\phase{1--4}{Demand, signal timing and outcome measurement}
+\subsection{A detector could reward a stationary queue}
+The original flow term accumulated vehicle presence on the detector. Suppose five cars remain stopped over the detector for ten samples. The code counts 50 vehicle observations, enough to earn the full $+0.4$ contribution in the submitted implementation. No car has crossed the stop line. A fairness term scaled twice by 0.05 could contribute at most $0.0025$. The flow term alone could therefore outweigh that contribution by a factor of 160.
+
+This is a specific mechanism by which reward and traffic performance could diverge. Its contribution to the historical learning curve cannot be recovered without the original episodes. The replacement evaluator tracked unique scheduled vehicles through entry and arrival, independently of the training reward.
+
+\subsection{A requested action could differ from the displayed signal}
+The old hold action allowed the native timer to progress. A switch request could jump directly between green phases, and an ignored request could still enter replay. In each case the training record could associate a traffic outcome with a misleading action. We introduced a phase clock per junction, logged the legal and applied actions separately, and checked the displayed state after every simulated second.
+\begin{center}
+\begin{tikzpicture}[x=.15cm,y=.73cm,font=\small]
+\draw[->] (0,0)--(70,0);
+\foreach \x/\lab in {0/0,30/30,33/33,63/63} {
+\draw (\x,0)--(\x,-.12);\node[below] at (\x,-.12) {\lab};}
+\fill[accent] (0,.25) rectangle (30,.94);
+\fill[black!28] (30,.25) rectangle (33,.94);
+\fill[accent] (33,.25) rectangle (63,.94);
+\node[white] at (15,.595) {Green on axis 1};
+\node[white] at (48,.595) {Green on axis 2};
+\draw (31.5,1)--(31.5,1.3);\node[above] at (31.5,1.3) {Yellow};
+\node[right] at (70,0) {Time (s)};
+\end{tikzpicture}
+\end{center}
+\fig{Earliest legal change of direction. Switching at second 30 commits the controller through second 63 before it can choose again. A green cannot exceed 60 seconds.}
+\subsection{Choosing the evaluation horizon}
+Two runs of the surviving fixed-time example reproduced the same 322 trip records. At second 1,500 only 303 vehicles had arrived. The last arrived at second 1,599. Mean trip delay was 32.08 seconds and the 95th percentile was 74.85 seconds. The original fixed-program value of about 3.2 seconds measured a different quantity, current wait among vehicles present.
+
+The first paired pilot then exposed a larger problem. At second 2,100 all 24 directional and surge runs still had outstanding vehicles. Extending the cap to 6,000 seconds allowed all 36 pilot runs to finish by second 4,059. Their queue and signal histories matched the original runs up to the earlier cutoff. We chose the longer cap during development and fixed it before final testing.
+\newpage
+\renewcommand{\runningtitle}{Learning and action duration}\phantomsection\label{pg5}
+\section{Why the first agents held green}
+\phase{4--7}{Independent agents and the preference for holding green}
+The original training code already used the defining Double DQN update. The online network selected the next action and the target network valued it. We kept that separation and changed the decisions presented to the learner. Each junction received its own network with 15 inputs, two 128-unit ReLU layers and two outputs. The inputs combined three measurements per approach with phase indicators and green age.
+
+Both agents received the same per-second reward, $r_t=-(H_t+P_t)/100$, where $H_t$ counts halted vehicles on the eight approaches and $P_t$ counts scheduled vehicles still outside the network. A vehicle waiting for ten seconds now contributed ten seconds of cost. The reward still omitted delay from vehicles moving below free speed.
+
+\subsection{Why the return depended on action duration}
+At a free decision, holding typically led to another choice one second later. Switching required three seconds of yellow and 30 seconds of mandatory green. For elapsed duration $d$, the target for a nonterminal transition was
+\[
+ y_t=\sum_{k=0}^{d-1}\gamma^k r_{t+k}
+      +\gamma^d Q_{\bar\theta}\!\left(s_{t+d},
+       \arg\max_{a'}Q_\theta(s_{t+d},a')\right).
+\]
+The final term vanishes at completion. The timing is correct, but the one-second hold depends much more heavily on a learned estimate of the future. If the network underestimates future costs, the switch displays costs that remain hidden in the hold estimate.
+
+\subsection{The first five seeds}
+On four light validation traces the first five learned pairs averaged 45.40 seconds of delay, compared with 36.65 for fixed 42 and 30.35 for Max Pressure. On directional trace 2007 one pair left 447 vehicles unfinished. We next varied how often the target network copied the online weights. The training and validation demands were common across the two schedules.
+\tabcap{Phase 6. Delay in seconds per vehicle. An incomplete regime has no full-panel delay score. The last column counts finished validation runs.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Copy interval & Light & Directional & Surge & Finished\\\midrule
+250 updates & 45.49 & Incomplete & 1,149.17 & 58/60\\
+1,000 updates & 46.89 & 776.53 & 1,452.04 & 60/60\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The slower copy schedule cleared every run but added 303 seconds of mean surge delay. Both schedules extended more than 95\% of completed heavy-traffic greens to the 60-second limit. We therefore investigated what the networks expected to happen after a switch.
+\newpage
+\renewcommand{\runningtitle}{Learning and action duration}\phantomsection\label{pg6}
+\section{How far ahead should the agent look?}
+\phase{7--10}{Matched decisions, multi-step returns and exploration}
+We replayed the same demand up to a legal decision where the frozen controller chose to hold despite at least five more halted vehicles on red than on green. One branch kept that decision. The other switched once and then restored the original policy. This design changed a single action while preserving the previous traffic history.
+\tabcap{Phase 7. Counts of selected decisions favoring a switch. Each regime contributed 40 pairs. The last column uses only pairs in which both branches finished.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Demand & Predicted & 33 s cost & 120 s cost & 600 s cost & Trip delay\\\midrule
+Light & 4 & 34 & 24 & 21 & 17/40\\
+Directional & 0 & 40 & 40 & 38 & 28/38\\
+Surge & 0 & 38 & 37 & 38 & 22/40\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+In 77 of 80 directional and surge cases, switching improved the measured 120-second return. The one-decision target favored holding in every one of those 80 states. A longer observation window could expose more of the cost before asking the network to estimate the remainder. The trip-delay column also shows that optimizing a short queue cost would still leave many decisions unresolved.
+
+\subsection{A better delay score could hide a timer}
+Phase 8 accumulated rewards until the first legal decision at least 120 seconds later. Both training schedules cleared all validation runs. Yet five of ten agent pairs switched at every legal opportunity. Fixed 30 reproduced the exact phase and queue histories of 70 of 120 learned simulations. When we moved the heavier approach from green to red in 244 matched input pairs, the learned choices changed in only 1.48\% and 0.57\% of cases for the two copy schedules. Pressure control changed in 79.10\%.
+
+\subsection{Correcting exploratory actions}
+A long return includes actions taken while exploring. Phase 10 cut the return at the first intervening action that disagreed with the current greedy choice. The median effective duration fell to eight seconds. Holding returned, and four runs failed under the 250-update schedule.
+\tabcap{Same five seeds per row. The correction changed both the behavior included in the return and the effective prediction horizon.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Return and copy interval & Light & Directional & Surge & Finished\\\midrule
+120 s, 250 & 32.71 & 706.71 & 1,120.60 & 60/60\\
+Cut, 250 & 43.73 & Incomplete & 1,247.02 & 56/60\\
+120 s, 1,000 & 35.69 & 748.91 & 1,144.89 & 60/60\\
+Cut, 1,000 & 45.25 & 765.36 & 1,225.89 & 60/60\\
+\bottomrule
+\end{tabular*}
+\newpage
+\renewcommand{\runningtitle}{Learning and action duration}\phantomsection\label{pg7}
+\section{Locating the onset of holding bias}
+\phase{11--15}{Frozen forecasts and identical replay samples}
+\subsection{Was the correction itself responsible?}
+Short returns and off-policy correction had changed together. To separate them, we reassigned short durations independently of whether a particular action disagreed with the receiving network. On the Phase 8 critics, agreement with the reference action dropped from 47.67\% with full returns to 31.54\% with shuffled short windows. Cutting at actual disagreement gave 33.17\%. Short duration reproduced most of the decline in this offline test.
+
+The reference outcomes still came from an older controller. Phase 12 therefore let each frozen policy control its own continuation after the intervention. For the corrected networks, the predicted advantage of switching averaged $-52.78$ reward units, while the realized advantage averaged $+1.93$. The corresponding uncorrected estimates were $+4.35$ and $+1.26$. The corrected model assigned too much value to holding even when its own decisions determined what happened next.
+
+\subsection{The first 150 optimizer updates}
+The two training streams first separated before either target copy. At episode 17 the corrected agents held at every observed greedy age-30 decision. The uncorrected agents held at 39.4\% of these decisions. Later replay contained many holds, but its changing composition could not explain the initial split.
+
+We restarted from the same unoptimized weights and fed each learner the same minibatch indices. One variant protected the first 120 seconds against early cuts and allowed a cut thereafter up to 240 seconds. It prevented universal holding at update 150. Every network still made a constant choice on the broader validation sample.
+
+\subsection{Extending the experiment to 750 updates}
+\tabcap{Phase 15. Mean realized return duration in seconds. Endpoints fall at legal decisions and can extend beyond the nominal horizon. These labels apply only to the replay study.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Return construction & After hold & After switch & Overall\\\midrule
+A: 120 s uncorrected & 133.22 & 131.62 & 132.41\\
+C: 120 s protected, then cut & 150.57 & 148.85 & 149.70\\
+D: 240 s uncorrected & 243.81 & 248.58 & 246.23\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The protected variant cut 90.60\% of sampled windows before the outer endpoint, so the correction was active. Nevertheless, 29 of 30 junction networks made the same free choice throughout their frozen evaluations. A longer minimum return changed the targets. The frozen policies still gave almost every state the same answer.
+\newpage
+\renewcommand{\runningtitle}{Learning and action duration}\phantomsection\label{pg8}
+\subsection*{How the return rule changed the first decision}
+The first 30 seconds of green were compulsory. After that, the network could collect another second of reward or commit to a switch. This asymmetry mattered whenever a return ended at the next decision.
+
+\begin{center}
+\begin{tikzpicture}[x=.084cm,y=1.22cm,font=\small]
+\foreach \x in {0,33,66,99,120}{
+\draw[grey!30] (\x,0)--(\x,.45);
+\node[below] at (\x,0) {\x};}
+\node[below] at (60,-.48) {Elapsed seconds after the first free decision};
+\foreach \y/\name/\v in {2.35/Hold/1,1.55/Switch/33,.5/Protected return/120}{
+\node[left] at (-2,\y) {\name};
+\draw[accent,line width=5pt] (0,\y)--(\v,\y);
+\fill[accent] (\v,\y) circle (2.5pt);}
+\node[right] at (3,2.35) {1 s to reconsider};
+\node[right] at (35,1.55) {3 s yellow and 30 s compulsory green};
+\draw[accent,->,thick] (120,.5)--(133,.5);
+\node[above] at (66,.55) {First eligible endpoint at or beyond 120 s};
+\end{tikzpicture}
+\end{center}
+\fig{Possible endpoints for a nonterminal return. A cut at the first subsequent choice admits very different amounts of reward for the two actions. The protected rule in Phase 14 delays that cut. The arrow allows for a decision that falls after the minimum.}
+
+\subsection*{What happened during training}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.05cm,font=\small]
+\foreach \y in {0,25,50,75,100}{
+\draw[grey!25] (0,\y)--(12,\y);
+\node[left] at (0,\y) {\y\%};}
+\foreach \x/\ep/\u in {1/16/0,4.3/17/150,7.6/20/600,10.9/30/2100}{
+\node[below] at (\x,-3) {\ep};
+\node[below] at (\x,-14) {\u};}
+\node[below left] at (0,-3) {Episode};
+\node[below left] at (0,-14) {Updates};
+\node[above right] at (0,106) {Greedy holds at green age 30 s};
+\draw[grey,dashed,thick] (1,49.47)--(4.3,100)--(7.6,97.37)--(10.9,93.87);
+\draw[accent,very thick] (1,49.47)--(4.3,39.43)--(7.6,35.59)--(10.9,34.89);
+\foreach \x/\y in {1/49.47,4.3/100,7.6/97.37,10.9/93.87}
+\draw[grey,fill=white,thick] (\x,\y) ++(-3pt,-3pt) rectangle ++(6pt,6pt);
+\foreach \x/\y in {1/49.47,4.3/39.43,7.6/35.59,10.9/34.89}
+\fill[accent] (\x,\y) circle (2.2pt);
+\node[below] at (7.6,92) {Phase 10, cut on disagreement};
+\node[above,text=accent] at (7.6,38) {Phase 8, uncut};
+\node[right] at (11.09,94) {93.9\%};
+\node[right] at (11.09,35) {34.9\%};
+\end{tikzpicture}
+\end{center}
+\fig{Phase 13 reconstruction. The horizontal positions mark sampled episodes 16, 17, 20 and 30 at equal spacing. Updates are cumulative before each rollout. Later observations pool both target-copy schedules. The lines connect observations on changing traffic.}
+
+The two policies began at 47 holds in 95 greedy choices. After 150 updates the cut policy held on all 241 opportunities, compared with 97 of 246 for the uncut policy. At that point the replay buffers still contained similar proportions of holds (50.3\% and 49.2\%). That timing weakens the case for replay imbalance as the initial cause.
+\newpage
+\renewcommand{\runningtitle}{Learning and action duration}\phantomsection\label{pg9}
+\section{Balancing replay reduced coverage}
+\phase{16--20}{State ambiguity, sampling and paired alternatives}
+\subsection{The same observation could mean different costs}
+We first checked whether the existing network could express pressure control on the audited states. It could. A separate problem appeared when we searched for identical observations at the same junction, phase and green age. Among 397 repeated observations, the other junction's queue differed in 307 and the number waiting outside the network differed in 211. At least one of these two quantities differed in 322 cases.
+
+A local observation therefore did not uniquely specify the joint cost. This finding does not prove that the correct action differed on each visit. It does explain why the same action could produce different targets and why later designs included information from the neighboring intersection.
+
+\subsection{Balancing the two actions}
+Phase 17 held the initial weights, training experience, reward, optimizer and update count fixed. Within congestion, the new sampler grouped experiences by phase, green age, queue range and pressure advantage. Each eligible group supplied equal numbers of holds and switches. Congestion meant at least ten halted vehicles on the four local approaches.
+\tabcap{Experience drawn across ten junction networks. Each arm used 750 batches of 128 examples per network. A repeated draw does not provide an independent traffic state.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Replay exposure & Uniform & Balanced\\\midrule
+Congested holds & 303,639 & 309,181\\
+Congested switches & 314,685 & 309,181\\
+Distinct congested starts & 16,256 & 15,258\\
+All distinct starts & 25,226 & 24,228\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+Balancing reduced observed mean delay by 11.34 seconds per vehicle, with a paired interval from $-34.91$ to $+5.19$ seconds for balanced minus uniform. None of the ten balanced networks changed actions in response to traffic during validation. Equalizing the counts reduced the number of distinct examples. It could not supply the missing opposite action at exactly the same state.
+
+\subsection{Testing the alternatives directly}
+Phase 18 branched 80 congested decisions from matched simulation histories. Of the 76 pairs that finished, the original queue return agreed with lower trip delay in 45 when discounted at 0.995 per second through clearance. Raising the discount to 0.999 increased agreement to 67. Over just the first 120 seconds the count moved only from 41 to 43.
+
+The advantage of the longer horizon depended on actually observing later traffic. Phase 19 found that adding the balanced models' predicted future values corrected 65 action rankings and made 102 previously correct rankings wrong. In Phase 20, changing the continuation from Max Pressure to the balanced agents reversed the lower-delay first action in 47.1\% of 378 comparable decisions.
+\newpage
+\renewcommand{\runningtitle}{Learning and action duration}\phantomsection\label{pg10}
+\section{Designing a longer-horizon objective}
+\phase{21--24}{Outstanding vehicles and continuation policies}
+A queue count misses vehicles that are moving slowly. A count of vehicles inside the network misses those waiting outside. We examined a third quantity, the number $N_t$ of scheduled trips due by time $t$ that had not yet arrived. For a completed set of trips with scheduled times $s_i$ and arrivals $a_i$, consistent one-second accounting gives
+\[
+  \sum_t N_t = \sum_i (a_i-s_i).
+\]
+Each vehicle contributes once for every second it remains outstanding. This identity explains why an undiscounted return based on outstanding vehicles tracks journey time closely. It also explains why comparing this return with outcomes from the same trajectories is a weak test of predictive ability.
+
+\subsection{A strong retrospective score with little training support}
+On 1,552 completed comparisons, an exact 1,800-second undiscounted window favored the lower-delay branch in 92.27\% of cases. Moving the endpoint to a legal decision reduced agreement to 89.76\%. The result used 30 minutes from \emph{both} simulated futures. A controller at the initial decision has access to neither.
+
+Only 9,399 of the 25,226 archived replay starts reached 1,800 seconds. Many windows overlapped. There were just 67 disjoint full stretches and none came from light traffic. Repeated sampling would make the nominal dataset large without adding independent histories.
+
+\subsection{Collecting paired experience}
+Phase 23 generated 80 new training demands, with one matched hold and switch pair at each junction. The 160 pairs had a legal successor after at least 1,800 seconds. All 56,755 subsequent free choices agreed with the frozen collection policy in the single-state inference check. This removed exploratory actions from the continuation, but left open the question of which policy should continue.
+\tabcap{Phase 24 changed the controller after the first decision. A reversal means that the first action with lower delay changed. The last column measures the mean absolute change in the switch-minus-hold delay gap.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Demand & Action reversals & Change in gap (s/vehicle)\\\midrule
+Light & 7/20 & 0.73\\
+Directional & 5/20 & 13.50\\
+Surge & 9/19 & 45.64\\
+All shared completions & 21/59 & 19.52\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The preferred first action depended on which controller took over. Under light traffic, a reversal could concern less than a second. Under surge traffic it could change whether the network cleared at all. Trace 1408 was the pair that failed to clear.
+\newpage
+\renewcommand{\runningtitle}{Gridlock and intervention timing}\phantomsection\label{pg11}
+\section{Anatomy of a gridlock}
+\phase{25--28}{Trace 1408 and the limits of early warning}
+On trace 1408, 868 of 1,432 scheduled vehicles remained unfinished. Two mechanisms could produce this outcome. The controller might withhold green from a movement, or vehicles might receive green but be unable to move. Replaying the signal requests reproduced every trip record and both queue and signal logs, allowing us to inspect the intersection interior.
+\tabcap{The same J1 decision at second 1,016 under two continuation policies. The reference was the Phase 15 A controller, seed 11. The alternative was the balanced Phase 17 controller, seed 37.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+First choice & Continuation & Arrived & End (s) & Delay (s)\\\midrule
+Hold & Reference & 564 & 6,000 & Incomplete\\
+Switch & Reference & 1,432 & 3,982 & 1,212.34\\
+Hold & Balanced & 1,432 & 3,787 & 1,106.23\\
+Switch & Balanced & 1,432 & 3,863 & 1,133.74\\
+\bottomrule
+\end{tabular*}
+
+\subsection{Green indications continued after movement stopped}
+By second 1,650 two left-turning vehicles and a through vehicle were stationary on conflicting internal paths at J1. The same three vehicles occupied the same positions in every later saved snapshot. By second 1,700 the connector toward J1 held 37 vehicles. The last trip entered at second 1,712 and the last arrival occurred at second 1,837.
+
+After that arrival, each of the 24 controlled movements received another 63 green indications. The outbound connector had already emptied, but the internal conflict remained. At the cap, 190 vehicles were halted on approaches, three were trapped inside J1 and 675 were waiting to enter. The count reconciles exactly with the 868 unfinished trips. Repeated service opportunities rule out a missing green as the immediate explanation for this event.
+
+\subsection{Detection was easier than prediction}
+At 38 seconds before the blockage, the network's estimated advantage for switching was almost identical to one recorded during a normal recovery. An approach threshold of 80 halted vehicles flagged all 39 recoveries in the initial comparison. On a fresh panel, a more selective J1 warning fired twice, both times before natural recovery. The only gridlock formed at J2.
+
+Monitoring both junctions continuously caught three of four affected events in the next study, but the persistent-conflict warning also flagged 53 of 57 recovering runs. Restricting alerts to legal decisions reduced false alarms to 39 of 57. Even the restricted warning fired in over two thirds of the runs that recovered.
+\newpage
+\renewcommand{\runningtitle}{Gridlock and intervention timing}\phantomsection\label{pg12}
+\section{Did the warning prevent the failure?}
+\phase{29--35}{Interventions, timing controls and unintended consequences}
+\subsection{The importance of a matched control}
+At the first warning, extending green or coordinating the two junctions cleared all three previously failed runs. Either result could easily be interpreted as evidence that the detector worked. On 39 traces that had recovered without help, however, extension increased delay in 22 and coordination in 23.
+
+Phase 30 repeated the interventions at comparable times without a warning. Extension and coordination each cleared all nine non-alert attempts on the three failed traces. Changing timing could prevent these particular failures even when the warning was absent.
+\tabcap{Phase 31. Sixty fresh surge traces per policy. The last two columns separate scheduled-to-exit time censored at the cap from trip delay on 57 common completions.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Extensions & Cleared & Outstanding (s) & Delay (s)\\\midrule
+Unchanged & 0 & 58/60 & 1,218.92 & 1,163.83\\
+Warning & 41 & 58/60 & 1,238.36 & 1,155.43\\
+Traffic threshold & 39 & 59/60 & 1,204.36 & 1,150.88\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The traffic rule had the best observed clearance, but the difference amounted to one trace. Matching the number of changes also left a timing difference. The median warning intervention occurred at second 789, while the median traffic intervention occurred at second 1,185.
+
+\subsection{Late decisions and a failed generalization}
+Both policies stopped intervening at second 2,100. On trace 1833 the first qualifying traffic event came 41 seconds later. Removing the cutoff let the traffic rule deliver all 1,427 trips. The warning rule delayed the J2 blockage by 29 seconds but left the same 430 vehicles unfinished. On traces 1834 and 1840 similar temporary J2 blockages preceded opposite responses to the same extension.
+
+The apparent rescue on 1833 did not generalize to 80 fresh paired scenarios. Only six used a late extension. Each policy cleared 79 traces, and both failed on 1948. Replaying 1948 without the J2 extension at second 789 delivered all 1,474 vehicles. Extending to second 819 delivered only 467. This isolates the effect of that intervention on that trace.
+
+On 1943, all vehicles eventually arrived. Even at second 2,200, however, 444 of 1,464 scheduled vehicles had yet to enter. Giving J1 another 30 seconds produced one extra exit locally in that interval, while the opposing queue grew to 25 halted vehicles instead of one. A short local improvement concealed a later entry-delay cost.
+\newpage
+\renewcommand{\runningtitle}{Gridlock and intervention timing}\phantomsection\label{pg13}
+\section{Choosing the length of an extension}
+\phase{36--39}{Duration trials and the search for advance indicators}
+A 30-second change was large enough to alter the sequence of arrivals at the next intersection. We tested whether a smaller intervention could preserve a useful discharge opportunity without imposing a full additional green on opposing traffic.
+
+\subsection{From selected cases to fresh demand}
+From 16 selected states, immediate switching and a 30-second extension each cleared 14 cases. All four intermediate durations (5, 10, 15 and 20 seconds) cleared all 16. On the 12 cases completed at every duration, however, each intermediate choice increased mean delay by 26 to 36 seconds per vehicle. Selecting a duration from those failures alone would favor a controller that intervened too often.
+
+The next study used 80 new surge traces. The controller had to recognize an opportunity online. Each row below assigns a duration to the same rule, including the option of switching immediately.
+\tabcap{Phase 37. Changes from immediate switching in seconds per vehicle. Outstanding time includes all 80 traces. Delay uses 78 common completions. Entry wait concerns vehicles already pending at 56 shared triggers.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Extra green & Failures & Outstanding & Delay & Entry wait\\\midrule
+0 s & 1 & 0 & 0 & 0\\
+5 s & 1 & $-1.81$ & $-1.56$ & $+2.99$\\
+10 s & 0 & $-19.16$ & $+4.42$ & $+15.17$\\
+15 s & 0 & $-21.29$ & $+4.59$ & $+15.73$\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The two longer choices reduced censored outstanding time mainly by avoiding the failure. Their higher delay on normal completions and the extra wait outside the network made a universal extension difficult to defend.
+
+\subsection{Why five seconds could change the result}
+On trace 1520, adding five seconds at J2 led to gridlock while immediate switching cleared. On trace 1524, the opposite happened. The first state showed 30 seconds of conflicting overlap at J2. The second showed none, and the later gridlock formed at J1. Both states had more than 20 halted vehicles on the connector toward J1.
+
+We then examined the 30 to 120 seconds before permanent blockage at six affected junctions. A persistent local conflict provided no advance warning in these windows. A downstream queue threshold of 18 caught all six, yet also flagged 59 of 60 matched temporary blockages. With so many false alarms, the threshold offered little guidance on how long to extend green. Phase 40 gave the agent four durations to choose from.
+\newpage
+\renewcommand{\runningtitle}{Controller redesign}\phantomsection\label{pg14}
+\section{A new decision model and the choice of Agent B}
+\phase{40--41}{Shared weights, variable green time and reward normalization}
+The first generation made many one-second decisions and often converged to a timer. The second generation made one decision at green age 30. The action specified an extension $a\in\{0,5,10,15\}$ seconds, followed by a switch. The next decision at that junction came after $33+a$ seconds unless the episode ended. The gap between the shortest and longest nonterminal transitions narrowed from a difference of more than 30 seconds to 15 seconds.
+
+Both junctions now shared a network. The input described queues, moving traffic, recent queue trends, downstream conditions, the other junction's signal and the network entry backlog. The first model still switched immediately on 80.3\% of 9,751 recorded validation states. We therefore compared three rewards using the same initial weights, exploration schedule, traffic and optimization budget.
+
+\subsection{Three definitions of progress}
+Let $N_t$ count outstanding trips and $H_{j,t}$ count vehicles halted on the approaches to junction $j$. For an interval of $d$ seconds, A accumulated the discounted cost. B normalized that sum to the equivalent of 33 seconds at constant load:
+\[
+ R_A=-\sum_{k=0}^{d-1}\gamma^k
+       \frac{N_{t+k}+2H_{j,t+k}}{10\,000},
+ \qquad
+ R_B=R_A\frac{1-\gamma^{33}}{1-\gamma^d}.
+\]
+Both used $\gamma=0.9995$ per second and retained the actual elapsed discount for the bootstrap. C rewarded a reduction between the starting and ending congestion levels, including the pressure imbalance. The cap penalty was handled separately. These A, B and C labels refer to the Phase 41 reward comparison.
+\tabcap{Phase 41 validation. Mean delay on four light, three directional and four surge traces completed by every controller. The last column gives the immediate-switch fraction when each model saw the same recorded A states.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Reward & Light & Directional & Surge & Switch now\\\midrule
+A, accumulated & 33.23 & 701.03 & 1,147.88 & 80.3\%\\
+B, normalized & 34.36 & 661.29 & 1,079.21 & 16.0\%\\
+C, change in level & 36.01 & 735.51 & 1,081.53 & 18.3\%\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+B reduced surge delay relative to A by 68.66 seconds per vehicle, with a paired interval of $-131.55$ to $-12.70$ seconds for B minus A. It cleared all 60 validation runs. C left 216 trips unfinished on trace 2604. B became the learned reference because of its service record and surge performance. The strong seed dependence of its extension choices remained unresolved.
+\newpage
+\renewcommand{\runningtitle}{Controller redesign}\phantomsection\label{pg15}
+\section{Which junction accounted for the delay?}
+\phase{42--44}{Controller substitutions and the cost of prioritizing J1}
+Standard Max Pressure can react every second once switching is legal. To give it the same constraints as B, we restricted it to one of the four extensions at green age 30. The matched controller switched when the opposing pressure was greater. Otherwise it assigned a longer extension to a larger pressure advantage.
+
+\subsection{Replacing one junction at a time}
+\tabcap{Phase 42. Twelve fresh directional traces. The final column is the average of each run's highest origin-level mean delay. All times are seconds per vehicle.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+J1 / J2 & Delay & Entry wait & Arrived by 1,500 s & Worst origin\\\midrule
+B / B & 699.02 & 417.79 & 53.45\% & 1,426.85\\
+Pressure / B & 596.22 & 348.18 & 56.65\% & 1,210.78\\
+B / Pressure & 697.73 & 412.05 & 53.07\% & 1,372.85\\
+Pressure / Pressure & 580.50 & 332.58 & 56.99\% & 1,221.35\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+Replacing B at J1 alone saved 102.80 seconds per vehicle. Replacing it at J2 alone saved 1.29 seconds. This localized much of the opportunity to J1 for this demand pattern. The experiment also showed that the more frequent decisions of standard Max Pressure could not fully explain B's disadvantage.
+
+\subsection{A targeted correction helped one regime and harmed another}
+The next rule canceled B's extension of the J1 side-road green when main-road pressure was higher. On eight fresh directional traces, mean delay fell from 614.28 to 537.02 seconds. Under surge demand the mean delay on the two J1 side roads rose by 231.54 and 143.87 seconds on common completions. A rule selected for directional flow had transferred a substantial cost to other road users.
+
+The corrected seed 71 also left 704 vehicles unfinished on trace 2702. The blockage formed at J2. The first trapped vehicle entered at second 1,815, a conflicting left-turner followed at 1,828, and the final monitored exit occurred at 1,852. J2 subsequently continued changing phase. Restoring any one of the first 23 canceled extensions in separate replays cleared the traffic. Several earlier changes could avert the outcome, so the evidence does not single out one uniquely responsible decision.
+
+A stricter rule required sustained main-road congestion, clear side approaches and a cooldown. It matched B throughout light and surge traffic. On directional traces its estimated saving was only 3.98 seconds. The stricter conditions left few opportunities to reduce network delay.
+\newpage
+\renewcommand{\runningtitle}{Controller redesign}\phantomsection\label{pg16}
+\section{Seeing demand beyond the stop line}
+\phase{45--46}{Pending entry, approaching vehicles and single-action tests}
+On the earlier directional traces, a minimum main-road queue threshold had rejected 1,011 opportunities. At 778 of them at least ten E0 vehicles were waiting outside the network. The internal queue alone could miss demand when the road was full.
+
+We tested two additional signals. The first required at least 18 main-road requests in the preceding 120 seconds and at least twice as many as both side roads combined. The second required ten or more main-road vehicles awaiting entry. Each new rule also vetoed intervention if either side had pending traffic. The combined rule accepted either main-road signal.
+\tabcap{Phase 45. Mean directional trip delay on eight matched traces and five seeds. The final two columns isolate the J1 side roads.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Rule & Network & E0 & $-$E2 & $-$E3\\\midrule
+Unchanged B & 671.89 & 619.38 & 100.85 & 81.98\\
+Earlier queue guard & 670.07 & 620.62 & 109.15 & 87.94\\
+Relative demand & 658.26 & 617.66 & 123.61 & 91.64\\
+Pending entry & 646.75 & 610.82 & 120.89 & 92.58\\
+Combined & 648.90 & 609.42 & 123.63 & 91.54\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The combined rule reduced observed network delay by 22.99 seconds, with a paired interval of $-49.32$ to $+3.14$ seconds. Both secondary means rose. At 185 of 190 changes during active demand a side-road request was scheduled within the next 30 seconds. We used those future requests only to analyze the runs. A controller deciding in real time would not see them.
+
+\subsection{Would a smaller change have helped?}
+Phase 46 selected 122 states from the original B histories, replayed each from the beginning and altered one extension. In 79 states B had proposed five seconds, so shortening by five and switching immediately were identical. The design required 165 distinct alternative simulations. All completed.
+
+During active demand we kept the extension after a recent side request, shortened it for moving side traffic alone, and switched otherwise. Across 82 states, this rule reduced outstanding time over the next two minutes by 64.84 vehicle-seconds. Yet full-trip means increased by 6.08 seconds on E0 and 5.42 and 3.84 seconds on the two side roads. The 40 remaining states occurred after demand stopped and were analyzed separately.
+
+Vehicle counts alone could not distinguish a car about to cross the stop line from one still 30 seconds away. Phase 47 estimated arrival times explicitly.
+\newpage
+\renewcommand{\runningtitle}{Controller redesign}\phantomsection\label{pg17}
+\section{The approach encoder and the pressure hybrid}
+\phase{47--49}{Two final attempts to improve on B}
+\subsection{Learning from approaching traffic}
+The new network encoded each of the four local approaches with the same two-layer encoder. It estimated arrival time from remaining lane distance divided by current speed. Moving vehicles entered one of four bins ending at 5, 10, 15 or 30 seconds. Other inputs described recent requests, pending entry, queue history and downstream congestion. Constant speed is a rough approximation when another vehicle blocks the lane.
+
+The 74 features fed a shared model with 15,261 parameters. We added a cost for the worst persistent approach queue, using the smaller of current and trailing mean halted counts so the penalty vanished once the lane cleared. Several features and the reward changed together, so the experiment cannot identify their separate contributions.
+
+All 60 frozen runs completed. However, the network selected 10 or 15 extra seconds in 86.2\% of decisions. Moving a single predicted arrival from the nearest to the furthest bin changed only 16 of 6,086 decisions. The richer observation made arrival information available, but this particular probe found little evidence that it determined the selected action.
+
+\subsection{Giving the network a pressure preference}
+The hybrid restored B's architecture and reward. It added a fixed preference for the matched pressure action $a_P$ to each learned action value. For extension lengths in seconds the adjustment was $-0.10|a-a_P|/5$, centered across the four actions. The learned network could overrule it. The same adjustment entered the online and target networks.
+\tabcap{Validation on the four traces per regime shared by these three learned designs. Each row represents five training seeds and 60 frozen evaluations. These are development results.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Design & Light & Directional & Surge\\\midrule
+Agent B & 34.36 & 678.61 & 1,079.21\\
+Approach encoder & 35.30 & 783.65 & 1,118.92\\
+Pressure hybrid & 35.01 & 784.48 & 1,112.44\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The hybrid extended green in 1,374 of 1,631 directional decisions where pressure favored switching. On 4,341 controlled queue swaps, the untrained hybrid gave more time to a busier green in 2,294 cases and less in 39. After training the counts were 1,059 and 841. These model queries show a weakening of the initial pressure response. They do not measure the effect of any particular override on trip delay.
+
+The pressure-only rule with matched actions failed one surge validation trace, which every hybrid seed finished. That advantage did not extend to directional delay. We therefore specified B as the primary learned comparator before the test.
+\newpage
+\renewcommand{\runningtitle}{Controller redesign}\phantomsection\label{pg18}
+\subsection*{How the learned controllers evolved}
+\begin{center}
+\begin{tikzpicture}[font=\small,align=center,edge/.style={->,accent,thick},stage/.style={draw=accent,inner sep=5pt}]
+\node[stage] (a) at (0,0) {\textbf{Phases 5--24}\quad Separate networks for J1 and J2\\Hold for one second or switch};
+\node[stage] (b) at (0,-1.85) {\textbf{Phase 40}\quad One network shared across junctions\\Select 0, 5, 10 or 15 seconds of extra green};
+\node[stage] (c) at (0,-3.7) {\textbf{Phase 41}\quad Agent B\\Normalize the cost by elapsed time};
+\node[stage] (d) at (-3.55,-6) {\textbf{Phases 47--48}\\Encode incoming vehicles\\Penalize persistent queues};
+\node[stage] (e) at (3.55,-6) {\textbf{Phase 49}\\Retain B's inputs and reward\\Bias values toward pressure};
+\draw[edge] (a)--(b);
+\draw[edge] (b)--(c);
+\draw[edge] (c.south)--++(0,-.45)-|(d.north);
+\draw[edge] (c.south)--++(0,-.45)-|(e.north);
+\end{tikzpicture}
+\end{center}
+\fig{Design changes across generations. The two final variants branch from B. Each was trained from fresh weights. Phases 25--39 investigated blockages and intervention timing, while Phases 42--46 examined where B lost time.}
+
+\subsection*{Directional traffic on the validation panel}
+\begin{center}
+\begin{tikzpicture}[x=.011cm,y=.63cm,font=\small]
+\foreach \x in {0,200,400,600,800}{
+\draw[grey!25] (\x,.5)--(\x,8.5);
+\node[below] at (\x,.5) {\x};}
+\foreach \y/\name/\v/\ink in {8/Max Pressure/483.63/grey,7/Matched pressure/569.15/grey,6/Actuated/618.63/grey,5/Agent B/678.61/accent,4/Fixed 30/729.62/grey,3/Fixed 42/759.48/grey,2/Approach encoder/783.65/accent,1/Hybrid/784.48/accent}{
+\node[left] at (0,\y) {\name};
+\draw[\ink,line width=5pt] (0,\y)--(\v,\y);
+\node[right] at (\v,\y) {\v};}
+\node[below] at (400,-.35) {Mean delay per scheduled vehicle (s)};
+\end{tikzpicture}
+\end{center}
+\fig{Four directional validation traces from Phases 48--49. Blue bars average five training seeds per learned design. Grey bars show deterministic rules. The plot uses the complete directional panel, which differs from the earlier comparison of rewards.}
+
+Agent B saved about 51 seconds per vehicle against the 30-second timer. It still lost 109 seconds to pressure under the same action choices. The two later designs each added roughly 105 seconds to B's delay.
+\newpage
+\renewcommand{\runningtitle}{SUMO simulation}\phantomsection\label{pg23}
+\section{Traffic conditions in SUMO}
+The following screenshots come from SUMO GUI 1.22.0. J1 is on the left and J2 on the right. The views of traces 3000 and 3002 use Agent B's recorded signals with training seed 11. The gridlock views come from the separate Phase 25 investigation. Yellow vehicles appear at their simulated positions. The captions use network-wide counts, including vehicles outside the camera view.
+
+\subsection*{The network before traffic enters}
+\begin{center}
+\begin{tikzpicture}
+\node[inner sep=0] (net) {\includegraphics[width=.85\linewidth]{sumo/network.png}};
+\node[above left,text=accent] at (-2.62,.12) {\textbf{J1}};
+\node[above right,text=accent] at (2.62,.12) {\textbf{J2}};
+\draw[accent,<->] (-2.33,.68)--(2.33,.68) node[midway,above] {\small 300 m};
+\end{tikzpicture}
+\end{center}
+\fig{Trace 3000, 1 s. The horizontal road carries through traffic in both directions. Four vertical approaches bring traffic from the sides. The labels mark the two signal locations and their separation. A queue on the connecting road can reach the other junction.}
+
+\subsection*{Normal traffic}
+\begin{center}
+\includegraphics[width=.94\linewidth]{sumo/normal.png}
+\end{center}
+\fig{Trace 3000, 600 s. The closer view shows individual yellow vehicles separated by long gaps. One vehicle is stopped among 11 on the network. The open space between junctions lets a vehicle leave one intersection even when the next signal is red. All 348 scheduled trips finished by 1,620 s.}
+\newpage
+\renewcommand{\runningtitle}{SUMO simulation}\phantomsection\label{pg24}
+\subsection*{Congestion with continued movement}
+The two corridor views below use the same scale. In the first view, cars occupy both directions. In the second, the lane leading away from J1 has emptied while the queue coming back from J2 extends the length of the link.
+
+\begin{center}
+\includegraphics[width=\linewidth]{sumo/congestion.png}
+\end{center}
+\fig{Surge trace 3002, 1,000 s. Queues fill the approaches and much of the connecting road. Of 202 vehicles on the network, 129 were stopped. A vehicle crossing J1 was travelling at 8.24 m/s. Over the next 50 seconds, 27 trips ended. All 1,444 trips eventually finished by 3,671 s.}
+
+\subsection*{Gridlock across the corridor}
+\begin{center}
+\includegraphics[width=\linewidth]{sumo/locked.png}
+\end{center}
+\fig{Trace 1408, 2,002 s. We restored the state saved at 2,000 s during the Phase 25 failure. The reference controller was Phase 15 A, seed 11. All 193 vehicles on the road were stationary. The upper lane carries the queue toward J1. The empty lower lane offers no route around the obstruction inside J1.}
+
+The last arrival occurred at 1,837 s. At the 6,000 s cutoff, 564 trips had finished, 193 vehicles remained on the road and 675 were waiting to enter. The screenshot can show only vehicles already on the road. Counting those alone would miss most of the 868 unfinished trips.
+\newpage
+\renewcommand{\runningtitle}{SUMO simulation}\phantomsection\label{pg25}
+\subsection*{Inside J1 during the surge}
+\begin{center}
+\includegraphics[width=.89\linewidth]{sumo/queue.png}
+\end{center}
+\fig{Trace 3002, 1,001 s. The red bars face the horizontal approaches and the green bars face the vertical approaches. Vehicles wait close to the stop lines, but the centre of J1 is open. The queue on the right is a constraint on vehicles trying to leave toward J2.}
+
+\subsection*{Inside J1 after the blockage}
+\begin{center}
+\includegraphics[width=.89\linewidth]{sumo/close.png}
+\end{center}
+\fig{Trace 1408, 2,001 s. A through vehicle faces right in the centre of J1. The angled vehicles entering from above and from the right are turning left. Their paths conflict inside the junction. The green bars on the horizontal road show that a signal can grant permission while the road ahead remains blocked.}
+
+The Phase 25 records identify the through vehicle as \texttt{v1002\_0} and the turning vehicles as \texttt{v466\_1} and \texttt{v457\_4}. All three occupied the same positions at zero speed in every saved state from 1,650 to 6,000 s. Each controlled movement received 63 further green indications from 1,838 s onward. Those repeated observations establish the persistence of the blockage.
+\newpage
+\renewcommand{\runningtitle}{Conclusions}\phantomsection\label{pg26}
+\section{Interpretation and limitations}
+\subsection{What the pressure comparison establishes}
+Allowing pressure control to reconsider every second gave the lowest directional delay, 449.95 s. Committing to the same four durations as Agent B raised the pressure result to 534.38 s. This comparison changes both the timing and the mapping from pressure to green length. Even with those restrictions, pressure beat B by 107.21 s per vehicle.
+
+\subsection{Completion and congestion}
+Even the controller with the lowest surge delay had delivered fewer than 40\% of scheduled vehicles when demand stopped. A simulation ending at that instant would describe a minority of journeys. We allowed up to 4,500 additional seconds of clearance and report the fraction served at 1,500 seconds separately.
+\tabcap{Agent B and Max Pressure. Completion and queue length cover all traces. Mean stopped time uses shared completions. Queue is the 95th percentile of the network's halted count during demand.}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Regime & Controller & By 1,500 s (\%) & Queue & Stopped (s)\\\midrule
+Light & Agent B & 95.20 & 10.28 & 21.35\\
+ & Max Pressure & 95.50 & 8.25 & 15.96\\
+Directional & Agent B & 55.51 & 103.75 & 193.59\\
+ & Max Pressure & 62.10 & 105.00 & 162.57\\
+Surge & Agent B & 39.40 & 159.45 & 206.26\\
+ & Max Pressure & 38.24 & 151.25 & 200.40\\
+\bottomrule
+\end{tabular*}
+
+\subsection{Scope of the evidence}
+The 95\% intervals use 5,000 paired bootstrap draws, resampling traffic traces and training seeds independently. Deterministic baselines contribute one run per trace. Individual vehicles and time steps are dependent observations. With eight traces per regime, one synthetic network and several secondary comparisons, the evidence is insufficient to establish equivalence or justify deployment.
+
+For directional traffic on this corridor, the evidence favors Max Pressure. Every one of the 40 seed--trace comparisons favored it over B. Under surges, fixed 42 had the lowest mean delay, yet its average 95th percentile was 2,316 s versus 2,214 s for pressure. Choosing a controller therefore requires a decision about how much delay is acceptable for the slowest trips and on each side road.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{sumo} P.~A. Lopez et al. \href{https://eclipse.dev/sumo/about/}{Microscopic Traffic Simulation using SUMO}. \emph{IEEE International Conference on Intelligent Transportation Systems}, 2018.
+\bibitem{pressure} P. Varaiya. \href{https://doi.org/10.1016/j.trc.2013.08.014}{Max pressure control of a network of signalized intersections}. \emph{Transportation Research Part C}, 36, 2013.
+\bibitem{ddqn} H. van Hasselt, A. Guez and D. Silver. \href{https://arxiv.org/abs/1509.06461}{Deep reinforcement learning with Double Q-learning}. arXiv:1509.06461, 2015.
+\end{thebibliography}
+\endgroup
+\newpage
+\renewcommand{\runningtitle}{Reproducibility}\phantomsection\label{pg27}
+\appendix
+\section{Reproducing the comparisons}
+The archive separates development experiments from the final test. Start with \texttt{docs/AUDIT.md} for the original implementation. The numbered records in \texttt{docs/PHASE*.md} describe each subsequent experiment. For example, the record for Phase 25 follows the blocked vehicles through the junction, while Phase 33 repeats one trace after removing the intervention cutoff.
+
+\subsection*{Training and evaluation settings}
+The final comparison used SUMO 1.22.0, Python 3.12.16 and PyTorch 2.9.1 on CPU. The five training seeds were 11, 23, 37, 53 and 71. A seed identifies a trained policy. A traffic identifier specifies the demand that each policy faced.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Value \\
+\midrule
+Training demand & 1100--1129, 30 episodes per seed \\
+Validation demand & 2600--2611, four traces per regime \\
+Test demand & 3000--3023, eight traces per regime \\
+Optimization & Adam, learning rate $5\times10^{-4}$, batch of 64 \\
+Loss and gradient control & Smooth L1 loss, gradient norm clipped at 5 \\
+Updates & 64 per episode, 1,920 per trained policy \\
+Target network & Copy every 200 updates, nine copies after initialization \\
+Exploration & $\epsilon$ falls from 1 to 0.1 by episode 24, then stays at 0.1 \\
+Evaluation & Frozen episode 30 weights, $\epsilon=0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Checking the directional result}
+See \texttt{docs/FINAL\_PROTOCOL.md}. The files below are in \texttt{results/phase50/}. The archived tables suffice to check the estimates without generating any new traffic.
+
+\begin{enumerate}
+\item Match the assignments in \texttt{plan.json} to the 480 rows of \texttt{runs.csv}. A zero seed denotes a deterministic rule. The labels \texttt{scripted} and \texttt{graded} denote fixed 42 and pressure with matched actions, respectively.
+\item Filter for directional demand. Keep trace 3001 when counting unfinished vehicles. Remove it across controllers for the common delay panel. Average the five learned seeds within each trace before comparing with the single pressure run.
+\item Subtract pressure delay from Agent B delay on each of the seven common traces and average the differences. The result is $+191.64$ seconds in \texttt{paired.csv}. Repeating the calculation on the eight traces completed by both controllers gives $+193.58$ seconds in \texttt{matched.csv}.
+\item Check \texttt{origins.csv} separately for the four side roads. Each row follows vehicles from one entry road through the rest of the network. Averaging the six road means equally would give a quiet approach the same influence as a busy one and would change the network estimate.
+\item For the surge plot, subtract the pressure delay from each B run in \texttt{runs.csv} on the same trace. Average by trace, then omit each trace in turn and average the other seven. The capped elapsed times are in the \texttt{burden} column of \texttt{summary.csv}.
+\end{enumerate}
+\end{document}

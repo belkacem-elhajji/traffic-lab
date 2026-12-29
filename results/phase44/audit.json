@@ -1,0 +1,13 @@
+{
+  "code": "2b6a3cc2d72a86d75c1d51ebde7a7eb9eddbb4723105b6f7d48239226e84e0b7",
+  "source": "a1a3780c6478da55293f6f161bb6bea88d0ccad2503ad4f6a6be813c1c3b26b0",
+  "seconds": 360.10900000002584,
+  "runs": 456,
+  "failed": 1,
+  "collisions": 0,
+  "teleports": 0,
+  "hashes": {
+    "runs.csv": "30d358eebe9317e95e1e227e0576bf555b2239ef14ae71158580fdd5dd1d1c1d",
+    "origins.csv": "038546de2db4f4db079882e3c7db0f6ed7f1ac035cd1dcc67866ef4004a3398c"
+  }
+}

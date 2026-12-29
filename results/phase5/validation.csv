@@ -1,0 +1,13 @@
+regime,policy,runs,failures,mean_delay_s,p95_delay_s,worst_origin_mean_s,mean_stopped_s,p95_network_queue,completion_pct,unfinished
+light,native,4,0,36.654,77.782,42.403,21.506,11.5,92.492,0
+light,actuated,4,0,35.532,87.542,40.537,21.264,11.25,94.018,0
+light,pressure,4,0,30.353,66.608,38.481,16.429,8.25,94.892,0
+light,ddqn,20,0,45.402,105.936,56.277,30.158,13.95,93.209,0
+directional,native,4,0,744.119,1958.062,1488.016,214.017,114.25,51.309,0
+directional,actuated,4,0,619.056,1619.48,1285.663,200.503,121,53.26,0
+directional,pressure,4,0,461.828,1264.24,965.068,164.255,113.5,60.426,0
+directional,ddqn,20,1,,,,,128.25,50.138,22.35
+surge,native,4,0,1046.155,2384.017,1899.9,205.422,162,38.893,0
+surge,actuated,4,0,1186.077,2503.128,2066.66,232.481,174.25,36.348,0
+surge,pressure,4,1,,,,,160.25,35.274,228.5
+surge,ddqn,20,0,1213.29,2653.267,2154.737,240.023,177.7,36.366,0

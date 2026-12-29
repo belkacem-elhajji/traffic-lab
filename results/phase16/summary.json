@@ -1,0 +1,16 @@
+{
+  "seconds": 33.82799999997951,
+  "source": "2d3a46813512f98d8b7f6f76c30699286350359950ae1cf2464aa129eca611c1",
+  "common": {
+    "seconds": 94.29699999996228,
+    "design": "449544afd0b16a3d1a9e81ccde61e0336d2f97132daa33e04a0941e3ffe0545d"
+  },
+  "own": {
+    "seconds": 180.0,
+    "source": "2d3a46813512f98d8b7f6f76c30699286350359950ae1cf2464aa129eca611c1",
+    "code": "602c8557c8a33f53dcfb13b0ce3c578cd82d29ebc5f1adeb92f4f0d9a297aadc"
+  },
+  "code": "a0ec35c5fc4e3df7da4eed126465e54e184f2c1a1113facec57cce6065eb4718",
+  "core": "89872ea9a18396cb7ad000ae3f0af01913f8acdc5c5b75214083218722fdf9fd",
+  "report": "70684fba99bf22669a42fc3cda262ef848e5ae4cab7e7d7e2633e1e8bb125dd3"
+}

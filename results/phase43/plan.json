@@ -1,0 +1,237 @@
+{
+  "base": "d6875a0",
+  "code": "839de5e0a0d7943ec21b46dfdff05b622cb0d993effac9fa58c50aa835780105",
+  "parent": "3c64b9d9096041bfe4c8c95228afbc0d7654d8fa1620f9be0c5881b42cd9bc38",
+  "cases": [
+    {
+      "trace": 2700,
+      "route": "light-2700.rou.xml",
+      "sha": "6fbf7d397555418e8bde37b66555a1cbd54c5b7a7c28c4fe01a0077b759b31d6",
+      "panel": "light"
+    },
+    {
+      "trace": 2701,
+      "route": "directional-2701.rou.xml",
+      "sha": "4fb677b0876914d8f2c73bfeb35d99f4bd5882d7929a3f4bd2e16a84506ecdff",
+      "panel": "directional"
+    },
+    {
+      "trace": 2702,
+      "route": "surge-2702.rou.xml",
+      "sha": "7d03537ff311f12439312cacaf85a7c7aa429d1ef27c819ece6763ba26de5c92",
+      "panel": "surge"
+    },
+    {
+      "trace": 2703,
+      "route": "light-2703.rou.xml",
+      "sha": "7b0121b288015c74d0a0048af4c7e98b6afca587d94c47c5e9c6df7bd135edac",
+      "panel": "light"
+    },
+    {
+      "trace": 2704,
+      "route": "directional-2704.rou.xml",
+      "sha": "d9b74b2ccfd5e83a71b954dbefa9f76e98a233604b96315d01917a777f3d364c",
+      "panel": "directional"
+    },
+    {
+      "trace": 2705,
+      "route": "surge-2705.rou.xml",
+      "sha": "99e6c1c9ffb5320869836c1ed032fb95ddc22bbbfea730706e60f5a99bb08e13",
+      "panel": "surge"
+    },
+    {
+      "trace": 2706,
+      "route": "light-2706.rou.xml",
+      "sha": "ed738702e72911f6eca6fdb098afe6e3063c4110b5c21b311d8880d7b3c43656",
+      "panel": "light"
+    },
+    {
+      "trace": 2707,
+      "route": "directional-2707.rou.xml",
+      "sha": "7959fe1aa1f1df9c2059fcf0882c02b243d0cab7ec1e6dd33346142b2ac434f5",
+      "panel": "directional"
+    },
+    {
+      "trace": 2708,
+      "route": "surge-2708.rou.xml",
+      "sha": "5c22262f754da60eb1c7b3a43546f8a687762995366278c4789b809ec2b247a1",
+      "panel": "surge"
+    },
+    {
+      "trace": 2709,
+      "route": "light-2709.rou.xml",
+      "sha": "877292d4ac71d3b5bbb44986c9a18035e72454e4e43fcc8b2642023ccc5b2d45",
+      "panel": "light"
+    },
+    {
+      "trace": 2710,
+      "route": "directional-2710.rou.xml",
+      "sha": "f406c74efee4e0f60c8f0e4e55ee8d51ad5f742233e98e34916fe2da4f7c7b17",
+      "panel": "directional"
+    },
+    {
+      "trace": 2711,
+      "route": "surge-2711.rou.xml",
+      "sha": "4b21d29321b6e13ae988f197ae86a1a3bb223218843edaf91de6a71085eaaf16",
+      "panel": "surge"
+    },
+    {
+      "trace": 2712,
+      "route": "light-2712.rou.xml",
+      "sha": "f59b90532785c939fb6a7d3c528a854be4a6e1891f950f866e09f6a4f50ca607",
+      "panel": "light"
+    },
+    {
+      "trace": 2713,
+      "route": "directional-2713.rou.xml",
+      "sha": "b6d203021fee511d9a91cbc2e394188dc324d9400f75732df193c3d7470c6862",
+      "panel": "directional"
+    },
+    {
+      "trace": 2714,
+      "route": "surge-2714.rou.xml",
+      "sha": "fb375742a8add1b128cc1c2ac25443d381646d10a72238669585d38d88a2adbe",
+      "panel": "surge"
+    },
+    {
+      "trace": 2715,
+      "route": "light-2715.rou.xml",
+      "sha": "8060470958c0300eb932feefa78fc19c2c9aaa0ee2086dec6fba3f23c8249dba",
+      "panel": "light"
+    },
+    {
+      "trace": 2716,
+      "route": "directional-2716.rou.xml",
+      "sha": "018ef476e4537c0061d0262f649b66bc621d98880b4ce91899e8d0af54243798",
+      "panel": "directional"
+    },
+    {
+      "trace": 2717,
+      "route": "surge-2717.rou.xml",
+      "sha": "a35dbc04c10e89d68241a96da6416987073587d976f5aaafcb985020beb6dd1b",
+      "panel": "surge"
+    },
+    {
+      "trace": 2718,
+      "route": "light-2718.rou.xml",
+      "sha": "d264f70d8862872cd60e9a904948c645ec753d0abeff8a66373d43e8779ff2b2",
+      "panel": "light"
+    },
+    {
+      "trace": 2719,
+      "route": "directional-2719.rou.xml",
+      "sha": "6b38c7929280d54076a70b02f58a8e55c4b898af1fc392d60944954f831d74ba",
+      "panel": "directional"
+    },
+    {
+      "trace": 2720,
+      "route": "surge-2720.rou.xml",
+      "sha": "359b8cc846448a38bec58543caa26ad5e26defe6edbf5d67df88fce62fee2df0",
+      "panel": "surge"
+    },
+    {
+      "trace": 2721,
+      "route": "light-2721.rou.xml",
+      "sha": "4c48b06ac987209ab94af600dc4d2263963f40fe881813ec02cc05c1a41f7f22",
+      "panel": "light"
+    },
+    {
+      "trace": 2722,
+      "route": "directional-2722.rou.xml",
+      "sha": "cbf7a3a261544af0dfba2afa8b4d7eac6836ef3e1e88e958b427f0c6e756d3d9",
+      "panel": "directional"
+    },
+    {
+      "trace": 2723,
+      "route": "surge-2723.rou.xml",
+      "sha": "c184422dd6ecc43eff6f4975537db7501797747c2d8fc0830fbbd59a9411d8d8",
+      "panel": "surge"
+    }
+  ],
+  "arms": [
+    [
+      "B",
+      11
+    ],
+    [
+      "B",
+      23
+    ],
+    [
+      "B",
+      37
+    ],
+    [
+      "B",
+      53
+    ],
+    [
+      "B",
+      71
+    ],
+    [
+      "target",
+      11
+    ],
+    [
+      "target",
+      23
+    ],
+    [
+      "target",
+      37
+    ],
+    [
+      "target",
+      53
+    ],
+    [
+      "target",
+      71
+    ],
+    [
+      "replaceJ1",
+      11
+    ],
+    [
+      "replaceJ1",
+      23
+    ],
+    [
+      "replaceJ1",
+      37
+    ],
+    [
+      "replaceJ1",
+      53
+    ],
+    [
+      "replaceJ1",
+      71
+    ],
+    [
+      "fixed30",
+      0
+    ],
+    [
+      "scripted",
+      0
+    ],
+    [
+      "actuated",
+      0
+    ],
+    [
+      "pressure",
+      0
+    ]
+  ],
+  "source": "1f94628d2fbdea3eeacdb28a609799941097f605d9b1d7f8768c2643dc33c87b",
+  "workers": 5,
+  "split": "validation",
+  "seed_offset": 10000,
+  "primary": "target minus B per regime, failures then paired mean delay on shared completions",
+  "target": "J1 phase 0 age 30 only, switch if phase 2 pressure strictly higher",
+  "fairness": "E2 and E3 separately, no increase in mean or p95 trip delay or unfinished counts. Report entry and completion. No assumed acceptable penalty.",
+  "reference": "full graded J1 replacement, fixed30, fixed42, actuated and pressure"
+}

@@ -1,0 +1,27 @@
+{
+  "code": "8ad7941482f8db12192a4bfdaec0b535736595fcf8aa89c70ca33e03ff5930c1",
+  "source": {
+    "seconds": 106.0619999999908,
+    "hashes": {
+      "design.json": "31fe62aced8d508b03e7207f3eb45c41378b8862c0fbf2609c25e5c26071180c",
+      "protocol.json": "8dba56ee1fe480a5b5c15d1f723a38f58f669cbb6f3945f79d8c01c95daedf08",
+      "results.json": "a3f4a684b46c28c5ea32ca9cccdcc987f1efb8ea36b406773b8922b5f5e34dd7"
+    }
+  },
+  "outcomes": {
+    "clear": 59,
+    "other_timeout": 1
+  },
+  "opportunities": 3140,
+  "alerts": 2,
+  "false_runs": 2,
+  "wilson95": [
+    0.009345909091661608,
+    0.11543570750110428
+  ],
+  "load_false": 46,
+  "stall_false": 11,
+  "timely": 0,
+  "timely_wilson95": null,
+  "anchors": 60
+}

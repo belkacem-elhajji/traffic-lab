@@ -1,0 +1,24 @@
+{
+  "controller": "SUMO static",
+  "seed": 42,
+  "python": "3.12.16",
+  "demand": 322,
+  "horizon_s": 1500,
+  "drain_limit_s": 2100,
+  "inputs": {
+    "network2.net.xml": "d5af2df6afbbfcb1055edf66adc9ca1e2d5a11fb05d543866378e4e06f9db4ce",
+    "network2.add.xml": "e49dfdb7de890049b114086b014d976a87d36dd46a3679b80dd6ef7cdb626f0f",
+    "Network2_episode_1.rou.xml": "0ab599c40a9a164005aeaa09eda6d861e52671e8ac77bae32456a20b2e5aabab"
+  },
+  "sumo": "SUMO 1.22.0",
+  "arrived_at_horizon": 303,
+  "detector_vehicle_samples": 6322,
+  "distinct_detector_vehicle_pairs": 502,
+  "end_s": 1599,
+  "collision_vehicle_samples": 0,
+  "teleport_starts": 0,
+  "completed": 322,
+  "mean_delay_s": 32.0807,
+  "p95_delay_s": 74.85,
+  "mean_stopped_s": 18.941
+}

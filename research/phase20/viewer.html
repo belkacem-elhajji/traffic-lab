@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic RL • Phase 20 decision explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f1f5f4;color:#142e35;font:16px/1.48 system-ui,sans-serif;max-width:1080px;padding:4vw}
+h1{font-size:clamp(28px,4.2vw,45px);letter-spacing:-.04em;margin:8px 0}
+h2{font-size:21px;margin:0 0 10px}p{margin:5px 0 15px;color:#425b60}
+small,label{font-size:13px;font-weight:650;color:#466167}header{color:#00695d;font-weight:750;letter-spacing:.15em;font-size:12px}
+section,article{background:white;border:1px solid #d5e0dc;border-radius:14px;padding:20px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.grid article{padding:14px}strong{font-variant-numeric:tabular-nums}article strong{display:block;font-size:25px}
+select,button{background:white;color:#14353a;border:1px solid #a6bebb;border-radius:7px;padding:10px;font:inherit;font-weight:550}
+select{display:block;width:100%;margin-top:5px;font-size:15px}button{cursor:pointer;background:#123d41;color:white}
+nav{display:flex;align-items:end;gap:8px;flex-wrap:wrap}nav label{flex:1;min-width:190px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:9px 5px;text-align:right;border-bottom:1px solid #eef2f1;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto}th{font-size:13px;color:#496668}.key{background:#e8f6f1;font-weight:650}
+.tag{color:#00695d;font-weight:720}.warn{color:#9e4515}#status{padding:12px;background:#f1f5f4;border-radius:8px;margin:14px 0}
+.track{background:linear-gradient(to right,#eef3f1 49.8%,#678789 49.8% 50.2%,#eef3f1 50.2%);height:16px;border-radius:4px;position:relative}
+.bar{position:absolute;height:100%;border-radius:3px}.scale{display:flex;justify-content:space-between;font-size:13px;font-weight:650}
+.line{display:grid;grid-template-columns:150px 1fr 85px;align-items:center;font-size:14px;padding:6px 0}
+.line strong{text-align:right}footer{margin-top:20px;font-size:13px;color:#436065}
+@media(max-width:550px){section{padding:12px}.line{grid-template-columns:120px 1fr 65px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+<header>TRAFFIC RL &nbsp; / &nbsp; PHASE 20</header>
+<h1>What happens after the light changes?</h1>
+<p>Explore 80 congestion decisions with frozen Double DQN models. Every comparison starts with the same traffic and changes one action.</p>
+<div class="grid">
+<label>Checkpoint<select id="arm"><option value="17balanced">17 · Balanced</option><option value="15A">15 A / 17 Uniform</option><option value="15C">15 C</option><option value="15D">15 D</option></select></label>
+<label>Seed<select id="seed"><option>11</option><option>23</option><option>37</option><option>53</option><option>71</option></select></label>
+<label>Continuation<select id="policy"><option value="own">Frozen agents</option><option value="pressure">Max Pressure</option></select></label>
+<label>Traffic<select id="regime"><option value="all">All scenarios</option><option value="directional">Directional</option><option value="surge">Surge</option></select></label>
+</div>
+<div class="grid" id="cards"></div>
+<section>
+<h2>Inspect one decision</h2>
+<nav><label>Outcome filter<select id="filter"><option value="all">All decisions</option><option value="spoiled">Prediction spoiled choice</option><option value="fixed">Prediction fixed choice</option><option value="failed">Incomplete</option></select></label>
+<label>Trace · junction · phase<select id="pick"></select></label><button id="prev" aria-label="Previous decision">←</button><button id="next" aria-label="Next decision">→</button></nav>
+<div id="detail" aria-live="polite"></div></section>
+<footer>Update 750 • 0.995 discount per second • First free decision at or after 120 seconds. Model scores use reward units. Delay is seconds per scheduled vehicle. Each card covers the selected model, seed, traffic and continuation before the outcome filter. The pressure view uses recorded Phase 18 outcomes. A and Uniform have identical weights. All data are embedded locally.</footer>
+<script>
+const data=__DATA__;
+const el=k=>document.getElementById(k),fmt=v=>v==null?"—":v.toFixed(2),sign=v=>v>0?"SWITCH":v<0?"HOLD":"Tie";
+function row(k){
+ const [h,s]=data.models[el("arm").value+"-"+el("seed").value][k][el("policy").value];
+ const bad=!!(h.unfinished||s.unfinished),v=f=>h[f]==null||s[f]==null?null:s[f]-h[f];
+ const delay=bad?null:v("mean_delay_s"),ok=f=>v(f)*delay<0;
+ return {k,h,s,v,bad,delay,status:bad?"failed":(!ok("prefix")&&ok("backup"))?"fixed":(ok("prefix")&&!ok("backup"))?"spoiled":"unchanged"};
+}
+function refresh(){
+ const before=el("pick").value,reg=el("regime").value;
+ const all=Object.keys(data.cases).filter(k=>reg=="all"||data.cases[k].regime==reg).map(row);
+ const n=k=>all.filter(x=>x.status==k).length;
+ el("cards").innerHTML=[["Complete pairs",(all.length-n("failed"))+" / "+all.length],["Choices fixed",n("fixed")],["Choices spoiled",n("spoiled")],["Incomplete pairs",n("failed")]].map(([k,v])=>"<article><small>"+k+"</small><strong>"+v+"</strong></article>").join("");
+ const f=el("filter").value,shown=all.filter(x=>f=="all"||x.status==f);
+ el("pick").innerHTML=shown.map(x=>'<option value="'+x.k+'">'+x.k.replaceAll("-"," · ")+"</option>").join("");
+ if(shown.some(x=>x.k==before))el("pick").value=before;
+ show();
+}
+function show(){
+ const k=el("pick").value,detail=el("detail");
+ if(!k){detail.innerHTML="<p>No decisions match these filters.</p>";return}
+ const {h,s,v,bad,delay,status}=row(k),c=data.cases[k];
+ const head="<p>"+c.regime+" · second "+c.t+" · "+c.n+" stopped vehicles · 30 seconds of green</p>";
+ const message=bad?"Incomplete pair. Full delay and return comparisons are unavailable.":delay===0?"Equal measured delay.":sign(-delay)+" saved "+fmt(Math.abs(delay))+" seconds per vehicle. "+({fixed:"The prediction corrected the choice.",spoiled:"The prediction reversed a correct choice.",unchanged:"The prefix and combined target favored the same action."})[status];
+ let bars="";
+ if(!bad){
+  const list=[["Observed prefix","prefix"],["Predicted future","boot"],["Actual future","tail"],["Combined target","backup"],["Actual full return","actual"]];
+  const max=Math.max(.001,...list.map(([,f])=>Math.abs(v(f))));
+  bars='<h2>Switch minus hold</h2><p>Both future values below are discounted back to the intervention. A positive gap favors switching.</p><div class="scale"><span>← HOLD</span><span>SWITCH →</span></div>'+list.map(([name,f])=>{
+    const z=v(f),width=50*Math.abs(z)/max,left=z<0?50-width:50;
+    return '<div class="line"><span>'+name+'</span><div class="track"><div class="bar" style="left:'+left+'%;width:'+width+'%;background:'+(z<0?"#4164a3":"#008573")+'"></div></div><strong>'+fmt(z)+'</strong></div>';
+  }).join("");
+ }
+ const cells=[["Initial Q","q"],["Window length (s)","seconds"],["Observed prefix","prefix"],["Future forecast at endpoint","forecast"],["Actual future at endpoint","realized"],["Prefix + prediction","backup"],["Full return","actual"],["Trip delay (s)","mean_delay_s"],["Unfinished vehicles","unfinished"]];
+ detail.innerHTML=head+'<div id="status" class="tag '+(bad||status=="spoiled"?"warn":"")+'">'+message+"</div>"+bars+
+ '<div class="scroll"><table><thead><tr><th>Measurement</th><th>HOLD</th><th>SWITCH</th></tr></thead><tbody>'+cells.map(([name,f])=>'<tr class="'+(f=="mean_delay_s"?"key":"")+'"><td>'+name+"</td><td>"+fmt(h[f])+"</td><td>"+fmt(s[f])+"</td></tr>").join("")+"</tbody></table></div>";
+}
+for(const id of ["arm","seed","policy","regime","filter"])el(id).onchange=refresh;
+el("pick").onchange=show;
+for(const [id,d] of [["prev",-1],["next",1]])el(id).onclick=()=>{const p=el("pick");if(p.length)p.selectedIndex=(p.selectedIndex+p.length+d)%p.length;show()};
+refresh();
+</script></html>

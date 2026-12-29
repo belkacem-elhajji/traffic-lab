@@ -1,0 +1,170 @@
+[
+  {
+    "name": "light-B11",
+    "trace": 3000,
+    "config": "light-B11.sumocfg",
+    "trips": 348,
+    "unfinished": 0
+  },
+  {
+    "name": "light-new11",
+    "trace": 3000,
+    "config": "light-new11.sumocfg",
+    "trips": 348,
+    "unfinished": 0
+  },
+  {
+    "name": "light-hybrid11",
+    "trace": 3000,
+    "config": "light-hybrid11.sumocfg",
+    "trips": 348,
+    "unfinished": 0
+  },
+  {
+    "name": "light-fixed30",
+    "trace": 3000,
+    "config": "light-fixed30.sumocfg",
+    "trips": 348,
+    "unfinished": 0
+  },
+  {
+    "name": "light-scripted",
+    "trace": 3000,
+    "config": "light-scripted.sumocfg",
+    "trips": 348,
+    "unfinished": 0
+  },
+  {
+    "name": "light-actuated",
+    "trace": 3000,
+    "config": "light-actuated.sumocfg",
+    "trips": 348,
+    "unfinished": 0
+  },
+  {
+    "name": "light-pressure",
+    "trace": 3000,
+    "config": "light-pressure.sumocfg",
+    "trips": 348,
+    "unfinished": 0
+  },
+  {
+    "name": "light-graded",
+    "trace": 3000,
+    "config": "light-graded.sumocfg",
+    "trips": 348,
+    "unfinished": 0
+  },
+  {
+    "name": "directional-B11",
+    "trace": 3001,
+    "config": "directional-B11.sumocfg",
+    "trips": 941,
+    "unfinished": 0
+  },
+  {
+    "name": "directional-new11",
+    "trace": 3001,
+    "config": "directional-new11.sumocfg",
+    "trips": 941,
+    "unfinished": 0
+  },
+  {
+    "name": "directional-hybrid11",
+    "trace": 3001,
+    "config": "directional-hybrid11.sumocfg",
+    "trips": 941,
+    "unfinished": 0
+  },
+  {
+    "name": "directional-fixed30",
+    "trace": 3001,
+    "config": "directional-fixed30.sumocfg",
+    "trips": 941,
+    "unfinished": 0
+  },
+  {
+    "name": "directional-scripted",
+    "trace": 3001,
+    "config": "directional-scripted.sumocfg",
+    "trips": 941,
+    "unfinished": 0
+  },
+  {
+    "name": "directional-actuated",
+    "trace": 3001,
+    "config": "directional-actuated.sumocfg",
+    "trips": 941,
+    "unfinished": 0
+  },
+  {
+    "name": "directional-pressure",
+    "trace": 3001,
+    "config": "directional-pressure.sumocfg",
+    "trips": 941,
+    "unfinished": 0
+  },
+  {
+    "name": "directional-graded",
+    "trace": 3001,
+    "config": "directional-graded.sumocfg",
+    "trips": 941,
+    "unfinished": 0
+  },
+  {
+    "name": "surge-B11",
+    "trace": 3002,
+    "config": "surge-B11.sumocfg",
+    "trips": 1444,
+    "unfinished": 0
+  },
+  {
+    "name": "surge-new11",
+    "trace": 3002,
+    "config": "surge-new11.sumocfg",
+    "trips": 1444,
+    "unfinished": 0
+  },
+  {
+    "name": "surge-hybrid11",
+    "trace": 3002,
+    "config": "surge-hybrid11.sumocfg",
+    "trips": 1444,
+    "unfinished": 0
+  },
+  {
+    "name": "surge-fixed30",
+    "trace": 3002,
+    "config": "surge-fixed30.sumocfg",
+    "trips": 1444,
+    "unfinished": 0
+  },
+  {
+    "name": "surge-scripted",
+    "trace": 3002,
+    "config": "surge-scripted.sumocfg",
+    "trips": 1444,
+    "unfinished": 0
+  },
+  {
+    "name": "surge-actuated",
+    "trace": 3002,
+    "config": "surge-actuated.sumocfg",
+    "trips": 1444,
+    "unfinished": 0
+  },
+  {
+    "name": "surge-pressure",
+    "trace": 3002,
+    "config": "surge-pressure.sumocfg",
+    "trips": 1444,
+    "unfinished": 0
+  },
+  {
+    "name": "surge-graded",
+    "trace": 3002,
+    "config": "surge-graded.sumocfg",
+    "trips": 1444,
+    "unfinished": 0
+  }
+]

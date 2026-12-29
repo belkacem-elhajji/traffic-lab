@@ -1,0 +1,18 @@
+{
+  "trace": 1833,
+  "seed": 11833,
+  "route": "surge-1833.rou.xml",
+  "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+  "arm": "warning",
+  "threshold": 34,
+  "folder": "warning-1833-8yvfb5f5",
+  "hashes": {
+    "manifest.json": "a2b1e2f8a8e5e293b069531cd237a9c3cbc62bce04bf8c85c6b111631a6321e4",
+    "signals.csv": "d53d43c263a2819e7dc688fedee6278e365a8bfa888141d9b7638be11654df7c",
+    "queues.csv": "aa51020eb010ad34a9521372ccab8033f2a55a060747175fdfa2d376e9e417cc",
+    "trips.xml": "5566c3256cea24170032d18587a4dc52049bce9627f1db63831a9d98f033c948",
+    "J1/monitor.csv": "51f13d9117ab20c3e604facb68acca64bc6c7310e72a63188b56b5bcc956de76",
+    "J2/monitor.csv": "0dc645c91e81ce65edd216c2e12499e17cb7bb152bdd6280ffc3eeec6485f8fd",
+    "choices.json": "3a1cf5e922fc07a00365dfe7d01a272b37f8addaabbe1f029807453d6b09429c"
+  }
+}

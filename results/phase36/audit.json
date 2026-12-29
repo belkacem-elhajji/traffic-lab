@@ -1,0 +1,15 @@
+{
+  "source": {
+    "seconds": 190.23400000002584,
+    "hashes": {
+      "design.json": "dec7a1bf1b7b40d7a3c9557c5649b9626df101be72439b00654675525bd4e51a",
+      "results.json": "fd731fa37566a997299701607a5ca39d5d197d159f55b0843446b6083c364d64"
+    }
+  },
+  "code": "375629a00916134699f4b0d5e4e15bda56a5ad1d3235d94804467d5288724b25",
+  "runs": 96,
+  "starts": 16,
+  "reproduced": 26,
+  "collisions": 0,
+  "teleports": 0
+}

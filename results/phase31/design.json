@@ -1,0 +1,1442 @@
+[
+  {
+    "trace": 1800,
+    "seed": 11800,
+    "route": "surge-1800.rou.xml",
+    "sha": "56701691a35b9fc7833693b8e89a9abc75ebf80326d0482084b943cbcb3cd259",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1800,
+    "seed": 11800,
+    "route": "surge-1800.rou.xml",
+    "sha": "56701691a35b9fc7833693b8e89a9abc75ebf80326d0482084b943cbcb3cd259",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1800,
+    "seed": 11800,
+    "route": "surge-1800.rou.xml",
+    "sha": "56701691a35b9fc7833693b8e89a9abc75ebf80326d0482084b943cbcb3cd259",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1801,
+    "seed": 11801,
+    "route": "surge-1801.rou.xml",
+    "sha": "a79f49433d61490c6c105f1871b33f6616f65a510cea81561273dfde67284521",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1801,
+    "seed": 11801,
+    "route": "surge-1801.rou.xml",
+    "sha": "a79f49433d61490c6c105f1871b33f6616f65a510cea81561273dfde67284521",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1801,
+    "seed": 11801,
+    "route": "surge-1801.rou.xml",
+    "sha": "a79f49433d61490c6c105f1871b33f6616f65a510cea81561273dfde67284521",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1802,
+    "seed": 11802,
+    "route": "surge-1802.rou.xml",
+    "sha": "72d8dd9e7d4d3cfb32112ceaa96f9aa07207cde6d716775cba3d474505340c3e",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1802,
+    "seed": 11802,
+    "route": "surge-1802.rou.xml",
+    "sha": "72d8dd9e7d4d3cfb32112ceaa96f9aa07207cde6d716775cba3d474505340c3e",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1802,
+    "seed": 11802,
+    "route": "surge-1802.rou.xml",
+    "sha": "72d8dd9e7d4d3cfb32112ceaa96f9aa07207cde6d716775cba3d474505340c3e",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1803,
+    "seed": 11803,
+    "route": "surge-1803.rou.xml",
+    "sha": "8b4688ed2043680837fe689fed3b86848382e03c48e2f97bfe82605776b3a084",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1803,
+    "seed": 11803,
+    "route": "surge-1803.rou.xml",
+    "sha": "8b4688ed2043680837fe689fed3b86848382e03c48e2f97bfe82605776b3a084",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1803,
+    "seed": 11803,
+    "route": "surge-1803.rou.xml",
+    "sha": "8b4688ed2043680837fe689fed3b86848382e03c48e2f97bfe82605776b3a084",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1804,
+    "seed": 11804,
+    "route": "surge-1804.rou.xml",
+    "sha": "472241b48eeb6bda9cf2b4aa267b7c7e135cb3c81f2df97172ffdf51d9435311",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1804,
+    "seed": 11804,
+    "route": "surge-1804.rou.xml",
+    "sha": "472241b48eeb6bda9cf2b4aa267b7c7e135cb3c81f2df97172ffdf51d9435311",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1804,
+    "seed": 11804,
+    "route": "surge-1804.rou.xml",
+    "sha": "472241b48eeb6bda9cf2b4aa267b7c7e135cb3c81f2df97172ffdf51d9435311",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1805,
+    "seed": 11805,
+    "route": "surge-1805.rou.xml",
+    "sha": "e83beabb66130e9cc3a6530f5f8da4aefc9f13dc401c756adb996c493b954688",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1805,
+    "seed": 11805,
+    "route": "surge-1805.rou.xml",
+    "sha": "e83beabb66130e9cc3a6530f5f8da4aefc9f13dc401c756adb996c493b954688",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1805,
+    "seed": 11805,
+    "route": "surge-1805.rou.xml",
+    "sha": "e83beabb66130e9cc3a6530f5f8da4aefc9f13dc401c756adb996c493b954688",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1806,
+    "seed": 11806,
+    "route": "surge-1806.rou.xml",
+    "sha": "0ecb926df66458e472e6425cbab5e479fb9844351b9376d7a4cc1a6264e97bce",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1806,
+    "seed": 11806,
+    "route": "surge-1806.rou.xml",
+    "sha": "0ecb926df66458e472e6425cbab5e479fb9844351b9376d7a4cc1a6264e97bce",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1806,
+    "seed": 11806,
+    "route": "surge-1806.rou.xml",
+    "sha": "0ecb926df66458e472e6425cbab5e479fb9844351b9376d7a4cc1a6264e97bce",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1807,
+    "seed": 11807,
+    "route": "surge-1807.rou.xml",
+    "sha": "5317003bd6110d900cef4cabb4a6bf2b28521960cec1f8542d7317c70b4b0890",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1807,
+    "seed": 11807,
+    "route": "surge-1807.rou.xml",
+    "sha": "5317003bd6110d900cef4cabb4a6bf2b28521960cec1f8542d7317c70b4b0890",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1807,
+    "seed": 11807,
+    "route": "surge-1807.rou.xml",
+    "sha": "5317003bd6110d900cef4cabb4a6bf2b28521960cec1f8542d7317c70b4b0890",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1808,
+    "seed": 11808,
+    "route": "surge-1808.rou.xml",
+    "sha": "94b9fc73bb19d8c77add158399338acf2509781de74326f9e8fb2b327b5d60bd",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1808,
+    "seed": 11808,
+    "route": "surge-1808.rou.xml",
+    "sha": "94b9fc73bb19d8c77add158399338acf2509781de74326f9e8fb2b327b5d60bd",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1808,
+    "seed": 11808,
+    "route": "surge-1808.rou.xml",
+    "sha": "94b9fc73bb19d8c77add158399338acf2509781de74326f9e8fb2b327b5d60bd",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1809,
+    "seed": 11809,
+    "route": "surge-1809.rou.xml",
+    "sha": "027204401783cbb65e02b10bdaa985bb9ea7b5b9154488ad17afb4b6580e5432",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1809,
+    "seed": 11809,
+    "route": "surge-1809.rou.xml",
+    "sha": "027204401783cbb65e02b10bdaa985bb9ea7b5b9154488ad17afb4b6580e5432",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1809,
+    "seed": 11809,
+    "route": "surge-1809.rou.xml",
+    "sha": "027204401783cbb65e02b10bdaa985bb9ea7b5b9154488ad17afb4b6580e5432",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1810,
+    "seed": 11810,
+    "route": "surge-1810.rou.xml",
+    "sha": "5663eddff56ab84294bf8c926613170220ded1e5b0670018a6f8a94959237f52",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1810,
+    "seed": 11810,
+    "route": "surge-1810.rou.xml",
+    "sha": "5663eddff56ab84294bf8c926613170220ded1e5b0670018a6f8a94959237f52",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1810,
+    "seed": 11810,
+    "route": "surge-1810.rou.xml",
+    "sha": "5663eddff56ab84294bf8c926613170220ded1e5b0670018a6f8a94959237f52",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1811,
+    "seed": 11811,
+    "route": "surge-1811.rou.xml",
+    "sha": "1244e9e5792c3ff438a2a578a5250da830a4e62e5d3afe1b32fc0fb99d8c5858",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1811,
+    "seed": 11811,
+    "route": "surge-1811.rou.xml",
+    "sha": "1244e9e5792c3ff438a2a578a5250da830a4e62e5d3afe1b32fc0fb99d8c5858",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1811,
+    "seed": 11811,
+    "route": "surge-1811.rou.xml",
+    "sha": "1244e9e5792c3ff438a2a578a5250da830a4e62e5d3afe1b32fc0fb99d8c5858",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1812,
+    "seed": 11812,
+    "route": "surge-1812.rou.xml",
+    "sha": "5898b381b40e2b3579c3c33b2a6cb62f9cbb45eade916e195ebdbead43c4aaa0",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1812,
+    "seed": 11812,
+    "route": "surge-1812.rou.xml",
+    "sha": "5898b381b40e2b3579c3c33b2a6cb62f9cbb45eade916e195ebdbead43c4aaa0",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1812,
+    "seed": 11812,
+    "route": "surge-1812.rou.xml",
+    "sha": "5898b381b40e2b3579c3c33b2a6cb62f9cbb45eade916e195ebdbead43c4aaa0",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1813,
+    "seed": 11813,
+    "route": "surge-1813.rou.xml",
+    "sha": "29719c0656f86ad0d9cd1c58ccf01a1a39f64934b09b903494d70ea0323b2893",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1813,
+    "seed": 11813,
+    "route": "surge-1813.rou.xml",
+    "sha": "29719c0656f86ad0d9cd1c58ccf01a1a39f64934b09b903494d70ea0323b2893",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1813,
+    "seed": 11813,
+    "route": "surge-1813.rou.xml",
+    "sha": "29719c0656f86ad0d9cd1c58ccf01a1a39f64934b09b903494d70ea0323b2893",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1814,
+    "seed": 11814,
+    "route": "surge-1814.rou.xml",
+    "sha": "a41fda9957decdada4550fc44158604d9ab760ec870af732cf82891a42fa39fd",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1814,
+    "seed": 11814,
+    "route": "surge-1814.rou.xml",
+    "sha": "a41fda9957decdada4550fc44158604d9ab760ec870af732cf82891a42fa39fd",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1814,
+    "seed": 11814,
+    "route": "surge-1814.rou.xml",
+    "sha": "a41fda9957decdada4550fc44158604d9ab760ec870af732cf82891a42fa39fd",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1815,
+    "seed": 11815,
+    "route": "surge-1815.rou.xml",
+    "sha": "59159dc73a7d28ac595e9436c7c80a10da4be5f49fee5f950801c73c6dcdba58",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1815,
+    "seed": 11815,
+    "route": "surge-1815.rou.xml",
+    "sha": "59159dc73a7d28ac595e9436c7c80a10da4be5f49fee5f950801c73c6dcdba58",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1815,
+    "seed": 11815,
+    "route": "surge-1815.rou.xml",
+    "sha": "59159dc73a7d28ac595e9436c7c80a10da4be5f49fee5f950801c73c6dcdba58",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1816,
+    "seed": 11816,
+    "route": "surge-1816.rou.xml",
+    "sha": "951f13df452e9581834d3d9bb8f57ca17538afbcdbe91b73002c88ed131ef787",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1816,
+    "seed": 11816,
+    "route": "surge-1816.rou.xml",
+    "sha": "951f13df452e9581834d3d9bb8f57ca17538afbcdbe91b73002c88ed131ef787",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1816,
+    "seed": 11816,
+    "route": "surge-1816.rou.xml",
+    "sha": "951f13df452e9581834d3d9bb8f57ca17538afbcdbe91b73002c88ed131ef787",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1817,
+    "seed": 11817,
+    "route": "surge-1817.rou.xml",
+    "sha": "adfdd9a7514a2a58994ec634b98db0afbbfa39bf6198e47f4cc59177f482c95e",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1817,
+    "seed": 11817,
+    "route": "surge-1817.rou.xml",
+    "sha": "adfdd9a7514a2a58994ec634b98db0afbbfa39bf6198e47f4cc59177f482c95e",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1817,
+    "seed": 11817,
+    "route": "surge-1817.rou.xml",
+    "sha": "adfdd9a7514a2a58994ec634b98db0afbbfa39bf6198e47f4cc59177f482c95e",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1818,
+    "seed": 11818,
+    "route": "surge-1818.rou.xml",
+    "sha": "4d36bb6b941e5c984a765f03b472e3ea63c9c6722f37f10c8b0a3b6bc4d191fa",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1818,
+    "seed": 11818,
+    "route": "surge-1818.rou.xml",
+    "sha": "4d36bb6b941e5c984a765f03b472e3ea63c9c6722f37f10c8b0a3b6bc4d191fa",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1818,
+    "seed": 11818,
+    "route": "surge-1818.rou.xml",
+    "sha": "4d36bb6b941e5c984a765f03b472e3ea63c9c6722f37f10c8b0a3b6bc4d191fa",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1819,
+    "seed": 11819,
+    "route": "surge-1819.rou.xml",
+    "sha": "6491eb03373a26eac5162bd7d5a37598b7c447e812babb593e0e103afdf9157b",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1819,
+    "seed": 11819,
+    "route": "surge-1819.rou.xml",
+    "sha": "6491eb03373a26eac5162bd7d5a37598b7c447e812babb593e0e103afdf9157b",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1819,
+    "seed": 11819,
+    "route": "surge-1819.rou.xml",
+    "sha": "6491eb03373a26eac5162bd7d5a37598b7c447e812babb593e0e103afdf9157b",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1820,
+    "seed": 11820,
+    "route": "surge-1820.rou.xml",
+    "sha": "0635ef1ca9348e218d9393c6c20a0b7aaceb3d2c36721f2d9a14a116015828e0",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1820,
+    "seed": 11820,
+    "route": "surge-1820.rou.xml",
+    "sha": "0635ef1ca9348e218d9393c6c20a0b7aaceb3d2c36721f2d9a14a116015828e0",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1820,
+    "seed": 11820,
+    "route": "surge-1820.rou.xml",
+    "sha": "0635ef1ca9348e218d9393c6c20a0b7aaceb3d2c36721f2d9a14a116015828e0",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1821,
+    "seed": 11821,
+    "route": "surge-1821.rou.xml",
+    "sha": "69aecbc71c27c3e0d2a267f9a2882512b39e474578042fa826fc0f14a09a9fc4",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1821,
+    "seed": 11821,
+    "route": "surge-1821.rou.xml",
+    "sha": "69aecbc71c27c3e0d2a267f9a2882512b39e474578042fa826fc0f14a09a9fc4",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1821,
+    "seed": 11821,
+    "route": "surge-1821.rou.xml",
+    "sha": "69aecbc71c27c3e0d2a267f9a2882512b39e474578042fa826fc0f14a09a9fc4",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1822,
+    "seed": 11822,
+    "route": "surge-1822.rou.xml",
+    "sha": "b9abada4cbe7b46f93178cc80338c9dc9ce7207d878b9078257cff6e831ab4a7",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1822,
+    "seed": 11822,
+    "route": "surge-1822.rou.xml",
+    "sha": "b9abada4cbe7b46f93178cc80338c9dc9ce7207d878b9078257cff6e831ab4a7",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1822,
+    "seed": 11822,
+    "route": "surge-1822.rou.xml",
+    "sha": "b9abada4cbe7b46f93178cc80338c9dc9ce7207d878b9078257cff6e831ab4a7",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1823,
+    "seed": 11823,
+    "route": "surge-1823.rou.xml",
+    "sha": "582c8e1cfe4999b9e86799baec49ea876778bff5308c02d0ab0d6c5cfa4a0491",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1823,
+    "seed": 11823,
+    "route": "surge-1823.rou.xml",
+    "sha": "582c8e1cfe4999b9e86799baec49ea876778bff5308c02d0ab0d6c5cfa4a0491",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1823,
+    "seed": 11823,
+    "route": "surge-1823.rou.xml",
+    "sha": "582c8e1cfe4999b9e86799baec49ea876778bff5308c02d0ab0d6c5cfa4a0491",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1824,
+    "seed": 11824,
+    "route": "surge-1824.rou.xml",
+    "sha": "3862acdd73d3e6245129627289326662f7fa2e72d1b415f61fad54c241c2e8a8",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1824,
+    "seed": 11824,
+    "route": "surge-1824.rou.xml",
+    "sha": "3862acdd73d3e6245129627289326662f7fa2e72d1b415f61fad54c241c2e8a8",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1824,
+    "seed": 11824,
+    "route": "surge-1824.rou.xml",
+    "sha": "3862acdd73d3e6245129627289326662f7fa2e72d1b415f61fad54c241c2e8a8",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1825,
+    "seed": 11825,
+    "route": "surge-1825.rou.xml",
+    "sha": "c4ac751cda54663760351afb3d752b0edbc820b0ef40c476ccf5253c08cfa8f5",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1825,
+    "seed": 11825,
+    "route": "surge-1825.rou.xml",
+    "sha": "c4ac751cda54663760351afb3d752b0edbc820b0ef40c476ccf5253c08cfa8f5",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1825,
+    "seed": 11825,
+    "route": "surge-1825.rou.xml",
+    "sha": "c4ac751cda54663760351afb3d752b0edbc820b0ef40c476ccf5253c08cfa8f5",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1826,
+    "seed": 11826,
+    "route": "surge-1826.rou.xml",
+    "sha": "bb93a77a6ef2eff25916cece1038837bf562a5b421d96cfe94e6448fa7d60de9",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1826,
+    "seed": 11826,
+    "route": "surge-1826.rou.xml",
+    "sha": "bb93a77a6ef2eff25916cece1038837bf562a5b421d96cfe94e6448fa7d60de9",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1826,
+    "seed": 11826,
+    "route": "surge-1826.rou.xml",
+    "sha": "bb93a77a6ef2eff25916cece1038837bf562a5b421d96cfe94e6448fa7d60de9",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1827,
+    "seed": 11827,
+    "route": "surge-1827.rou.xml",
+    "sha": "31303239525ffb36504b2ef54f20fd1e40378f13cfc2217806a8a206b28b80e8",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1827,
+    "seed": 11827,
+    "route": "surge-1827.rou.xml",
+    "sha": "31303239525ffb36504b2ef54f20fd1e40378f13cfc2217806a8a206b28b80e8",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1827,
+    "seed": 11827,
+    "route": "surge-1827.rou.xml",
+    "sha": "31303239525ffb36504b2ef54f20fd1e40378f13cfc2217806a8a206b28b80e8",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1828,
+    "seed": 11828,
+    "route": "surge-1828.rou.xml",
+    "sha": "e0b4e09b3716a707f5a7d3eda81e85f44f753c5297ab0d5904af821d4ddcb59d",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1828,
+    "seed": 11828,
+    "route": "surge-1828.rou.xml",
+    "sha": "e0b4e09b3716a707f5a7d3eda81e85f44f753c5297ab0d5904af821d4ddcb59d",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1828,
+    "seed": 11828,
+    "route": "surge-1828.rou.xml",
+    "sha": "e0b4e09b3716a707f5a7d3eda81e85f44f753c5297ab0d5904af821d4ddcb59d",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1829,
+    "seed": 11829,
+    "route": "surge-1829.rou.xml",
+    "sha": "e5b788f7d2d08e43fffa9ea926b0c1750256172ebeecc49b14d7a4fd7e2e2aaa",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1829,
+    "seed": 11829,
+    "route": "surge-1829.rou.xml",
+    "sha": "e5b788f7d2d08e43fffa9ea926b0c1750256172ebeecc49b14d7a4fd7e2e2aaa",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1829,
+    "seed": 11829,
+    "route": "surge-1829.rou.xml",
+    "sha": "e5b788f7d2d08e43fffa9ea926b0c1750256172ebeecc49b14d7a4fd7e2e2aaa",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1830,
+    "seed": 11830,
+    "route": "surge-1830.rou.xml",
+    "sha": "5b34f0b77fb20dfb79e4e6cfa3ea4608a8d92da260f71727c7a958e04e2814d6",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1830,
+    "seed": 11830,
+    "route": "surge-1830.rou.xml",
+    "sha": "5b34f0b77fb20dfb79e4e6cfa3ea4608a8d92da260f71727c7a958e04e2814d6",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1830,
+    "seed": 11830,
+    "route": "surge-1830.rou.xml",
+    "sha": "5b34f0b77fb20dfb79e4e6cfa3ea4608a8d92da260f71727c7a958e04e2814d6",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1831,
+    "seed": 11831,
+    "route": "surge-1831.rou.xml",
+    "sha": "e9e9ee9d393d3ba6331fcd4772900fd20071053793d543ad01153a62e5dfaf5e",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1831,
+    "seed": 11831,
+    "route": "surge-1831.rou.xml",
+    "sha": "e9e9ee9d393d3ba6331fcd4772900fd20071053793d543ad01153a62e5dfaf5e",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1831,
+    "seed": 11831,
+    "route": "surge-1831.rou.xml",
+    "sha": "e9e9ee9d393d3ba6331fcd4772900fd20071053793d543ad01153a62e5dfaf5e",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1832,
+    "seed": 11832,
+    "route": "surge-1832.rou.xml",
+    "sha": "3d58d30e588234ad59913ca61f3347c5e1a882205032c217e65f1f4c49749f8f",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1832,
+    "seed": 11832,
+    "route": "surge-1832.rou.xml",
+    "sha": "3d58d30e588234ad59913ca61f3347c5e1a882205032c217e65f1f4c49749f8f",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1832,
+    "seed": 11832,
+    "route": "surge-1832.rou.xml",
+    "sha": "3d58d30e588234ad59913ca61f3347c5e1a882205032c217e65f1f4c49749f8f",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1833,
+    "seed": 11833,
+    "route": "surge-1833.rou.xml",
+    "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1833,
+    "seed": 11833,
+    "route": "surge-1833.rou.xml",
+    "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1833,
+    "seed": 11833,
+    "route": "surge-1833.rou.xml",
+    "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1834,
+    "seed": 11834,
+    "route": "surge-1834.rou.xml",
+    "sha": "41d0fc4ef132ccb091ce79bbd41571c2dfebc90e7272fbf50f207f4f0f8ef937",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1834,
+    "seed": 11834,
+    "route": "surge-1834.rou.xml",
+    "sha": "41d0fc4ef132ccb091ce79bbd41571c2dfebc90e7272fbf50f207f4f0f8ef937",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1834,
+    "seed": 11834,
+    "route": "surge-1834.rou.xml",
+    "sha": "41d0fc4ef132ccb091ce79bbd41571c2dfebc90e7272fbf50f207f4f0f8ef937",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1835,
+    "seed": 11835,
+    "route": "surge-1835.rou.xml",
+    "sha": "2affa0d61edeb1fbdb8f1719614acbf70b6330c3d888bc68e21a2191edfb1aec",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1835,
+    "seed": 11835,
+    "route": "surge-1835.rou.xml",
+    "sha": "2affa0d61edeb1fbdb8f1719614acbf70b6330c3d888bc68e21a2191edfb1aec",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1835,
+    "seed": 11835,
+    "route": "surge-1835.rou.xml",
+    "sha": "2affa0d61edeb1fbdb8f1719614acbf70b6330c3d888bc68e21a2191edfb1aec",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1836,
+    "seed": 11836,
+    "route": "surge-1836.rou.xml",
+    "sha": "3df1383453b65f541629a0ebf4491ceec9155262f8e43c2cf9a74f8a03c53a9d",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1836,
+    "seed": 11836,
+    "route": "surge-1836.rou.xml",
+    "sha": "3df1383453b65f541629a0ebf4491ceec9155262f8e43c2cf9a74f8a03c53a9d",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1836,
+    "seed": 11836,
+    "route": "surge-1836.rou.xml",
+    "sha": "3df1383453b65f541629a0ebf4491ceec9155262f8e43c2cf9a74f8a03c53a9d",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1837,
+    "seed": 11837,
+    "route": "surge-1837.rou.xml",
+    "sha": "90865ad8d0073e878173e5e8966197632eb75afdb61972c964753656526677a5",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1837,
+    "seed": 11837,
+    "route": "surge-1837.rou.xml",
+    "sha": "90865ad8d0073e878173e5e8966197632eb75afdb61972c964753656526677a5",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1837,
+    "seed": 11837,
+    "route": "surge-1837.rou.xml",
+    "sha": "90865ad8d0073e878173e5e8966197632eb75afdb61972c964753656526677a5",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1838,
+    "seed": 11838,
+    "route": "surge-1838.rou.xml",
+    "sha": "3aa9dd6381470a2c8b470208e60ee1004784f9cdc2961e671baf48ded41b333a",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1838,
+    "seed": 11838,
+    "route": "surge-1838.rou.xml",
+    "sha": "3aa9dd6381470a2c8b470208e60ee1004784f9cdc2961e671baf48ded41b333a",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1838,
+    "seed": 11838,
+    "route": "surge-1838.rou.xml",
+    "sha": "3aa9dd6381470a2c8b470208e60ee1004784f9cdc2961e671baf48ded41b333a",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1839,
+    "seed": 11839,
+    "route": "surge-1839.rou.xml",
+    "sha": "5457ec8552da729362fd21f3fa4dd447d575acd1c8c97888b7d0379840e64e5d",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1839,
+    "seed": 11839,
+    "route": "surge-1839.rou.xml",
+    "sha": "5457ec8552da729362fd21f3fa4dd447d575acd1c8c97888b7d0379840e64e5d",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1839,
+    "seed": 11839,
+    "route": "surge-1839.rou.xml",
+    "sha": "5457ec8552da729362fd21f3fa4dd447d575acd1c8c97888b7d0379840e64e5d",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1840,
+    "seed": 11840,
+    "route": "surge-1840.rou.xml",
+    "sha": "d37968e6979b7a65c92a66f5b86d8f1433db6c9503ad450d24474873bc4f39ab",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1840,
+    "seed": 11840,
+    "route": "surge-1840.rou.xml",
+    "sha": "d37968e6979b7a65c92a66f5b86d8f1433db6c9503ad450d24474873bc4f39ab",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1840,
+    "seed": 11840,
+    "route": "surge-1840.rou.xml",
+    "sha": "d37968e6979b7a65c92a66f5b86d8f1433db6c9503ad450d24474873bc4f39ab",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1841,
+    "seed": 11841,
+    "route": "surge-1841.rou.xml",
+    "sha": "9c84562fd72eb87a65890def7c4d8e5abe0989c87d846b5d470b9f0e96c0790a",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1841,
+    "seed": 11841,
+    "route": "surge-1841.rou.xml",
+    "sha": "9c84562fd72eb87a65890def7c4d8e5abe0989c87d846b5d470b9f0e96c0790a",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1841,
+    "seed": 11841,
+    "route": "surge-1841.rou.xml",
+    "sha": "9c84562fd72eb87a65890def7c4d8e5abe0989c87d846b5d470b9f0e96c0790a",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1842,
+    "seed": 11842,
+    "route": "surge-1842.rou.xml",
+    "sha": "2d3144fba991150de613ab533af062e3b18751dd534b4fcbc58a34aa4157fdba",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1842,
+    "seed": 11842,
+    "route": "surge-1842.rou.xml",
+    "sha": "2d3144fba991150de613ab533af062e3b18751dd534b4fcbc58a34aa4157fdba",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1842,
+    "seed": 11842,
+    "route": "surge-1842.rou.xml",
+    "sha": "2d3144fba991150de613ab533af062e3b18751dd534b4fcbc58a34aa4157fdba",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1843,
+    "seed": 11843,
+    "route": "surge-1843.rou.xml",
+    "sha": "ee48df738f1697921b35a02433d8f2ad763a4b459db71a3171b2022fdb9c03ba",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1843,
+    "seed": 11843,
+    "route": "surge-1843.rou.xml",
+    "sha": "ee48df738f1697921b35a02433d8f2ad763a4b459db71a3171b2022fdb9c03ba",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1843,
+    "seed": 11843,
+    "route": "surge-1843.rou.xml",
+    "sha": "ee48df738f1697921b35a02433d8f2ad763a4b459db71a3171b2022fdb9c03ba",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1844,
+    "seed": 11844,
+    "route": "surge-1844.rou.xml",
+    "sha": "54f9acc869e552a42617aba095e2d768d82e7fa3efe48841cef11c7a6c855099",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1844,
+    "seed": 11844,
+    "route": "surge-1844.rou.xml",
+    "sha": "54f9acc869e552a42617aba095e2d768d82e7fa3efe48841cef11c7a6c855099",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1844,
+    "seed": 11844,
+    "route": "surge-1844.rou.xml",
+    "sha": "54f9acc869e552a42617aba095e2d768d82e7fa3efe48841cef11c7a6c855099",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1845,
+    "seed": 11845,
+    "route": "surge-1845.rou.xml",
+    "sha": "9de1938e4cb5b4b0fbb8875a4efa23d0d588945c76e7ac5e6206dccdfdd168e3",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1845,
+    "seed": 11845,
+    "route": "surge-1845.rou.xml",
+    "sha": "9de1938e4cb5b4b0fbb8875a4efa23d0d588945c76e7ac5e6206dccdfdd168e3",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1845,
+    "seed": 11845,
+    "route": "surge-1845.rou.xml",
+    "sha": "9de1938e4cb5b4b0fbb8875a4efa23d0d588945c76e7ac5e6206dccdfdd168e3",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1846,
+    "seed": 11846,
+    "route": "surge-1846.rou.xml",
+    "sha": "e65cd125bb06ade835b10e2364d34548785bba468af8c34a6c538134d24044c3",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1846,
+    "seed": 11846,
+    "route": "surge-1846.rou.xml",
+    "sha": "e65cd125bb06ade835b10e2364d34548785bba468af8c34a6c538134d24044c3",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1846,
+    "seed": 11846,
+    "route": "surge-1846.rou.xml",
+    "sha": "e65cd125bb06ade835b10e2364d34548785bba468af8c34a6c538134d24044c3",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1847,
+    "seed": 11847,
+    "route": "surge-1847.rou.xml",
+    "sha": "d031507ddb18cea63d67ee2683a57bc4813590547ceb8c5a39d2d3e836a9c954",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1847,
+    "seed": 11847,
+    "route": "surge-1847.rou.xml",
+    "sha": "d031507ddb18cea63d67ee2683a57bc4813590547ceb8c5a39d2d3e836a9c954",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1847,
+    "seed": 11847,
+    "route": "surge-1847.rou.xml",
+    "sha": "d031507ddb18cea63d67ee2683a57bc4813590547ceb8c5a39d2d3e836a9c954",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1848,
+    "seed": 11848,
+    "route": "surge-1848.rou.xml",
+    "sha": "b24f3d727816529a876e086850f61d5d8f8594a8e730c63544aac5ad16465170",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1848,
+    "seed": 11848,
+    "route": "surge-1848.rou.xml",
+    "sha": "b24f3d727816529a876e086850f61d5d8f8594a8e730c63544aac5ad16465170",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1848,
+    "seed": 11848,
+    "route": "surge-1848.rou.xml",
+    "sha": "b24f3d727816529a876e086850f61d5d8f8594a8e730c63544aac5ad16465170",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1849,
+    "seed": 11849,
+    "route": "surge-1849.rou.xml",
+    "sha": "32c9d388ece331096e9c0193bff8109556ec480b21ecabb88da4562647847763",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1849,
+    "seed": 11849,
+    "route": "surge-1849.rou.xml",
+    "sha": "32c9d388ece331096e9c0193bff8109556ec480b21ecabb88da4562647847763",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1849,
+    "seed": 11849,
+    "route": "surge-1849.rou.xml",
+    "sha": "32c9d388ece331096e9c0193bff8109556ec480b21ecabb88da4562647847763",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1850,
+    "seed": 11850,
+    "route": "surge-1850.rou.xml",
+    "sha": "656a0e17e5e60a0137925f2875aa55d8335875140a1dca8fa3e670aff535ffd8",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1850,
+    "seed": 11850,
+    "route": "surge-1850.rou.xml",
+    "sha": "656a0e17e5e60a0137925f2875aa55d8335875140a1dca8fa3e670aff535ffd8",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1850,
+    "seed": 11850,
+    "route": "surge-1850.rou.xml",
+    "sha": "656a0e17e5e60a0137925f2875aa55d8335875140a1dca8fa3e670aff535ffd8",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1851,
+    "seed": 11851,
+    "route": "surge-1851.rou.xml",
+    "sha": "899a94960cfd9aaf52e294c92923cf582becf2c6aeac7c298be5da30d26d0e7a",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1851,
+    "seed": 11851,
+    "route": "surge-1851.rou.xml",
+    "sha": "899a94960cfd9aaf52e294c92923cf582becf2c6aeac7c298be5da30d26d0e7a",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1851,
+    "seed": 11851,
+    "route": "surge-1851.rou.xml",
+    "sha": "899a94960cfd9aaf52e294c92923cf582becf2c6aeac7c298be5da30d26d0e7a",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1852,
+    "seed": 11852,
+    "route": "surge-1852.rou.xml",
+    "sha": "8fbc961dd536c2c27d14f7493b06de8a7243073b9f03706acbe77ca70f25d832",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1852,
+    "seed": 11852,
+    "route": "surge-1852.rou.xml",
+    "sha": "8fbc961dd536c2c27d14f7493b06de8a7243073b9f03706acbe77ca70f25d832",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1852,
+    "seed": 11852,
+    "route": "surge-1852.rou.xml",
+    "sha": "8fbc961dd536c2c27d14f7493b06de8a7243073b9f03706acbe77ca70f25d832",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1853,
+    "seed": 11853,
+    "route": "surge-1853.rou.xml",
+    "sha": "701738249ddfd05db8fe7c5dacb10de65fe560fa9750d2a9eadf2ba014f78f83",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1853,
+    "seed": 11853,
+    "route": "surge-1853.rou.xml",
+    "sha": "701738249ddfd05db8fe7c5dacb10de65fe560fa9750d2a9eadf2ba014f78f83",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1853,
+    "seed": 11853,
+    "route": "surge-1853.rou.xml",
+    "sha": "701738249ddfd05db8fe7c5dacb10de65fe560fa9750d2a9eadf2ba014f78f83",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1854,
+    "seed": 11854,
+    "route": "surge-1854.rou.xml",
+    "sha": "e103f3999a06ea6da5655acffcddf92e5204a11eb0b3da8862187194c77a2562",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1854,
+    "seed": 11854,
+    "route": "surge-1854.rou.xml",
+    "sha": "e103f3999a06ea6da5655acffcddf92e5204a11eb0b3da8862187194c77a2562",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1854,
+    "seed": 11854,
+    "route": "surge-1854.rou.xml",
+    "sha": "e103f3999a06ea6da5655acffcddf92e5204a11eb0b3da8862187194c77a2562",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1855,
+    "seed": 11855,
+    "route": "surge-1855.rou.xml",
+    "sha": "f0ba8525c318ba09d17feae0fa4c048d664d2ef7f21c85187aaa82ee91468323",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1855,
+    "seed": 11855,
+    "route": "surge-1855.rou.xml",
+    "sha": "f0ba8525c318ba09d17feae0fa4c048d664d2ef7f21c85187aaa82ee91468323",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1855,
+    "seed": 11855,
+    "route": "surge-1855.rou.xml",
+    "sha": "f0ba8525c318ba09d17feae0fa4c048d664d2ef7f21c85187aaa82ee91468323",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1856,
+    "seed": 11856,
+    "route": "surge-1856.rou.xml",
+    "sha": "12a32a17e321b015346d7b7bc357349612b7131e3b9521e94fa3fccf3b55cec2",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1856,
+    "seed": 11856,
+    "route": "surge-1856.rou.xml",
+    "sha": "12a32a17e321b015346d7b7bc357349612b7131e3b9521e94fa3fccf3b55cec2",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1856,
+    "seed": 11856,
+    "route": "surge-1856.rou.xml",
+    "sha": "12a32a17e321b015346d7b7bc357349612b7131e3b9521e94fa3fccf3b55cec2",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1857,
+    "seed": 11857,
+    "route": "surge-1857.rou.xml",
+    "sha": "7cb0830f124a88c52b21638c23380296d678aec2660c16f84b4afaf111d8b656",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1857,
+    "seed": 11857,
+    "route": "surge-1857.rou.xml",
+    "sha": "7cb0830f124a88c52b21638c23380296d678aec2660c16f84b4afaf111d8b656",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1857,
+    "seed": 11857,
+    "route": "surge-1857.rou.xml",
+    "sha": "7cb0830f124a88c52b21638c23380296d678aec2660c16f84b4afaf111d8b656",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1858,
+    "seed": 11858,
+    "route": "surge-1858.rou.xml",
+    "sha": "b17187eb509ae5018e49c09c604774e811eb5a15f5853435625e6d6ad7bef42e",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1858,
+    "seed": 11858,
+    "route": "surge-1858.rou.xml",
+    "sha": "b17187eb509ae5018e49c09c604774e811eb5a15f5853435625e6d6ad7bef42e",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1858,
+    "seed": 11858,
+    "route": "surge-1858.rou.xml",
+    "sha": "b17187eb509ae5018e49c09c604774e811eb5a15f5853435625e6d6ad7bef42e",
+    "arm": "traffic",
+    "threshold": 34
+  },
+  {
+    "trace": 1859,
+    "seed": 11859,
+    "route": "surge-1859.rou.xml",
+    "sha": "49b5921b453dffe7b4b1c273ce2617602d9802a014e7fec2e4d218d8055e2fad",
+    "arm": "original",
+    "threshold": 34
+  },
+  {
+    "trace": 1859,
+    "seed": 11859,
+    "route": "surge-1859.rou.xml",
+    "sha": "49b5921b453dffe7b4b1c273ce2617602d9802a014e7fec2e4d218d8055e2fad",
+    "arm": "warning",
+    "threshold": 34
+  },
+  {
+    "trace": 1859,
+    "seed": 11859,
+    "route": "surge-1859.rou.xml",
+    "sha": "49b5921b453dffe7b4b1c273ce2617602d9802a014e7fec2e4d218d8055e2fad",
+    "arm": "traffic",
+    "threshold": 34
+  }
+]

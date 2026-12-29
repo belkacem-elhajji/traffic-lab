@@ -1,0 +1,21 @@
+{
+  "code": "bb322996beea04b5682bd8b2cb596f53acc116beac747f7af7374b6a16128dc1",
+  "hashes": {
+    "37": "925b5f05960b3bbee0007e7d11d7c35534c92612655ea53ac85ee3a095f21ad7",
+    "28": "17b24036479d39537c72f300683870028348a80dd318f6b7337717d775117c01"
+  },
+  "base": "6331f1d",
+  "rules": [
+    "pressure",
+    "conflict",
+    "persistent",
+    "joint",
+    "dual",
+    "across",
+    "peer_conflict",
+    "peer_persistent",
+    "slowing",
+    "remember_peer"
+  ],
+  "selection": "Phase 37 zero except 1520 +5, Phase 28 all. Case-enriched, no prevalence estimate."
+}

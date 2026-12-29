@@ -1,0 +1,32 @@
+{
+  "code": "08a993a8f24777d2b9d484f2f2dc995966e31de6fc8a60258bff672263901d27",
+  "manifest": "087dc7a84e644e9f644bade866d64475679e203f95dafee6949c2061eebdb998",
+  "loader": "76bff482317eff80c534af53457c99445a4cf6d58b68d8148ae549ea07f0150d",
+  "windows": 1600,
+  "accepted": 160,
+  "traces": 80,
+  "unique_inputs": 160,
+  "unique_delays": 160,
+  "choices": 56755,
+  "switches": 55899,
+  "groups": {
+    "red_heavy": 113,
+    "green_heavy": 39,
+    "close": 8
+  },
+  "ages": {
+    "30": 40,
+    "45": 40,
+    "35": 40,
+    "55": 40
+  },
+  "stop_range": [
+    10,
+    90
+  ],
+  "counts": {
+    "J1": 80,
+    "J2": 80
+  },
+  "fallback": 0
+}

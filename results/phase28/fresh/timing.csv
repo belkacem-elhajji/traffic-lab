@@ -1,0 +1,9 @@
+trace,light,mode,onset,last_exit,first_alarm,timely_alarm,lead,lead_vs_last_exit
+1709,J2,continuous,2014,1984,1977,1977,37,7
+1709,J2,legal,2014,1984,1977,1977,37,7
+1739,J2,continuous,1093,1034,426,1054,39,-20
+1739,J2,legal,1093,1034,426,1086,7,-52
+1758,J1,continuous,1371,1373,1383,,,
+1758,J1,legal,1371,1373,1400,,,
+1758,J2,continuous,1355,1298,654,1318,37,-20
+1758,J2,legal,1355,1298,657,1350,5,-52

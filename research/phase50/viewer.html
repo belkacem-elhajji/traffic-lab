@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Lab | SUMO replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081822;color:#e8f4f4;font:15px system-ui}main{max-width:1280px;margin:auto;padding:3vw}header,.bar,.stat{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+small{color:#7edbce;letter-spacing:2px;font-weight:650}h1{font-size:clamp(28px,4vw,48px);margin:7px 0;letter-spacing:-1.6px}p,footer{color:#adc3ce;line-height:1.55}p{margin:0 0 18px}
+select,button{padding:10px 14px;color:inherit;background:#173444;border:1px solid #335466;border-radius:8px;font:inherit;cursor:pointer}button{background:#83ebcd;color:#07221a;font-weight:700;min-width:94px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}article,.controls{background:#0e2634;border:1px solid #244554;border-radius:16px;overflow:hidden}.bar,.controls{padding:16px}article select{font-size:17px;font-weight:600}b{color:#fff;font-variant-numeric:tabular-nums}canvas{width:100%;display:block}.stat{padding:10px 16px;color:#a8c4ce;font-size:13px}input{width:100%;accent-color:#81e7cd;margin:12px 0}time{font:600 19px monospace}footer{margin-top:16px;font-size:13px}i{display:inline-block;width:10px;height:10px;background:#74e9d2;border-radius:3px}i+span{margin-right:16px}i.wait{background:#ffab69}label{color:#b4cad4}label select{color:white;margin-left:6px}
+@media(max-width:760px){section{grid-template-columns:1fr}main{padding:14px}.bar{padding:10px}}
+</style>
+<main><header><div><small>SUMO  /  TWO INTERSECTIONS</small><h1>Traffic Lab</h1></div>
+<label>Demand <select id="reg"><option value="light">Light</option><option value="directional" selected>Directional</option><option value="surge">Surge</option></select></label></header>
+<p>Compare two signal controllers on identical scheduled traffic. <span id="trace"></span></p>
+<div class="bar" style="padding:0"><div><i></i><span> Moving</span><i class="wait"></i><span> Halted</span></div><span>Signal bars show the active direction</span></div>
+<section id="panels"></section>
+<div class="controls"><div class="bar" style="padding:0"><button id="play">Play</button><time id="clock"></time><label>Speed <select id="speed"><option>1</option><option>4</option><option selected>10</option><option>30</option><option>60</option></select> ×</label></div>
+<input aria-label="Simulation second" id="seek" type="range" min="0" max="1499" value="599">
+<div class="stat" style="padding:0"><span>0 s</span><span>Halted vehicles over 1,500 seconds · shared scale</span><span>1,500 s</span></div></div>
+<footer>Recorded SUMO positions at one-second intervals. Vehicle sizes and lanes are enlarged for clarity. Vehicles waiting outside the network are excluded from the map. The trace ends here at the demand horizon. The full evaluation also includes entry delays and time to clear the network. Use the SUMO package to inspect complete trajectories.</footer>
+</main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id);
+let tick=599,playing=false,previous=0,version=0,active=[];
+for(let z=0;z<2;z++){
+ $('panels').insertAdjacentHTML('beforeend','<article><div class="bar"><select aria-label="Controller '+(z+1)+'" id="sel'+z+'"><option value="B11">Agent B</option><option value="pressure">Max Pressure</option><option value="hybrid11">Hybrid</option></select><b id="q'+z+'"></b></div><canvas id="map'+z+'" width="1400" height="800"></canvas><div class="stat" id="stat'+z+'"></div><canvas id="plot'+z+'" width="1000" height="126"></canvas></article>');
+ $('sel'+z).value=z?'pressure':'B11';$('sel'+z).onchange=load;
+}
+async function unpack(r){
+ if(r.buf)return;
+ const compressed=Uint8Array.from(atob(r.frames),x=>x.charCodeAt(0));
+ const buf=new DataView(await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ let offsets=[],i=0;
+ for(let j=0;j<1500;j++){offsets.push(i);i+=2+4*buf.getUint16(i,true)}
+ if(i!==buf.byteLength)throw Error('Incomplete frames');
+ r.offsets=offsets;r.buf=buf;
+}
+async function load(){
+ const id=++version,group=data[$('reg').value],selected=[0,1].map(z=>group[$('sel'+z).value]);
+ $('play').disabled=true;
+ try{await Promise.all(selected.map(unpack))}catch(e){$('trace').textContent='Open in current Chrome, Firefox or Edge. '+e;return}
+ if(id!==version)return;active=selected;$('play').disabled=false;
+ $('trace').textContent='Trace '+active[0].trace+' · learned seed 11';draw();
+}
+function draw(){
+ if(!active.length)return;
+ const t=Math.floor(tick),max=Math.max(1,...active.flatMap(r=>r.queues));
+ $('clock').textContent=(t+1)+' / 1,500 s';$('seek').value=t;
+ active.forEach((r,z)=>{
+ const c=$('map'+z).getContext('2d');c.setTransform(2,0,0,2,0,0);
+ const box=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ box(0,0,700,400,'#0b202c');
+ for(let x=0;x<700;x+=25)for(let y=0;y<400;y+=25)box(x,y,1,1,'#30505e');
+ for(const [w,color] of [[22,'#425664'],[20,'#243945']]){
+ box(0,200-w/2,700,w,color);for(const x of [200,500])box(x-w/2,0,w,400,color)}
+ for(let i=0;i<700;i+=14){box(i,200,7,.6,'#91a7b3');if(i<400)for(const x of [200,500])box(x,i,.6,7,'#91a7b3')}
+ c.font='bold 14px system-ui';c.fillStyle='#b8d3df';c.fillText('E0',14,178);c.fillText('−E6',650,178);
+ let info=[];
+ [200,500].forEach((x,j)=>{
+ const h=Number(r.lights[2*t+j]),vert=h<2,col=h%2?'#ffcd58':'#43f39c';
+ box(x-11,189,22,22,'#243945');
+ for(const s of [-1,1]){box(x-9,199+14*s,18,3,vert?col:'#fa7175');box(x+14*s-1,191,3,18,vert?'#fa7175':col)}
+ c.fillStyle='#b8d3df';c.fillText('J'+(j+1),x+24,175);c.fillText(j?'−E4':'−E2',x-54,24);c.fillText(j?'−E5':'−E3',x-54,385);
+ info.push('J'+(j+1)+' '+(h%2?'yellow':vert?'north–south':'east–west'));
+ });
+ const b=r.buf,o=r.offsets[t],n=b.getUint16(o,true);
+ for(let i=0;i<n;i++){
+ let v=b.getUint32(o+2+i*4,true),x=(v&4095)/4,y=((v>>>12)&2047)/4;
+ c.save();c.translate(x,y);c.rotate(((v>>>23)&255)*Math.PI/128);box(-1.35,-3,2.7,6,v>>>31?'#ffab69':'#74e9d2');c.restore()
+ }
+ $('q'+z).textContent=r.queues[t]+' halted';$('stat'+z).innerHTML=[n+' on road',...info].map(x=>'<span>'+x+'</span>').join('');
+ const g=$('plot'+z).getContext('2d');g.clearRect(0,0,1000,126);g.beginPath();g.moveTo(0,126);
+ r.queues.forEach((v,i)=>g.lineTo(i*1000/1499,124-v*116/max));g.strokeStyle='#5bdcc2';g.lineWidth=2;g.stroke();g.lineTo(1000,126);g.fillStyle='#1d565a';g.fill();g.fillStyle='white';g.fillRect(t*998/1499,0,2,126)
+ });
+}
+function toggle(){if(tick>=1499)tick=0;playing=!playing;previous=performance.now();$('play').textContent=playing?'Pause':'Play'}
+$('play').onclick=toggle;$('reg').onchange=load;$('seek').oninput=e=>{tick=+e.target.value;draw()};
+function frame(now){if(playing&&active.length){let last=Math.floor(tick);tick=Math.min(1499,tick+(now-previous)*Number($('speed').value)/1000);previous=now;if(Math.floor(tick)!==last)draw();if(tick>=1499){playing=false;$('play').textContent='Play'}}requestAnimationFrame(frame)}
+load();requestAnimationFrame(frame);
+</script></html>

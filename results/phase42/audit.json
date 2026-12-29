@@ -1,0 +1,12 @@
+{
+  "code": "a73cc0f6653b7dcf2532d0ba8d943527ecd929a3062d9779192c633000bdcc16",
+  "collector": "3c64b9d9096041bfe4c8c95228afbc0d7654d8fa1620f9be0c5881b42cd9bc38",
+  "plan": "c89a366c07a8666173e34ab0034b61b80e918d9949a4e9e0f85ace94c1c9692b",
+  "evidence": "fb13aa39b2715bcd01997fb828ba95b2d321eb8723e7df824f1a7ae800726590",
+  "runs": 368,
+  "historical": 36,
+  "failed": 0,
+  "summed_run_seconds": 1403.209,
+  "collisions": 0,
+  "teleports": 0
+}

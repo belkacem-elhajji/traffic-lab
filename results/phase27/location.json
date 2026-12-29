@@ -1,0 +1,21 @@
+[
+  {
+    "trace": 1621,
+    "classification": "gridlock",
+    "onset": 1224,
+    "last": 1360.0,
+    "actual_J1": [],
+    "mirror": [],
+    "final": {
+      "t": 6000,
+      "flow": 0,
+      "gap": 4809,
+      "inside": 5,
+      "first": 4845,
+      "second": 4844,
+      "third": 4783,
+      "occupants": ":J2_0_0=v479_3 :J2_11_0=v693_2 :J2_14_0=v571_4 :J2_4_0=v522_5 :J2_4_0=v526_5"
+    },
+    "folder": "monitor-1eyz7ngx"
+  }
+]

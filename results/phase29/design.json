@@ -1,0 +1,1813 @@
+{
+  "cases": [
+    {
+      "panel": "first",
+      "trace": 1700,
+      "light": "J2",
+      "t": 657,
+      "arm": "extend",
+      "ends": {
+        "J2": 687
+      },
+      "base": "passive-1700-qwael6w4",
+      "route": "surge-1700.rou.xml",
+      "sha": "5711e069eb46c631c193004245b72d1b7cc5145cee0e6c5cb6cf9a696764ec5f"
+    },
+    {
+      "panel": "first",
+      "trace": 1700,
+      "light": "J2",
+      "t": 657,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 657
+      },
+      "base": "passive-1700-qwael6w4",
+      "route": "surge-1700.rou.xml",
+      "sha": "5711e069eb46c631c193004245b72d1b7cc5145cee0e6c5cb6cf9a696764ec5f"
+    },
+    {
+      "panel": "first",
+      "trace": 1700,
+      "light": "J2",
+      "t": 657,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 668,
+        "J2": 668
+      },
+      "base": "passive-1700-qwael6w4",
+      "route": "surge-1700.rou.xml",
+      "sha": "5711e069eb46c631c193004245b72d1b7cc5145cee0e6c5cb6cf9a696764ec5f"
+    },
+    {
+      "panel": "first",
+      "trace": 1701,
+      "light": "J2",
+      "t": 1185,
+      "arm": "extend",
+      "ends": {
+        "J2": 1215
+      },
+      "base": "passive-1701-y9naolpa",
+      "route": "surge-1701.rou.xml",
+      "sha": "6b1ab56ad02915ae6ce5c406cc25c0bf9817829753850ef95a0e817855cad41b"
+    },
+    {
+      "panel": "first",
+      "trace": 1701,
+      "light": "J2",
+      "t": 1185,
+      "arm": "early",
+      "ends": {
+        "J1": 1205,
+        "J2": 1185
+      },
+      "base": "passive-1701-y9naolpa",
+      "route": "surge-1701.rou.xml",
+      "sha": "6b1ab56ad02915ae6ce5c406cc25c0bf9817829753850ef95a0e817855cad41b"
+    },
+    {
+      "panel": "first",
+      "trace": 1701,
+      "light": "J2",
+      "t": 1185,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1205,
+        "J2": 1205
+      },
+      "base": "passive-1701-y9naolpa",
+      "route": "surge-1701.rou.xml",
+      "sha": "6b1ab56ad02915ae6ce5c406cc25c0bf9817829753850ef95a0e817855cad41b"
+    },
+    {
+      "panel": "first",
+      "trace": 1703,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1703-swwu_94n",
+      "route": "surge-1703.rou.xml",
+      "sha": "d895c1c7ee23374a0f458b9f9c8aeeab94d38e97aadd030c86f1ceafbe3f2e8e"
+    },
+    {
+      "panel": "first",
+      "trace": 1703,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1703-swwu_94n",
+      "route": "surge-1703.rou.xml",
+      "sha": "d895c1c7ee23374a0f458b9f9c8aeeab94d38e97aadd030c86f1ceafbe3f2e8e"
+    },
+    {
+      "panel": "first",
+      "trace": 1703,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1703-swwu_94n",
+      "route": "surge-1703.rou.xml",
+      "sha": "d895c1c7ee23374a0f458b9f9c8aeeab94d38e97aadd030c86f1ceafbe3f2e8e"
+    },
+    {
+      "panel": "first",
+      "trace": 1704,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1704-u01xk9nl",
+      "route": "surge-1704.rou.xml",
+      "sha": "1714b586cdb88ef435b1d14971ad2ca2b24e0b6eb3d6a3409340cabfc8fbcc0d"
+    },
+    {
+      "panel": "first",
+      "trace": 1704,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1704-u01xk9nl",
+      "route": "surge-1704.rou.xml",
+      "sha": "1714b586cdb88ef435b1d14971ad2ca2b24e0b6eb3d6a3409340cabfc8fbcc0d"
+    },
+    {
+      "panel": "first",
+      "trace": 1704,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1704-u01xk9nl",
+      "route": "surge-1704.rou.xml",
+      "sha": "1714b586cdb88ef435b1d14971ad2ca2b24e0b6eb3d6a3409340cabfc8fbcc0d"
+    },
+    {
+      "panel": "first",
+      "trace": 1706,
+      "light": "J2",
+      "t": 657,
+      "arm": "extend",
+      "ends": {
+        "J2": 687
+      },
+      "base": "passive-1706-p5qwwdib",
+      "route": "surge-1706.rou.xml",
+      "sha": "269a5c83b1b3e8a48b241a40f03c74fddc3506a15e00cd4ddb36210c44b4082b"
+    },
+    {
+      "panel": "first",
+      "trace": 1706,
+      "light": "J2",
+      "t": 657,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 657
+      },
+      "base": "passive-1706-p5qwwdib",
+      "route": "surge-1706.rou.xml",
+      "sha": "269a5c83b1b3e8a48b241a40f03c74fddc3506a15e00cd4ddb36210c44b4082b"
+    },
+    {
+      "panel": "first",
+      "trace": 1706,
+      "light": "J2",
+      "t": 657,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 668,
+        "J2": 668
+      },
+      "base": "passive-1706-p5qwwdib",
+      "route": "surge-1706.rou.xml",
+      "sha": "269a5c83b1b3e8a48b241a40f03c74fddc3506a15e00cd4ddb36210c44b4082b"
+    },
+    {
+      "panel": "first",
+      "trace": 1707,
+      "light": "J1",
+      "t": 1612,
+      "arm": "extend",
+      "ends": {
+        "J1": 1642
+      },
+      "base": "passive-1707-js4n5d1m",
+      "route": "surge-1707.rou.xml",
+      "sha": "bb0007f27b402b69a7d440988ea2533e0ea541afd9cd7dbe7652eeb5fdb6555c"
+    },
+    {
+      "panel": "first",
+      "trace": 1707,
+      "light": "J1",
+      "t": 1612,
+      "arm": "early",
+      "ends": {
+        "J1": 1612,
+        "J2": 1614
+      },
+      "base": "passive-1707-js4n5d1m",
+      "route": "surge-1707.rou.xml",
+      "sha": "bb0007f27b402b69a7d440988ea2533e0ea541afd9cd7dbe7652eeb5fdb6555c"
+    },
+    {
+      "panel": "first",
+      "trace": 1707,
+      "light": "J1",
+      "t": 1612,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1614,
+        "J2": 1614
+      },
+      "base": "passive-1707-js4n5d1m",
+      "route": "surge-1707.rou.xml",
+      "sha": "bb0007f27b402b69a7d440988ea2533e0ea541afd9cd7dbe7652eeb5fdb6555c"
+    },
+    {
+      "panel": "first",
+      "trace": 1708,
+      "light": "J2",
+      "t": 657,
+      "arm": "extend",
+      "ends": {
+        "J2": 687
+      },
+      "base": "passive-1708-q9ocuxq8",
+      "route": "surge-1708.rou.xml",
+      "sha": "420ef43c1659a039dce9d7f8774ac2ec99a9a6b482686abdfc2832e4eb136da4"
+    },
+    {
+      "panel": "first",
+      "trace": 1708,
+      "light": "J2",
+      "t": 657,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 657
+      },
+      "base": "passive-1708-q9ocuxq8",
+      "route": "surge-1708.rou.xml",
+      "sha": "420ef43c1659a039dce9d7f8774ac2ec99a9a6b482686abdfc2832e4eb136da4"
+    },
+    {
+      "panel": "first",
+      "trace": 1708,
+      "light": "J2",
+      "t": 657,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 668,
+        "J2": 668
+      },
+      "base": "passive-1708-q9ocuxq8",
+      "route": "surge-1708.rou.xml",
+      "sha": "420ef43c1659a039dce9d7f8774ac2ec99a9a6b482686abdfc2832e4eb136da4"
+    },
+    {
+      "panel": "first",
+      "trace": 1709,
+      "light": "J2",
+      "t": 1977,
+      "arm": "extend",
+      "ends": {
+        "J2": 2007
+      },
+      "base": "passive-1709-zh532735",
+      "route": "surge-1709.rou.xml",
+      "sha": "bc8b0e037bbff23a25594b0ac8cbd60b4e7f39383d2da15db8d5860f874a300e"
+    },
+    {
+      "panel": "first",
+      "trace": 1709,
+      "light": "J2",
+      "t": 1977,
+      "arm": "early",
+      "ends": {
+        "J1": 2006,
+        "J2": 1977
+      },
+      "base": "passive-1709-zh532735",
+      "route": "surge-1709.rou.xml",
+      "sha": "bc8b0e037bbff23a25594b0ac8cbd60b4e7f39383d2da15db8d5860f874a300e"
+    },
+    {
+      "panel": "first",
+      "trace": 1709,
+      "light": "J2",
+      "t": 1977,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 2006,
+        "J2": 2006
+      },
+      "base": "passive-1709-zh532735",
+      "route": "surge-1709.rou.xml",
+      "sha": "bc8b0e037bbff23a25594b0ac8cbd60b4e7f39383d2da15db8d5860f874a300e"
+    },
+    {
+      "panel": "first",
+      "trace": 1710,
+      "light": "J2",
+      "t": 1383,
+      "arm": "extend",
+      "ends": {
+        "J2": 1413
+      },
+      "base": "passive-1710-m0wu3y3n",
+      "route": "surge-1710.rou.xml",
+      "sha": "b03e71aa1ba3d8acfee3622ebcb6e024116f4c1e5da5e759a44712a4b023db51"
+    },
+    {
+      "panel": "first",
+      "trace": 1710,
+      "light": "J2",
+      "t": 1383,
+      "arm": "early",
+      "ends": {
+        "J1": 1401,
+        "J2": 1383
+      },
+      "base": "passive-1710-m0wu3y3n",
+      "route": "surge-1710.rou.xml",
+      "sha": "b03e71aa1ba3d8acfee3622ebcb6e024116f4c1e5da5e759a44712a4b023db51"
+    },
+    {
+      "panel": "first",
+      "trace": 1710,
+      "light": "J2",
+      "t": 1383,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1401,
+        "J2": 1401
+      },
+      "base": "passive-1710-m0wu3y3n",
+      "route": "surge-1710.rou.xml",
+      "sha": "b03e71aa1ba3d8acfee3622ebcb6e024116f4c1e5da5e759a44712a4b023db51"
+    },
+    {
+      "panel": "first",
+      "trace": 1711,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1711-ub65v79v",
+      "route": "surge-1711.rou.xml",
+      "sha": "65dafbf3662fd8f363200d3813c6829f0e60fa9c5762bdf0b0213be1c816ef98"
+    },
+    {
+      "panel": "first",
+      "trace": 1711,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1711-ub65v79v",
+      "route": "surge-1711.rou.xml",
+      "sha": "65dafbf3662fd8f363200d3813c6829f0e60fa9c5762bdf0b0213be1c816ef98"
+    },
+    {
+      "panel": "first",
+      "trace": 1711,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1711-ub65v79v",
+      "route": "surge-1711.rou.xml",
+      "sha": "65dafbf3662fd8f363200d3813c6829f0e60fa9c5762bdf0b0213be1c816ef98"
+    },
+    {
+      "panel": "first",
+      "trace": 1712,
+      "light": "J1",
+      "t": 1331,
+      "arm": "extend",
+      "ends": {
+        "J1": 1361
+      },
+      "base": "passive-1712-yh4vxzr3",
+      "route": "surge-1712.rou.xml",
+      "sha": "8ba69e34f701a1df9a53e339987721d89a89ad3a630b5c229a2385579b6c5a8f"
+    },
+    {
+      "panel": "first",
+      "trace": 1712,
+      "light": "J1",
+      "t": 1331,
+      "arm": "early",
+      "ends": {
+        "J1": 1331,
+        "J2": 1350
+      },
+      "base": "passive-1712-yh4vxzr3",
+      "route": "surge-1712.rou.xml",
+      "sha": "8ba69e34f701a1df9a53e339987721d89a89ad3a630b5c229a2385579b6c5a8f"
+    },
+    {
+      "panel": "first",
+      "trace": 1712,
+      "light": "J1",
+      "t": 1331,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1350,
+        "J2": 1350
+      },
+      "base": "passive-1712-yh4vxzr3",
+      "route": "surge-1712.rou.xml",
+      "sha": "8ba69e34f701a1df9a53e339987721d89a89ad3a630b5c229a2385579b6c5a8f"
+    },
+    {
+      "panel": "first",
+      "trace": 1713,
+      "light": "J1",
+      "t": 1593,
+      "arm": "extend",
+      "ends": {
+        "J1": 1623
+      },
+      "base": "passive-1713-j3o0aig2",
+      "route": "surge-1713.rou.xml",
+      "sha": "98815410126af3c03878187d7962fa2ca95f83fa5da271cf52cc6b8434546323"
+    },
+    {
+      "panel": "first",
+      "trace": 1713,
+      "light": "J1",
+      "t": 1593,
+      "arm": "early",
+      "ends": {
+        "J1": 1593,
+        "J2": 1614
+      },
+      "base": "passive-1713-j3o0aig2",
+      "route": "surge-1713.rou.xml",
+      "sha": "98815410126af3c03878187d7962fa2ca95f83fa5da271cf52cc6b8434546323"
+    },
+    {
+      "panel": "first",
+      "trace": 1713,
+      "light": "J1",
+      "t": 1593,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1614,
+        "J2": 1614
+      },
+      "base": "passive-1713-j3o0aig2",
+      "route": "surge-1713.rou.xml",
+      "sha": "98815410126af3c03878187d7962fa2ca95f83fa5da271cf52cc6b8434546323"
+    },
+    {
+      "panel": "first",
+      "trace": 1714,
+      "light": "J1",
+      "t": 686,
+      "arm": "extend",
+      "ends": {
+        "J1": 698
+      },
+      "base": "passive-1714-e5df9v1q",
+      "route": "surge-1714.rou.xml",
+      "sha": "1fcf62bf67d9dfb4ffed42e59e3c7be6a236e8afa3307259502aae4dad67b2cb"
+    },
+    {
+      "panel": "first",
+      "trace": 1714,
+      "light": "J1",
+      "t": 686,
+      "arm": "early",
+      "ends": {
+        "J1": 686,
+        "J2": 690
+      },
+      "base": "passive-1714-e5df9v1q",
+      "route": "surge-1714.rou.xml",
+      "sha": "1fcf62bf67d9dfb4ffed42e59e3c7be6a236e8afa3307259502aae4dad67b2cb"
+    },
+    {
+      "panel": "first",
+      "trace": 1714,
+      "light": "J1",
+      "t": 686,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 690,
+        "J2": 690
+      },
+      "base": "passive-1714-e5df9v1q",
+      "route": "surge-1714.rou.xml",
+      "sha": "1fcf62bf67d9dfb4ffed42e59e3c7be6a236e8afa3307259502aae4dad67b2cb"
+    },
+    {
+      "panel": "first",
+      "trace": 1715,
+      "light": "J1",
+      "t": 668,
+      "arm": "extend",
+      "ends": {
+        "J1": 698
+      },
+      "base": "passive-1715-jn3xyt9d",
+      "route": "surge-1715.rou.xml",
+      "sha": "11eed6a59446b0396b0666b10315fc324660233ddc93d8c4a977ffcb164e1ddc"
+    },
+    {
+      "panel": "first",
+      "trace": 1715,
+      "light": "J1",
+      "t": 668,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 690
+      },
+      "base": "passive-1715-jn3xyt9d",
+      "route": "surge-1715.rou.xml",
+      "sha": "11eed6a59446b0396b0666b10315fc324660233ddc93d8c4a977ffcb164e1ddc"
+    },
+    {
+      "panel": "first",
+      "trace": 1715,
+      "light": "J1",
+      "t": 668,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 690,
+        "J2": 690
+      },
+      "base": "passive-1715-jn3xyt9d",
+      "route": "surge-1715.rou.xml",
+      "sha": "11eed6a59446b0396b0666b10315fc324660233ddc93d8c4a977ffcb164e1ddc"
+    },
+    {
+      "panel": "first",
+      "trace": 1716,
+      "light": "J2",
+      "t": 426,
+      "arm": "extend",
+      "ends": {
+        "J2": 456
+      },
+      "base": "passive-1716-l743ze00",
+      "route": "surge-1716.rou.xml",
+      "sha": "d2778f796f6fc82aa29e4946977337d272e5531182f74a7a457fa8f9a5b375f4"
+    },
+    {
+      "panel": "first",
+      "trace": 1716,
+      "light": "J2",
+      "t": 426,
+      "arm": "early",
+      "ends": {
+        "J1": 436,
+        "J2": 426
+      },
+      "base": "passive-1716-l743ze00",
+      "route": "surge-1716.rou.xml",
+      "sha": "d2778f796f6fc82aa29e4946977337d272e5531182f74a7a457fa8f9a5b375f4"
+    },
+    {
+      "panel": "first",
+      "trace": 1716,
+      "light": "J2",
+      "t": 426,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 436,
+        "J2": 436
+      },
+      "base": "passive-1716-l743ze00",
+      "route": "surge-1716.rou.xml",
+      "sha": "d2778f796f6fc82aa29e4946977337d272e5531182f74a7a457fa8f9a5b375f4"
+    },
+    {
+      "panel": "first",
+      "trace": 1718,
+      "light": "J2",
+      "t": 426,
+      "arm": "extend",
+      "ends": {
+        "J2": 456
+      },
+      "base": "passive-1718-ri55xzff",
+      "route": "surge-1718.rou.xml",
+      "sha": "593cbaf9ed9a08f60cdf566bc1bb1e2842764f9f678786b354716574429d4403"
+    },
+    {
+      "panel": "first",
+      "trace": 1718,
+      "light": "J2",
+      "t": 426,
+      "arm": "early",
+      "ends": {
+        "J1": 436,
+        "J2": 426
+      },
+      "base": "passive-1718-ri55xzff",
+      "route": "surge-1718.rou.xml",
+      "sha": "593cbaf9ed9a08f60cdf566bc1bb1e2842764f9f678786b354716574429d4403"
+    },
+    {
+      "panel": "first",
+      "trace": 1718,
+      "light": "J2",
+      "t": 426,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 436,
+        "J2": 436
+      },
+      "base": "passive-1718-ri55xzff",
+      "route": "surge-1718.rou.xml",
+      "sha": "593cbaf9ed9a08f60cdf566bc1bb1e2842764f9f678786b354716574429d4403"
+    },
+    {
+      "panel": "first",
+      "trace": 1719,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1719-zu98lqa1",
+      "route": "surge-1719.rou.xml",
+      "sha": "93fffcadbc9385860ba7c3280f4df07fcee90ff8e14c2cbcc4678529cfe98d4a"
+    },
+    {
+      "panel": "first",
+      "trace": 1719,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1719-zu98lqa1",
+      "route": "surge-1719.rou.xml",
+      "sha": "93fffcadbc9385860ba7c3280f4df07fcee90ff8e14c2cbcc4678529cfe98d4a"
+    },
+    {
+      "panel": "first",
+      "trace": 1719,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1719-zu98lqa1",
+      "route": "surge-1719.rou.xml",
+      "sha": "93fffcadbc9385860ba7c3280f4df07fcee90ff8e14c2cbcc4678529cfe98d4a"
+    },
+    {
+      "panel": "first",
+      "trace": 1720,
+      "light": "J1",
+      "t": 1132,
+      "arm": "extend",
+      "ends": {
+        "J1": 1162
+      },
+      "base": "passive-1720-h4pzmuic",
+      "route": "surge-1720.rou.xml",
+      "sha": "85919b9fa0595f6c9eb2f294742116d4f2c55838bc627147df5630a35aa5c45d"
+    },
+    {
+      "panel": "first",
+      "trace": 1720,
+      "light": "J1",
+      "t": 1132,
+      "arm": "early",
+      "ends": {
+        "J1": 1132,
+        "J2": 1152
+      },
+      "base": "passive-1720-h4pzmuic",
+      "route": "surge-1720.rou.xml",
+      "sha": "85919b9fa0595f6c9eb2f294742116d4f2c55838bc627147df5630a35aa5c45d"
+    },
+    {
+      "panel": "first",
+      "trace": 1720,
+      "light": "J1",
+      "t": 1132,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1152,
+        "J2": 1152
+      },
+      "base": "passive-1720-h4pzmuic",
+      "route": "surge-1720.rou.xml",
+      "sha": "85919b9fa0595f6c9eb2f294742116d4f2c55838bc627147df5630a35aa5c45d"
+    },
+    {
+      "panel": "first",
+      "trace": 1721,
+      "light": "J2",
+      "t": 1119,
+      "arm": "extend",
+      "ends": {
+        "J2": 1149
+      },
+      "base": "passive-1721-osl0wct1",
+      "route": "surge-1721.rou.xml",
+      "sha": "a84dc8cb78dda458871ba7b664f7e92d89f6a3242cb40fc857a1dc82ecc12cde"
+    },
+    {
+      "panel": "first",
+      "trace": 1721,
+      "light": "J2",
+      "t": 1119,
+      "arm": "early",
+      "ends": {
+        "J1": 1137,
+        "J2": 1119
+      },
+      "base": "passive-1721-osl0wct1",
+      "route": "surge-1721.rou.xml",
+      "sha": "a84dc8cb78dda458871ba7b664f7e92d89f6a3242cb40fc857a1dc82ecc12cde"
+    },
+    {
+      "panel": "first",
+      "trace": 1721,
+      "light": "J2",
+      "t": 1119,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1137,
+        "J2": 1137
+      },
+      "base": "passive-1721-osl0wct1",
+      "route": "surge-1721.rou.xml",
+      "sha": "a84dc8cb78dda458871ba7b664f7e92d89f6a3242cb40fc857a1dc82ecc12cde"
+    },
+    {
+      "panel": "first",
+      "trace": 1722,
+      "light": "J1",
+      "t": 1132,
+      "arm": "extend",
+      "ends": {
+        "J1": 1162
+      },
+      "base": "passive-1722-gwiqisix",
+      "route": "surge-1722.rou.xml",
+      "sha": "577c9fa7be5f77abf376a28b6da3b7e9ea1f360f7da9a2b69d5fb0755b69cb2c"
+    },
+    {
+      "panel": "first",
+      "trace": 1722,
+      "light": "J1",
+      "t": 1132,
+      "arm": "early",
+      "ends": {
+        "J1": 1132,
+        "J2": 1152
+      },
+      "base": "passive-1722-gwiqisix",
+      "route": "surge-1722.rou.xml",
+      "sha": "577c9fa7be5f77abf376a28b6da3b7e9ea1f360f7da9a2b69d5fb0755b69cb2c"
+    },
+    {
+      "panel": "first",
+      "trace": 1722,
+      "light": "J1",
+      "t": 1132,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1152,
+        "J2": 1152
+      },
+      "base": "passive-1722-gwiqisix",
+      "route": "surge-1722.rou.xml",
+      "sha": "577c9fa7be5f77abf376a28b6da3b7e9ea1f360f7da9a2b69d5fb0755b69cb2c"
+    },
+    {
+      "panel": "first",
+      "trace": 1724,
+      "light": "J2",
+      "t": 657,
+      "arm": "extend",
+      "ends": {
+        "J2": 687
+      },
+      "base": "passive-1724-0r6n1svl",
+      "route": "surge-1724.rou.xml",
+      "sha": "dc41b67be662b787482ed7e360d06deff1a3d83ab607e730b252facc527bc34e"
+    },
+    {
+      "panel": "first",
+      "trace": 1724,
+      "light": "J2",
+      "t": 657,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 657
+      },
+      "base": "passive-1724-0r6n1svl",
+      "route": "surge-1724.rou.xml",
+      "sha": "dc41b67be662b787482ed7e360d06deff1a3d83ab607e730b252facc527bc34e"
+    },
+    {
+      "panel": "first",
+      "trace": 1724,
+      "light": "J2",
+      "t": 657,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 668,
+        "J2": 668
+      },
+      "base": "passive-1724-0r6n1svl",
+      "route": "surge-1724.rou.xml",
+      "sha": "dc41b67be662b787482ed7e360d06deff1a3d83ab607e730b252facc527bc34e"
+    },
+    {
+      "panel": "first",
+      "trace": 1725,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1725-1fwi301m",
+      "route": "surge-1725.rou.xml",
+      "sha": "32f8f87bc56a83477b5bd0a68a35fa6f07b9211257cc2dbeeb16ab3aaba6cdfd"
+    },
+    {
+      "panel": "first",
+      "trace": 1725,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1725-1fwi301m",
+      "route": "surge-1725.rou.xml",
+      "sha": "32f8f87bc56a83477b5bd0a68a35fa6f07b9211257cc2dbeeb16ab3aaba6cdfd"
+    },
+    {
+      "panel": "first",
+      "trace": 1725,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1725-1fwi301m",
+      "route": "surge-1725.rou.xml",
+      "sha": "32f8f87bc56a83477b5bd0a68a35fa6f07b9211257cc2dbeeb16ab3aaba6cdfd"
+    },
+    {
+      "panel": "first",
+      "trace": 1726,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1726-71gptrpd",
+      "route": "surge-1726.rou.xml",
+      "sha": "f7d71ce54c246c0846bf5c27c681c343dfffaf00d32bd540c1712372f9563eca"
+    },
+    {
+      "panel": "first",
+      "trace": 1726,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1726-71gptrpd",
+      "route": "surge-1726.rou.xml",
+      "sha": "f7d71ce54c246c0846bf5c27c681c343dfffaf00d32bd540c1712372f9563eca"
+    },
+    {
+      "panel": "first",
+      "trace": 1726,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1726-71gptrpd",
+      "route": "surge-1726.rou.xml",
+      "sha": "f7d71ce54c246c0846bf5c27c681c343dfffaf00d32bd540c1712372f9563eca"
+    },
+    {
+      "panel": "first",
+      "trace": 1728,
+      "light": "J1",
+      "t": 668,
+      "arm": "extend",
+      "ends": {
+        "J1": 698
+      },
+      "base": "passive-1728-m861o4sh",
+      "route": "surge-1728.rou.xml",
+      "sha": "08dc52bda1dd61c58e10617d988d70558717f089d0d635c82215f0ac729c4f58"
+    },
+    {
+      "panel": "first",
+      "trace": 1728,
+      "light": "J1",
+      "t": 668,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 690
+      },
+      "base": "passive-1728-m861o4sh",
+      "route": "surge-1728.rou.xml",
+      "sha": "08dc52bda1dd61c58e10617d988d70558717f089d0d635c82215f0ac729c4f58"
+    },
+    {
+      "panel": "first",
+      "trace": 1728,
+      "light": "J1",
+      "t": 668,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 690,
+        "J2": 690
+      },
+      "base": "passive-1728-m861o4sh",
+      "route": "surge-1728.rou.xml",
+      "sha": "08dc52bda1dd61c58e10617d988d70558717f089d0d635c82215f0ac729c4f58"
+    },
+    {
+      "panel": "first",
+      "trace": 1729,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1729-w4v5h1j6",
+      "route": "surge-1729.rou.xml",
+      "sha": "110a8266346d21fdf11c9b5bbce8bf99f722e182d4ad92c4b1c595e19acf0310"
+    },
+    {
+      "panel": "first",
+      "trace": 1729,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1729-w4v5h1j6",
+      "route": "surge-1729.rou.xml",
+      "sha": "110a8266346d21fdf11c9b5bbce8bf99f722e182d4ad92c4b1c595e19acf0310"
+    },
+    {
+      "panel": "first",
+      "trace": 1729,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1729-w4v5h1j6",
+      "route": "surge-1729.rou.xml",
+      "sha": "110a8266346d21fdf11c9b5bbce8bf99f722e182d4ad92c4b1c595e19acf0310"
+    },
+    {
+      "panel": "first",
+      "trace": 1730,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1730-7gfupuk5",
+      "route": "surge-1730.rou.xml",
+      "sha": "a89985fa8b557001e759b505e7e83746a08b8370110d2ffb5302e779a0cdfd0b"
+    },
+    {
+      "panel": "first",
+      "trace": 1730,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1730-7gfupuk5",
+      "route": "surge-1730.rou.xml",
+      "sha": "a89985fa8b557001e759b505e7e83746a08b8370110d2ffb5302e779a0cdfd0b"
+    },
+    {
+      "panel": "first",
+      "trace": 1730,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1730-7gfupuk5",
+      "route": "surge-1730.rou.xml",
+      "sha": "a89985fa8b557001e759b505e7e83746a08b8370110d2ffb5302e779a0cdfd0b"
+    },
+    {
+      "panel": "first",
+      "trace": 1731,
+      "light": "J1",
+      "t": 324,
+      "arm": "extend",
+      "ends": {
+        "J1": 350
+      },
+      "base": "passive-1731-hehnk5xq",
+      "route": "surge-1731.rou.xml",
+      "sha": "02ed46f627ccceb95d6b49bd18f4f4c1737993d0412f3e0b3ad5ef3ecf3ece4e"
+    },
+    {
+      "panel": "first",
+      "trace": 1731,
+      "light": "J1",
+      "t": 324,
+      "arm": "early",
+      "ends": {
+        "J1": 324,
+        "J2": 327
+      },
+      "base": "passive-1731-hehnk5xq",
+      "route": "surge-1731.rou.xml",
+      "sha": "02ed46f627ccceb95d6b49bd18f4f4c1737993d0412f3e0b3ad5ef3ecf3ece4e"
+    },
+    {
+      "panel": "first",
+      "trace": 1731,
+      "light": "J1",
+      "t": 324,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 327,
+        "J2": 327
+      },
+      "base": "passive-1731-hehnk5xq",
+      "route": "surge-1731.rou.xml",
+      "sha": "02ed46f627ccceb95d6b49bd18f4f4c1737993d0412f3e0b3ad5ef3ecf3ece4e"
+    },
+    {
+      "panel": "first",
+      "trace": 1732,
+      "light": "J2",
+      "t": 657,
+      "arm": "extend",
+      "ends": {
+        "J2": 687
+      },
+      "base": "passive-1732-0zs2nob2",
+      "route": "surge-1732.rou.xml",
+      "sha": "0b2c6ca034fbc72f0d23378fed5965f33ba285716bbf9457b2704b776b32ef85"
+    },
+    {
+      "panel": "first",
+      "trace": 1732,
+      "light": "J2",
+      "t": 657,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 657
+      },
+      "base": "passive-1732-0zs2nob2",
+      "route": "surge-1732.rou.xml",
+      "sha": "0b2c6ca034fbc72f0d23378fed5965f33ba285716bbf9457b2704b776b32ef85"
+    },
+    {
+      "panel": "first",
+      "trace": 1732,
+      "light": "J2",
+      "t": 657,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 668,
+        "J2": 668
+      },
+      "base": "passive-1732-0zs2nob2",
+      "route": "surge-1732.rou.xml",
+      "sha": "0b2c6ca034fbc72f0d23378fed5965f33ba285716bbf9457b2704b776b32ef85"
+    },
+    {
+      "panel": "first",
+      "trace": 1733,
+      "light": "J2",
+      "t": 1647,
+      "arm": "extend",
+      "ends": {
+        "J2": 1677
+      },
+      "base": "passive-1733-1gdqwj2d",
+      "route": "surge-1733.rou.xml",
+      "sha": "69e6380e4b04e9e045b2898dfcee6822766eaabef94174517ce4b1610546012c"
+    },
+    {
+      "panel": "first",
+      "trace": 1733,
+      "light": "J2",
+      "t": 1647,
+      "arm": "early",
+      "ends": {
+        "J1": 1666,
+        "J2": 1647
+      },
+      "base": "passive-1733-1gdqwj2d",
+      "route": "surge-1733.rou.xml",
+      "sha": "69e6380e4b04e9e045b2898dfcee6822766eaabef94174517ce4b1610546012c"
+    },
+    {
+      "panel": "first",
+      "trace": 1733,
+      "light": "J2",
+      "t": 1647,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1666,
+        "J2": 1666
+      },
+      "base": "passive-1733-1gdqwj2d",
+      "route": "surge-1733.rou.xml",
+      "sha": "69e6380e4b04e9e045b2898dfcee6822766eaabef94174517ce4b1610546012c"
+    },
+    {
+      "panel": "first",
+      "trace": 1734,
+      "light": "J1",
+      "t": 668,
+      "arm": "extend",
+      "ends": {
+        "J1": 698
+      },
+      "base": "passive-1734-u4goxute",
+      "route": "surge-1734.rou.xml",
+      "sha": "7eb7762d45ddb2654cf2aa498f66d8e744d2c972cd8faa05e0f90270d590d9a6"
+    },
+    {
+      "panel": "first",
+      "trace": 1734,
+      "light": "J1",
+      "t": 668,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 690
+      },
+      "base": "passive-1734-u4goxute",
+      "route": "surge-1734.rou.xml",
+      "sha": "7eb7762d45ddb2654cf2aa498f66d8e744d2c972cd8faa05e0f90270d590d9a6"
+    },
+    {
+      "panel": "first",
+      "trace": 1734,
+      "light": "J1",
+      "t": 668,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 690,
+        "J2": 690
+      },
+      "base": "passive-1734-u4goxute",
+      "route": "surge-1734.rou.xml",
+      "sha": "7eb7762d45ddb2654cf2aa498f66d8e744d2c972cd8faa05e0f90270d590d9a6"
+    },
+    {
+      "panel": "first",
+      "trace": 1736,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1736-q4w6v3v8",
+      "route": "surge-1736.rou.xml",
+      "sha": "71efd72eb1511d8c17476493e88b4761076ab0ccdb890bce98b2d7e110ecb1e9"
+    },
+    {
+      "panel": "first",
+      "trace": 1736,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1736-q4w6v3v8",
+      "route": "surge-1736.rou.xml",
+      "sha": "71efd72eb1511d8c17476493e88b4761076ab0ccdb890bce98b2d7e110ecb1e9"
+    },
+    {
+      "panel": "first",
+      "trace": 1736,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1736-q4w6v3v8",
+      "route": "surge-1736.rou.xml",
+      "sha": "71efd72eb1511d8c17476493e88b4761076ab0ccdb890bce98b2d7e110ecb1e9"
+    },
+    {
+      "panel": "first",
+      "trace": 1739,
+      "light": "J2",
+      "t": 426,
+      "arm": "extend",
+      "ends": {
+        "J2": 456
+      },
+      "base": "passive-1739-bsyf0y7i",
+      "route": "surge-1739.rou.xml",
+      "sha": "4825ab74b734c7c8050df21fcaa8afa4d2357e646fdf1347d947872337f34c3b"
+    },
+    {
+      "panel": "first",
+      "trace": 1739,
+      "light": "J2",
+      "t": 426,
+      "arm": "early",
+      "ends": {
+        "J1": 436,
+        "J2": 426
+      },
+      "base": "passive-1739-bsyf0y7i",
+      "route": "surge-1739.rou.xml",
+      "sha": "4825ab74b734c7c8050df21fcaa8afa4d2357e646fdf1347d947872337f34c3b"
+    },
+    {
+      "panel": "first",
+      "trace": 1739,
+      "light": "J2",
+      "t": 426,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 436,
+        "J2": 436
+      },
+      "base": "passive-1739-bsyf0y7i",
+      "route": "surge-1739.rou.xml",
+      "sha": "4825ab74b734c7c8050df21fcaa8afa4d2357e646fdf1347d947872337f34c3b"
+    },
+    {
+      "panel": "late",
+      "trace": 1739,
+      "light": "J2",
+      "t": 1086,
+      "arm": "extend",
+      "ends": {
+        "J2": 1116
+      },
+      "base": "passive-1739-bsyf0y7i",
+      "route": "surge-1739.rou.xml",
+      "sha": "4825ab74b734c7c8050df21fcaa8afa4d2357e646fdf1347d947872337f34c3b"
+    },
+    {
+      "panel": "late",
+      "trace": 1739,
+      "light": "J2",
+      "t": 1086,
+      "arm": "early",
+      "ends": {
+        "J1": 1102,
+        "J2": 1086
+      },
+      "base": "passive-1739-bsyf0y7i",
+      "route": "surge-1739.rou.xml",
+      "sha": "4825ab74b734c7c8050df21fcaa8afa4d2357e646fdf1347d947872337f34c3b"
+    },
+    {
+      "panel": "late",
+      "trace": 1739,
+      "light": "J2",
+      "t": 1086,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1102,
+        "J2": 1102
+      },
+      "base": "passive-1739-bsyf0y7i",
+      "route": "surge-1739.rou.xml",
+      "sha": "4825ab74b734c7c8050df21fcaa8afa4d2357e646fdf1347d947872337f34c3b"
+    },
+    {
+      "panel": "first",
+      "trace": 1741,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1741-97mz2ixi",
+      "route": "surge-1741.rou.xml",
+      "sha": "858ed3288af9ed5d766f8d811b849f2d8c68ce77d8e723d7798c107031248f44"
+    },
+    {
+      "panel": "first",
+      "trace": 1741,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1741-97mz2ixi",
+      "route": "surge-1741.rou.xml",
+      "sha": "858ed3288af9ed5d766f8d811b849f2d8c68ce77d8e723d7798c107031248f44"
+    },
+    {
+      "panel": "first",
+      "trace": 1741,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1741-97mz2ixi",
+      "route": "surge-1741.rou.xml",
+      "sha": "858ed3288af9ed5d766f8d811b849f2d8c68ce77d8e723d7798c107031248f44"
+    },
+    {
+      "panel": "first",
+      "trace": 1742,
+      "light": "J2",
+      "t": 1119,
+      "arm": "extend",
+      "ends": {
+        "J2": 1149
+      },
+      "base": "passive-1742-f19u0lpp",
+      "route": "surge-1742.rou.xml",
+      "sha": "dc2dacb68368f601820db00a7cbc842eb9fa9e82c67a6ea9e1422640617fc1f8"
+    },
+    {
+      "panel": "first",
+      "trace": 1742,
+      "light": "J2",
+      "t": 1119,
+      "arm": "early",
+      "ends": {
+        "J1": 1132,
+        "J2": 1119
+      },
+      "base": "passive-1742-f19u0lpp",
+      "route": "surge-1742.rou.xml",
+      "sha": "dc2dacb68368f601820db00a7cbc842eb9fa9e82c67a6ea9e1422640617fc1f8"
+    },
+    {
+      "panel": "first",
+      "trace": 1742,
+      "light": "J2",
+      "t": 1119,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1132,
+        "J2": 1132
+      },
+      "base": "passive-1742-f19u0lpp",
+      "route": "surge-1742.rou.xml",
+      "sha": "dc2dacb68368f601820db00a7cbc842eb9fa9e82c67a6ea9e1422640617fc1f8"
+    },
+    {
+      "panel": "first",
+      "trace": 1743,
+      "light": "J1",
+      "t": 1661,
+      "arm": "extend",
+      "ends": {
+        "J1": 1691
+      },
+      "base": "passive-1743-gy65gnpw",
+      "route": "surge-1743.rou.xml",
+      "sha": "744aa1206f5373d710b4cf7d17f124388bb6e7ed9e3d2a22b4cd134865a47152"
+    },
+    {
+      "panel": "first",
+      "trace": 1743,
+      "light": "J1",
+      "t": 1661,
+      "arm": "early",
+      "ends": {
+        "J1": 1661,
+        "J2": 1680
+      },
+      "base": "passive-1743-gy65gnpw",
+      "route": "surge-1743.rou.xml",
+      "sha": "744aa1206f5373d710b4cf7d17f124388bb6e7ed9e3d2a22b4cd134865a47152"
+    },
+    {
+      "panel": "first",
+      "trace": 1743,
+      "light": "J1",
+      "t": 1661,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1680,
+        "J2": 1680
+      },
+      "base": "passive-1743-gy65gnpw",
+      "route": "surge-1743.rou.xml",
+      "sha": "744aa1206f5373d710b4cf7d17f124388bb6e7ed9e3d2a22b4cd134865a47152"
+    },
+    {
+      "panel": "first",
+      "trace": 1746,
+      "light": "J2",
+      "t": 426,
+      "arm": "extend",
+      "ends": {
+        "J2": 456
+      },
+      "base": "passive-1746-c6wod7yw",
+      "route": "surge-1746.rou.xml",
+      "sha": "75b4fbaa9679bf9d56a53344b9bd5d53bee0b60d3acdc63784a0f9096253e879"
+    },
+    {
+      "panel": "first",
+      "trace": 1746,
+      "light": "J2",
+      "t": 426,
+      "arm": "early",
+      "ends": {
+        "J1": 436,
+        "J2": 426
+      },
+      "base": "passive-1746-c6wod7yw",
+      "route": "surge-1746.rou.xml",
+      "sha": "75b4fbaa9679bf9d56a53344b9bd5d53bee0b60d3acdc63784a0f9096253e879"
+    },
+    {
+      "panel": "first",
+      "trace": 1746,
+      "light": "J2",
+      "t": 426,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 436,
+        "J2": 436
+      },
+      "base": "passive-1746-c6wod7yw",
+      "route": "surge-1746.rou.xml",
+      "sha": "75b4fbaa9679bf9d56a53344b9bd5d53bee0b60d3acdc63784a0f9096253e879"
+    },
+    {
+      "panel": "first",
+      "trace": 1750,
+      "light": "J1",
+      "t": 1132,
+      "arm": "extend",
+      "ends": {
+        "J1": 1162
+      },
+      "base": "passive-1750-tx1wvi5q",
+      "route": "surge-1750.rou.xml",
+      "sha": "026325bfeeaeec9c0054dda4ce885fc418019361654ca8b9541c7a4fadc305ba"
+    },
+    {
+      "panel": "first",
+      "trace": 1750,
+      "light": "J1",
+      "t": 1132,
+      "arm": "early",
+      "ends": {
+        "J1": 1132,
+        "J2": 1152
+      },
+      "base": "passive-1750-tx1wvi5q",
+      "route": "surge-1750.rou.xml",
+      "sha": "026325bfeeaeec9c0054dda4ce885fc418019361654ca8b9541c7a4fadc305ba"
+    },
+    {
+      "panel": "first",
+      "trace": 1750,
+      "light": "J1",
+      "t": 1132,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1152,
+        "J2": 1152
+      },
+      "base": "passive-1750-tx1wvi5q",
+      "route": "surge-1750.rou.xml",
+      "sha": "026325bfeeaeec9c0054dda4ce885fc418019361654ca8b9541c7a4fadc305ba"
+    },
+    {
+      "panel": "first",
+      "trace": 1752,
+      "light": "J2",
+      "t": 789,
+      "arm": "extend",
+      "ends": {
+        "J2": 819
+      },
+      "base": "passive-1752-r7woijrc",
+      "route": "surge-1752.rou.xml",
+      "sha": "ca2ecdc78ace2c112d02a9e166e96b67bb75f3db6b00d012d9d7c418fa0ff471"
+    },
+    {
+      "panel": "first",
+      "trace": 1752,
+      "light": "J2",
+      "t": 789,
+      "arm": "early",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1752-r7woijrc",
+      "route": "surge-1752.rou.xml",
+      "sha": "ca2ecdc78ace2c112d02a9e166e96b67bb75f3db6b00d012d9d7c418fa0ff471"
+    },
+    {
+      "panel": "first",
+      "trace": 1752,
+      "light": "J2",
+      "t": 789,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 789,
+        "J2": 789
+      },
+      "base": "passive-1752-r7woijrc",
+      "route": "surge-1752.rou.xml",
+      "sha": "ca2ecdc78ace2c112d02a9e166e96b67bb75f3db6b00d012d9d7c418fa0ff471"
+    },
+    {
+      "panel": "first",
+      "trace": 1755,
+      "light": "J1",
+      "t": 669,
+      "arm": "extend",
+      "ends": {
+        "J1": 698
+      },
+      "base": "passive-1755-svyr86pt",
+      "route": "surge-1755.rou.xml",
+      "sha": "41d3a86d0acae03bcfd5725f385666c78daf9f3239fe32d27e1233ee9e5a5ad6"
+    },
+    {
+      "panel": "first",
+      "trace": 1755,
+      "light": "J1",
+      "t": 669,
+      "arm": "early",
+      "ends": {
+        "J1": 669,
+        "J2": 690
+      },
+      "base": "passive-1755-svyr86pt",
+      "route": "surge-1755.rou.xml",
+      "sha": "41d3a86d0acae03bcfd5725f385666c78daf9f3239fe32d27e1233ee9e5a5ad6"
+    },
+    {
+      "panel": "first",
+      "trace": 1755,
+      "light": "J1",
+      "t": 669,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 690,
+        "J2": 690
+      },
+      "base": "passive-1755-svyr86pt",
+      "route": "surge-1755.rou.xml",
+      "sha": "41d3a86d0acae03bcfd5725f385666c78daf9f3239fe32d27e1233ee9e5a5ad6"
+    },
+    {
+      "panel": "first",
+      "trace": 1756,
+      "light": "J2",
+      "t": 657,
+      "arm": "extend",
+      "ends": {
+        "J2": 687
+      },
+      "base": "passive-1756-hklq_lk8",
+      "route": "surge-1756.rou.xml",
+      "sha": "d23b3e129ac7692d946f572fe52c343c70d8fbb18dacb2108c73ebf502d5f50c"
+    },
+    {
+      "panel": "first",
+      "trace": 1756,
+      "light": "J2",
+      "t": 657,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 657
+      },
+      "base": "passive-1756-hklq_lk8",
+      "route": "surge-1756.rou.xml",
+      "sha": "d23b3e129ac7692d946f572fe52c343c70d8fbb18dacb2108c73ebf502d5f50c"
+    },
+    {
+      "panel": "first",
+      "trace": 1756,
+      "light": "J2",
+      "t": 657,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 668,
+        "J2": 668
+      },
+      "base": "passive-1756-hklq_lk8",
+      "route": "surge-1756.rou.xml",
+      "sha": "d23b3e129ac7692d946f572fe52c343c70d8fbb18dacb2108c73ebf502d5f50c"
+    },
+    {
+      "panel": "first",
+      "trace": 1757,
+      "light": "J1",
+      "t": 1526,
+      "arm": "extend",
+      "ends": {
+        "J1": 1556
+      },
+      "base": "passive-1757-jspr9a03",
+      "route": "surge-1757.rou.xml",
+      "sha": "1c6b90923b35aacebe462dd77a3c1fe48bfed6ca2299875c3a73d51373ab567d"
+    },
+    {
+      "panel": "first",
+      "trace": 1757,
+      "light": "J1",
+      "t": 1526,
+      "arm": "early",
+      "ends": {
+        "J1": 1526,
+        "J2": 1548
+      },
+      "base": "passive-1757-jspr9a03",
+      "route": "surge-1757.rou.xml",
+      "sha": "1c6b90923b35aacebe462dd77a3c1fe48bfed6ca2299875c3a73d51373ab567d"
+    },
+    {
+      "panel": "first",
+      "trace": 1757,
+      "light": "J1",
+      "t": 1526,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1548,
+        "J2": 1548
+      },
+      "base": "passive-1757-jspr9a03",
+      "route": "surge-1757.rou.xml",
+      "sha": "1c6b90923b35aacebe462dd77a3c1fe48bfed6ca2299875c3a73d51373ab567d"
+    },
+    {
+      "panel": "first",
+      "trace": 1758,
+      "light": "J2",
+      "t": 657,
+      "arm": "extend",
+      "ends": {
+        "J2": 687
+      },
+      "base": "passive-1758-tnhdc3oz",
+      "route": "surge-1758.rou.xml",
+      "sha": "42b62e4057f14b2dba8a4c6a4461a29ba8c15712f006e1fe572592b60c50427f"
+    },
+    {
+      "panel": "first",
+      "trace": 1758,
+      "light": "J2",
+      "t": 657,
+      "arm": "early",
+      "ends": {
+        "J1": 668,
+        "J2": 657
+      },
+      "base": "passive-1758-tnhdc3oz",
+      "route": "surge-1758.rou.xml",
+      "sha": "42b62e4057f14b2dba8a4c6a4461a29ba8c15712f006e1fe572592b60c50427f"
+    },
+    {
+      "panel": "first",
+      "trace": 1758,
+      "light": "J2",
+      "t": 657,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 668,
+        "J2": 668
+      },
+      "base": "passive-1758-tnhdc3oz",
+      "route": "surge-1758.rou.xml",
+      "sha": "42b62e4057f14b2dba8a4c6a4461a29ba8c15712f006e1fe572592b60c50427f"
+    },
+    {
+      "panel": "late",
+      "trace": 1758,
+      "light": "J2",
+      "t": 1350,
+      "arm": "extend",
+      "ends": {
+        "J2": 1380
+      },
+      "base": "passive-1758-tnhdc3oz",
+      "route": "surge-1758.rou.xml",
+      "sha": "42b62e4057f14b2dba8a4c6a4461a29ba8c15712f006e1fe572592b60c50427f"
+    },
+    {
+      "panel": "late",
+      "trace": 1758,
+      "light": "J2",
+      "t": 1350,
+      "arm": "early",
+      "ends": {
+        "J1": 1367,
+        "J2": 1350
+      },
+      "base": "passive-1758-tnhdc3oz",
+      "route": "surge-1758.rou.xml",
+      "sha": "42b62e4057f14b2dba8a4c6a4461a29ba8c15712f006e1fe572592b60c50427f"
+    },
+    {
+      "panel": "late",
+      "trace": 1758,
+      "light": "J2",
+      "t": 1350,
+      "arm": "coordinate",
+      "ends": {
+        "J1": 1367,
+        "J2": 1367
+      },
+      "base": "passive-1758-tnhdc3oz",
+      "route": "surge-1758.rou.xml",
+      "sha": "42b62e4057f14b2dba8a4c6a4461a29ba8c15712f006e1fe572592b60c50427f"
+    }
+  ],
+  "code": "7c2a8e2a5aca726afe2d0f7e12305f4d07fc2dcd3941b721161b4c37f5586965",
+  "base": "832cad4",
+  "workers": 5,
+  "primary": "first legal persistent warning at either light, once per run",
+  "secondary": "later J2 warnings selected retrospectively on failures only"
+}

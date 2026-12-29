@@ -1,0 +1,16 @@
+{
+  "source": {
+    "seconds": 531.5929999999935,
+    "hashes": {
+      "design.json": "40f039ad999d23251c561ebba75396b8751fd57dd263404c407d691cc1b0d2e2",
+      "protocol.json": "322f485b288b6fbfea8b9ba5f29389ab1c79ef156677f4264ab5e2f01edfa05e",
+      "results.json": "925b5f05960b3bbee0007e7d11d7c35534c92612655ea53ac85ee3a095f21ad7"
+    }
+  },
+  "code": "c2cf31628f372a8f043d9d8f68f888e795320b8f09fe8f23f22c4736d528a7a7",
+  "runs": 320,
+  "starts": 58,
+  "scenarios": 80,
+  "collisions": 0,
+  "teleports": 0
+}

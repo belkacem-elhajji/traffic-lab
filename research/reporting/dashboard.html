@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic RL · Five-seed pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#162c3c;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:38px auto}h1{font-size:clamp(28px,5vw,46px);margin:8px 0;letter-spacing:-.045em}
+h2{font-size:21px;margin:0 0 12px}p{margin:6px 0 18px;color:#42596a}strong{font-variant-numeric:tabular-nums}
+small{font-size:12px;letter-spacing:.13em;color:#08776b;font-weight:750}
+section,article{background:white;border:1px solid #dfe6e9;border-radius:14px;padding:22px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}
+label{display:inline-block;font-size:14px;margin:8px 18px 0 0}select{font:inherit;display:block;padding:9px 14px;border:1px solid #b0bec6;border-radius:7px;background:white;color:inherit}
+.bar{margin:15px 0;font-size:14px}.bar div{display:flex;justify-content:space-between}
+meter{width:100%}i{display:block;height:10px;border-radius:3px;background:#95acbc;margin:5px 0}
+.model i{background:#00877a}.model{color:#006459}.muted{font-size:14px;color:#566b79}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #e6eaed;padding:9px}td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto}#warning{padding:10px 15px;border-left:4px solid #c67410;background:#fff2dc}
+</style>
+<main><small>TRAFFIC RL V2 &nbsp; / &nbsp; PHASE 05 &nbsp; / &nbsp; SUMO</small>
+<h1>Five-seed traffic signal pilot</h1>
+<p>Two junctions · 150 training episodes · 12 shared validation traces · 3 baseline controllers</p>
+<p id="warning"></p>
+<label>Measure<select id="measure">
+<option value="mean_delay_s">Mean delay (s)</option><option value="p95_delay_s">95th percentile delay (s)</option>
+<option value="worst_origin_mean_s">Worst origin mean delay (s)</option><option value="completion_pct">Arrived by 1,500 s (%)</option>
+<option value="p95_network_queue">95th percentile queue (vehicles)</option><option value="mean_stopped_s">Stopped time (s)</option>
+<option value="unfinished">Unfinished trips at cutoff</option></select></label>
+<label>Double DQN checkpoint<select id="seed"><option value="all">All five seeds</option></select></label>
+<div id="charts" class="grid"></div><p class="muted" id="caption"></p>
+<section><h2>Paired validation differences</h2>
+<p>Double DQN minus each baseline, averaged across all five seeds. Negative delay differences favor Double DQN. Positive arrival differences favor Double DQN.</p>
+<div class="scroll" id="effects"></div>
+<p class="muted">Exploratory 95% bootstrap intervals resample training seeds and common traffic traces. Each regime has just four traces. Missing delay comparisons indicate an incomplete block. No final test traffic was used.</p></section>
+<section><h2>Training by junction</h2><p>Replay decisions and optimizer updates for each junction. The target network was scheduled to copy the online network every 1,000 updates after initialization.</p><div id="training" class="scroll"></div></section>
+<section><h2>Unfinished runs</h2><div class="scroll" id="failures"></div>
+<p class="muted">The cap is 6,000 simulated seconds. Delay stays blank for any group with an incomplete run. The completion measure includes all scheduled vehicles.</p></section>
+<p class="muted">Python 3.12.16 · SUMO 1.22.0 · PyTorch 2.9.1 CPU · 30–60 s green · 3 s yellow</p>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), fmt=x=>Number(x).toFixed(2);
+const models=['11','23','37','53','71'], regimes=['light','directional','surge'];
+for (const s of models) el('seed').add(new Option('Seed '+s,s));
+const title=s=>s[0].toUpperCase()+s.slice(1);
+function table(id,header,rows){
+ el(id).innerHTML='<table><thead><tr>'+header.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+const fail=data.episodes.filter(x=>x.status!=='ok'), vf=fail.filter(x=>x.split==='validation').length;
+el('warning').textContent=(150-fail.length+vf)+'/150 training runs and '+(96-vf)+'/96 validation runs completed. '+(vf?'Incomplete validation prevents an overall ranking.':'Validation measures feasibility on development traffic.');
+table('training',['Seed','Light','Decisions','Updates','Target copies','Final ε','Censored intervals'],data.agents.map(r=>[r.seed,r.light,r.decisions,r.updates,r.hard_copies,Number(r.epsilon).toFixed(3),r.censored]));
+table('failures',['Stage','Controller','Traffic','Trace','Scheduled','Unfinished'],fail.map(r=>[r.split,r.policy,r.regime,r.demand,r.scheduled,r.unfinished]));
+function draw(){
+ const metric=el('measure').value,s=el('seed').value;
+ el('charts').innerHTML=regimes.map(regime=>{
+  const rows=data.episodes.filter(r=>r.regime===regime&&r.split==='validation');
+  const results=['native','actuated','pressure','ddqn'].map(policy=>{
+   const g=rows.filter(r=>policy==='ddqn'?r.policy.startsWith('ddqn-')&&(s==='all'||r.policy==='ddqn-'+s):r.policy===policy);
+   return g.some(r=>r[metric]==='')?null:g.reduce((a,r)=>a+Number(r[metric]),0)/g.length
+  });
+  const max=metric==='completion_pct'?100:Math.max(...results,1);
+  return '<article><h2>'+title(regime)+'</h2>'+results.map((v,i)=>'<div class="bar '+(i===3?'model':'')+'"><div>'+['Fixed','Actuated','Pressure','Double DQN'][i]+'<strong>'+(v===null?'Incomplete':fmt(v))+'</strong></div><i style="width:'+100*v/max+'%"></i></div>').join('')+'</article>'
+ }).join('');
+ el('caption').textContent=(metric==='completion_pct'?'Higher is better. ':'Lower is better. ')+'Each chart uses its own scale. Every trace receives equal weight.';
+}
+const lookup=(g,p,k)=>{const a=data.effects.find(x=>x.regime===g&&x.baseline===p&&x.metric===k);return a?fmt(a.delta)+' ['+fmt(a.lower)+', '+fmt(a.upper)+']':'—'};
+table('effects',['Traffic','Baseline','Delay (s)','Worst origin (s)','Arrived (pp)'],regimes.flatMap(g=>['native','actuated','pressure'].map(p=>[title(g),p==='native'?'Fixed':title(p),...['mean_delay_s','worst_origin_mean_s','completion_pct'].map(k=>lookup(g,p,k))])));
+el('measure').onchange=el('seed').onchange=draw;draw();
+</script></html>

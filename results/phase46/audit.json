@@ -1,0 +1,14 @@
+{
+  "code": "0e2da7059ff181c0fedc5a8365618d265ca447978b9a5186ef31f6b581d6a8d3",
+  "source": "8de126e242e6d0458a56e5aec1a6f84a81da0e3fb9ecace1557008dc018120c7",
+  "states": 122,
+  "branches": 165,
+  "unfinished": 0,
+  "collisions": 0,
+  "teleports": 0,
+  "hashes": {
+    "outcomes.csv": "8a56aff6e2cdf749ddaf7b33befaad9435867da65b19f27e7b719d13656ae83e",
+    "paired.csv": "abfb625718e40a403923c9902f148e93229a2865e492a2a12965482804c15789",
+    "summary.csv": "0c1a9615454388f3d19aaf0f5036d10d3600ddd6b0923d0f058bfdf135d99b60"
+  }
+}

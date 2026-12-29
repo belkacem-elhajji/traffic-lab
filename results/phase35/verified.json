@@ -1,0 +1,20 @@
+{
+  "trace": 1948,
+  "regime": "surge",
+  "arm": "original",
+  "threshold": 34,
+  "seed": 11948,
+  "route": "surge-1948.rou.xml",
+  "sha": "3e486c3de84ce85e6dadd2cec60c87fa4288beb1088b6dbe9d8669124f322247",
+  "folder": "original-1948-px6v7uho",
+  "hashes": {
+    "manifest.json": "2c5212a3db15682271fdad650b379e54325561e84f1a16a674b5f387b8acb723",
+    "signals.csv": "cc44c5863eeb1efc222175a9860e0219a14cdc21396ef8152d3341aecac5b07c",
+    "queues.csv": "c27e27f80ac737fc52afc335cdc00abae3d6c90fbe8b85c54e948a70bda2a3c5",
+    "trips.xml": "a64072e31f4b1c232c4a335845c13fad1a2a6814515e5568c0be390314d1a3a5",
+    "J1/monitor.csv": "ec0f7da6fba5e932183e05f6ea0d5b5f0b218dd9abf6676267140dc77f810ea7",
+    "J2/monitor.csv": "e33e281995246d93fc0c1754fe73fa6074c45a690eb1f7f903773c270ce7274b",
+    "choices.json": "ebb0af52b1253b9a6bed36840d5fa857d4a9daa8e6d6969a955fb84a029d9849"
+  },
+  "window": "cutoff"
+}

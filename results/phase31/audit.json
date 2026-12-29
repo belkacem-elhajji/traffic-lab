@@ -1,0 +1,18 @@
+{
+  "code": "a859d6589b79f72d7034af2cb0c3588a348fab7c00ed3619ae4dfc836b943e6c",
+  "source": {
+    "seconds": 339.0,
+    "hashes": {
+      "design.json": "1ed47adbd53b1290077bc59aa61fea740a780a5dcc243e7a93401aaa4e8668c6",
+      "protocol.json": "80dc4b57f19792e0c803d930f197b5f876946fc5471838f238c9afbca25a5bcd",
+      "results.json": "869358d804fb63c27bd4f75278115e079d31570faf1e94315b7bb2c526feac18"
+    }
+  },
+  "frequency_matched": true,
+  "overlap": {
+    "(1, 1)": 31,
+    "(0, 0)": 11,
+    "(1, 0)": 10,
+    "(0, 1)": 8
+  }
+}

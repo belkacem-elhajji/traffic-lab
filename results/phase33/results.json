@@ -1,0 +1,56 @@
+[
+  {
+    "trace": 1833,
+    "seed": 11833,
+    "route": "surge-1833.rou.xml",
+    "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+    "arm": "original",
+    "threshold": 34,
+    "folder": "original-1833-jimybsqm",
+    "hashes": {
+      "manifest.json": "ab1380ff2b15c1770f2bfb668142cba159b47e14dc177e6fba54e977bf8be70b",
+      "signals.csv": "9ddf4b745373df7ee7f3e5b566d96b2491f874486d42f4afd6534bde012e2c1f",
+      "queues.csv": "2cea005eda59dfd8c50afe0216d8c5a06c72262a3bfc1c2985075d9ee14663ec",
+      "trips.xml": "de1ee7566fa07049820fe08b0b5b71b3fd817260dd615e64bd3de877773570e8",
+      "J1/monitor.csv": "106b0770236ced31482582a4ab78455a108171e0532e108117bbed9e29a30eba",
+      "J2/monitor.csv": "cf3badc77b4af3454cf27f178b18686ebb74e71fe7b5977199728f91818e014d",
+      "choices.json": "9c756081176cc5f3cfbcf50e5c9e8d024d467502a1858240f37ebc42b32fa12c"
+    }
+  },
+  {
+    "trace": 1833,
+    "seed": 11833,
+    "route": "surge-1833.rou.xml",
+    "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+    "arm": "warning",
+    "threshold": 34,
+    "folder": "warning-1833-8yvfb5f5",
+    "hashes": {
+      "manifest.json": "a2b1e2f8a8e5e293b069531cd237a9c3cbc62bce04bf8c85c6b111631a6321e4",
+      "signals.csv": "d53d43c263a2819e7dc688fedee6278e365a8bfa888141d9b7638be11654df7c",
+      "queues.csv": "aa51020eb010ad34a9521372ccab8033f2a55a060747175fdfa2d376e9e417cc",
+      "trips.xml": "5566c3256cea24170032d18587a4dc52049bce9627f1db63831a9d98f033c948",
+      "J1/monitor.csv": "51f13d9117ab20c3e604facb68acca64bc6c7310e72a63188b56b5bcc956de76",
+      "J2/monitor.csv": "0dc645c91e81ce65edd216c2e12499e17cb7bb152bdd6280ffc3eeec6485f8fd",
+      "choices.json": "3a1cf5e922fc07a00365dfe7d01a272b37f8addaabbe1f029807453d6b09429c"
+    }
+  },
+  {
+    "trace": 1833,
+    "seed": 11833,
+    "route": "surge-1833.rou.xml",
+    "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+    "arm": "traffic",
+    "threshold": 34,
+    "folder": "traffic-1833-sgg1gzs0",
+    "hashes": {
+      "manifest.json": "dc261b6087e1e77747930c2d5d234ef4dc6b4d624f70a97958005272e12cefa9",
+      "signals.csv": "1b3186b4deb5d5c122e3363801488e1cc2728f2ad34c8946ef24994ed31771ab",
+      "queues.csv": "56f0078efff628f4ab801ec0e5af8b1ed7e0d0c30ce24689a0f2a062df97d642",
+      "trips.xml": "2b3c7809e9311b55397450fbb928f376f1b53e34c551e368f94ef8c8dee668b4",
+      "J1/monitor.csv": "19ef8277de304735e304972767dffe1055df494751fa4c18f513aaf8ffdff586",
+      "J2/monitor.csv": "22d2d0e8c9d13db4342773cf104a0f3907dc82563909cb9b8216d0f013091bad",
+      "choices.json": "e92917f9c5d6864ad7a0539e2373b5b3ecb4e3ec469c8a4c429cb092870c6002"
+    }
+  }
+]

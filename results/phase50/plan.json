@@ -1,0 +1,251 @@
+{
+  "cases": [
+    {
+      "trace": 3000,
+      "regime": "light",
+      "route": "light-3000.rou.xml",
+      "sha": "2ce89188dfcbebe87e7417734d34dd6dd8e97e801ccf576e3405d4704e8c3a91"
+    },
+    {
+      "trace": 3001,
+      "regime": "directional",
+      "route": "directional-3001.rou.xml",
+      "sha": "ddb38538b45a53d9ff29734dfa6851bb0438eecb880fe76dc07740018dc66e46"
+    },
+    {
+      "trace": 3002,
+      "regime": "surge",
+      "route": "surge-3002.rou.xml",
+      "sha": "d90b71d3a9b825cbc514c0a1c6e4e7a2b8cd547c9058a5af8ecb25447669b0c1"
+    },
+    {
+      "trace": 3003,
+      "regime": "light",
+      "route": "light-3003.rou.xml",
+      "sha": "d3143f615d5e88d98f0066e175386bc503ca4a8984e66a1b4e31a4c850c54b63"
+    },
+    {
+      "trace": 3004,
+      "regime": "directional",
+      "route": "directional-3004.rou.xml",
+      "sha": "ec62617d50c1e6b236ed327d3c6854c80f14a0d13cf85ec4df0fcb5c662cb4b4"
+    },
+    {
+      "trace": 3005,
+      "regime": "surge",
+      "route": "surge-3005.rou.xml",
+      "sha": "059c1637a296fea7d96d249da798fc955310a6cfcf4e9526127876cf6d0d0d04"
+    },
+    {
+      "trace": 3006,
+      "regime": "light",
+      "route": "light-3006.rou.xml",
+      "sha": "168a98aae47e592e9ff3e2d8884c6ac6bcd4f04db5ef755143bcdbcf638e1b7f"
+    },
+    {
+      "trace": 3007,
+      "regime": "directional",
+      "route": "directional-3007.rou.xml",
+      "sha": "be46bfe3b7ee08d1360dfda07f839ba631c0ca4f57328c664218ab24086e6af6"
+    },
+    {
+      "trace": 3008,
+      "regime": "surge",
+      "route": "surge-3008.rou.xml",
+      "sha": "4573140a7f20036b79b299562cff839d61255c79a7019f7a0b732ea2c0022d5f"
+    },
+    {
+      "trace": 3009,
+      "regime": "light",
+      "route": "light-3009.rou.xml",
+      "sha": "8eee37759a7e961987d64167966a67af761428d87d2d04806a55d7b34e7fc95b"
+    },
+    {
+      "trace": 3010,
+      "regime": "directional",
+      "route": "directional-3010.rou.xml",
+      "sha": "03a906d4439214d39340ffb8fa4e00ca9f48e5c68a67a0d4743d78d203207777"
+    },
+    {
+      "trace": 3011,
+      "regime": "surge",
+      "route": "surge-3011.rou.xml",
+      "sha": "7bf90b081b7bd978f23d498ea160bb16a170d05ca1d32569eab963b0c12c1317"
+    },
+    {
+      "trace": 3012,
+      "regime": "light",
+      "route": "light-3012.rou.xml",
+      "sha": "c8fb91f9767a7ace69f5a63a96fcb52209657fc25962ceea97948a00e6c7971a"
+    },
+    {
+      "trace": 3013,
+      "regime": "directional",
+      "route": "directional-3013.rou.xml",
+      "sha": "1a59d245d5874997ab3dfaff2db5b68977a3a1796b7d65504160ec7a6454ecb5"
+    },
+    {
+      "trace": 3014,
+      "regime": "surge",
+      "route": "surge-3014.rou.xml",
+      "sha": "3cd91143a223358f3f1dd5cbe4922b5cce9dd4d5715b1d7b243b6f697e4fccae"
+    },
+    {
+      "trace": 3015,
+      "regime": "light",
+      "route": "light-3015.rou.xml",
+      "sha": "78cb11096a9f2f0e289654fb4ba00a25ed8f4da65ff122b272778df5e6df3343"
+    },
+    {
+      "trace": 3016,
+      "regime": "directional",
+      "route": "directional-3016.rou.xml",
+      "sha": "7e13df850b60df002ea885fff0fc8fedeb941d4ee3435245d80b2d6386c43c59"
+    },
+    {
+      "trace": 3017,
+      "regime": "surge",
+      "route": "surge-3017.rou.xml",
+      "sha": "a77eb88923e12eee422303b0878d23686603bbfe3df9a416ca1dcce91454c27c"
+    },
+    {
+      "trace": 3018,
+      "regime": "light",
+      "route": "light-3018.rou.xml",
+      "sha": "3e0a76fa1aa6aa3744c5be8a23572c988831e6f8d127b350b7f531816cd4d704"
+    },
+    {
+      "trace": 3019,
+      "regime": "directional",
+      "route": "directional-3019.rou.xml",
+      "sha": "b8ba7c9b36980ac299dba69360af54cc629ca12b37966c65c11e214fdde78bf5"
+    },
+    {
+      "trace": 3020,
+      "regime": "surge",
+      "route": "surge-3020.rou.xml",
+      "sha": "55ec40eb2b6104a90aa834117581e393c922524149477a41898dc21adc2cf983"
+    },
+    {
+      "trace": 3021,
+      "regime": "light",
+      "route": "light-3021.rou.xml",
+      "sha": "6955dde38e5457fd57c00cf471bc5358cc40741dd646227109d97b0416504e4d"
+    },
+    {
+      "trace": 3022,
+      "regime": "directional",
+      "route": "directional-3022.rou.xml",
+      "sha": "bd03de2f6058b2f6806dd3082949dcdedd2969550d2cc2ca1f0e88ddd2addfdc"
+    },
+    {
+      "trace": 3023,
+      "regime": "surge",
+      "route": "surge-3023.rou.xml",
+      "sha": "62cd0071912695b693094a2fe27654c04ccfaf66ba78ace1795072f46d664ab6"
+    }
+  ],
+  "jobs": [
+    [
+      "B",
+      11
+    ],
+    [
+      "B",
+      23
+    ],
+    [
+      "B",
+      37
+    ],
+    [
+      "B",
+      53
+    ],
+    [
+      "B",
+      71
+    ],
+    [
+      "new",
+      11
+    ],
+    [
+      "new",
+      23
+    ],
+    [
+      "new",
+      37
+    ],
+    [
+      "new",
+      53
+    ],
+    [
+      "new",
+      71
+    ],
+    [
+      "hybrid",
+      11
+    ],
+    [
+      "hybrid",
+      23
+    ],
+    [
+      "hybrid",
+      37
+    ],
+    [
+      "hybrid",
+      53
+    ],
+    [
+      "hybrid",
+      71
+    ],
+    [
+      "fixed30",
+      0
+    ],
+    [
+      "scripted",
+      0
+    ],
+    [
+      "actuated",
+      0
+    ],
+    [
+      "pressure",
+      0
+    ],
+    [
+      "graded",
+      0
+    ]
+  ],
+  "weights": {
+    "B11": "dc25b739fe2d5a5733d13f18f3e8571d4e294cfb5a535c767f8c8f278b99f303",
+    "B23": "a80fe22a21a82463b579e7269c265245ac6d39f101d459fa9371563ad6b60b79",
+    "B37": "f310164cd596f5b03a95200c6c0bde1cdf38a9d63dc23929d5727149cf5c4d52",
+    "B53": "04dcf59a903781307ed1314702da631aa1aaffeda39448d16fc08afb9c308242",
+    "B71": "963a7a48f063a1a67c6df5c179aae27444e832a260949c06c6317dcbcee15190",
+    "new11": "42201aa1cf4e7fec5a8f5e2487b534abf6116fb979b42460ab0a9785cd132c6a",
+    "new23": "462298c838e49431c48f55e6b1c08202b567539b105e0c5abefa469fa8f1b794",
+    "new37": "40db203a573b2636f315da64eaf64e279af5136120947284d4d1d4fc4c794e30",
+    "new53": "11b751d1d8f4945456124f14818730c289ec1837f8db5bc0689cba90ae820bc0",
+    "new71": "290c02fe0804ebdc664175abf140e020b03d04cf2dee3c028e017e68d88d00a4",
+    "hybrid11": "dbbf8f779fd3647c4ac3cc8cf19b95bd517f2f0884c59f20230dadf840dde07f",
+    "hybrid23": "f6b87f2d73c2e2c218e0866053fcf2aedbf85c4ba00f1afa6c12d266e7758c04",
+    "hybrid37": "c0bdeb2ccef28fe5e2e611b1ccbda2df5126dee4b6f77910a00be78634a2eecd",
+    "hybrid53": "00c621d33d2e107d2b7a2583021440a1a1d20cc60d78a62ea1734eae58954a42",
+    "hybrid71": "cd34bd0f5d286217d52bf2efc557297e47a52a2121ac964ff7df26b366244547",
+    "graded0": "d4ff31b7d7daf3b2082e7e072f4cf10bdce2c5085342397a4fd3a64e2708cf23"
+  },
+  "torch": "2.9.1+cpu",
+  "protocol": "507892bc85edbe29df201a75100da2383df22ed2cb16a88e58553e6b42db6f04",
+  "code": "d8983f0a977cc422c2a06fa05791520b63ff4c8263212c3da3e8c31aca00cfb4"
+}

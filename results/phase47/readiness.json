@@ -1,0 +1,69 @@
+{
+  "source": "3cb6de83f5967a289cd072814ba1126550c6e8f0825aef04ee4926be1ab2509a",
+  "code": "4b5d4c677b6f50b2b193656fdc14daea8ce5119d99dad116d510143d41be8a14",
+  "checks": [
+    {
+      "trace": 160,
+      "decisions": 94,
+      "eta_samples": 325,
+      "seconds": 1.672,
+      "actions": [
+        94,
+        0,
+        0,
+        0
+      ],
+      "scheduled": 400,
+      "unfinished": 0,
+      "teleports": 0,
+      "collision_samples": 0,
+      "sumo": "SUMO 1.22.0",
+      "python": "3.12.16"
+    },
+    {
+      "trace": 161,
+      "decisions": 186,
+      "eta_samples": 1028,
+      "seconds": 4.516,
+      "actions": [
+        186,
+        0,
+        0,
+        0
+      ],
+      "scheduled": 914,
+      "unfinished": 0,
+      "teleports": 0,
+      "collision_samples": 0,
+      "sumo": "SUMO 1.22.0",
+      "python": "3.12.16"
+    },
+    {
+      "trace": 162,
+      "decisions": 220,
+      "eta_samples": 1767,
+      "seconds": 7.125,
+      "actions": [
+        220,
+        0,
+        0,
+        0
+      ],
+      "scheduled": 1428,
+      "unfinished": 0,
+      "teleports": 0,
+      "collision_samples": 0,
+      "sumo": "SUMO 1.22.0",
+      "python": "3.12.16"
+    }
+  ],
+  "matched": 42,
+  "references": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "parameters": 15261
+}

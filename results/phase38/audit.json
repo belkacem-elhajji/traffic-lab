@@ -1,0 +1,18 @@
+{
+  "base": "0a843f3",
+  "code": "2951f73b357f1f67b431e3482fd0999cec1bc0e51384bdaf4949e5958320ee8c",
+  "arms": [
+    0,
+    5,
+    10,
+    15
+  ],
+  "inputs": {
+    "runs.csv": "7b85bab103dd1bcfef47fba462a3f71b68c312c04d4d7abcfccdcb40d10cbb95",
+    "pending.csv": "b1c8e36df3ac66360264cb36a8f6baf1c5b0033cf31f4141dae60d4da92894c7",
+    "audit.json": "78c8fbd9414fd3899d42337857192a1e34848789f4bfdc0887b00b50e80dc44f",
+    "check.json": "f7c98fc2249a4d4dd12e6050c5a62d1d9879295733304cc9adec7619ff4d1521"
+  },
+  "source": "925b5f05960b3bbee0007e7d11d7c35534c92612655ea53ac85ee3a095f21ad7",
+  "verified": 120
+}

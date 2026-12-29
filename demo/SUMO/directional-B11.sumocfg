@@ -1,0 +1,1 @@
+<configuration><input><net-file value="directional-B11.net.xml" /><route-files value="directional-3001.rou.xml" /></input><time><end value="3220" /></time><processing><time-to-teleport value="-1" /></processing><random_number><seed value="13001" /></random_number></configuration>

@@ -1,0 +1,7 @@
+t,signals,first,false_runs,false_traces
+1578,q down,1578,35,10
+1578,gap one two,1446,27,10
+1578,q down gap one two,1578,7,5
+1611,q down,1611,18,8
+1611,gap one two,1611,18,9
+1611,q down gap one two,1611,0,0

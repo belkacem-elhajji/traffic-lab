@@ -1,0 +1,460 @@
+{
+  "mode": "campaign",
+  "jobs": [
+    [
+      "hybrid",
+      11
+    ],
+    [
+      "hybrid",
+      23
+    ],
+    [
+      "hybrid",
+      37
+    ],
+    [
+      "hybrid",
+      53
+    ],
+    [
+      "hybrid",
+      71
+    ],
+    [
+      "B",
+      11
+    ],
+    [
+      "B",
+      23
+    ],
+    [
+      "B",
+      37
+    ],
+    [
+      "B",
+      53
+    ],
+    [
+      "B",
+      71
+    ],
+    [
+      "fixed30",
+      0
+    ],
+    [
+      "scripted",
+      0
+    ],
+    [
+      "actuated",
+      0
+    ],
+    [
+      "pressure",
+      0
+    ],
+    [
+      "graded",
+      0
+    ]
+  ],
+  "cases": [
+    {
+      "split": "train",
+      "episode": 1,
+      "trace": 1100,
+      "regime": "light",
+      "route": "light-1100.rou.xml",
+      "sha": "40a1634d292672bb6fd90412dca0480f6a1492d44506a199b36985ced4012bad"
+    },
+    {
+      "split": "train",
+      "episode": 2,
+      "trace": 1101,
+      "regime": "directional",
+      "route": "directional-1101.rou.xml",
+      "sha": "cbbae0ec1c84f87f8fbc56fc6ecb9e103caee032800790c7a51b232276918679"
+    },
+    {
+      "split": "train",
+      "episode": 3,
+      "trace": 1102,
+      "regime": "surge",
+      "route": "surge-1102.rou.xml",
+      "sha": "8dd12bfeadc5a487fe919b1213b94f5e85b37dae8bb2da34f3bd9168c6384fd1"
+    },
+    {
+      "split": "train",
+      "episode": 4,
+      "trace": 1103,
+      "regime": "light",
+      "route": "light-1103.rou.xml",
+      "sha": "8b624850fcf7aabb0ec8875169337e34cb2d9e0be1a7d72324ddff245ce79814"
+    },
+    {
+      "split": "train",
+      "episode": 5,
+      "trace": 1104,
+      "regime": "directional",
+      "route": "directional-1104.rou.xml",
+      "sha": "3a300f349cd1abbb24448523cf7e6e45d028cc6bc00794d099e89ebab70462b0"
+    },
+    {
+      "split": "train",
+      "episode": 6,
+      "trace": 1105,
+      "regime": "surge",
+      "route": "surge-1105.rou.xml",
+      "sha": "ccb5c4ab1dd2bae91c3e1b83ba72bc30fbd916bf44fc2c8493c2b0c42b38fb7f"
+    },
+    {
+      "split": "train",
+      "episode": 7,
+      "trace": 1106,
+      "regime": "light",
+      "route": "light-1106.rou.xml",
+      "sha": "641a8044cadc2d8c7f37e3a381be12290a089ec70ec3c5b8293acc26487ac47c"
+    },
+    {
+      "split": "train",
+      "episode": 8,
+      "trace": 1107,
+      "regime": "directional",
+      "route": "directional-1107.rou.xml",
+      "sha": "4540d79dfa200108b015b063608860ef02c69463c1bbf16e6b4253c53e77c21d"
+    },
+    {
+      "split": "train",
+      "episode": 9,
+      "trace": 1108,
+      "regime": "surge",
+      "route": "surge-1108.rou.xml",
+      "sha": "cedf66eb17b47499467713dafb03306c247b5dbb0b6d6fed4c2ee534bc7ea0c0"
+    },
+    {
+      "split": "train",
+      "episode": 10,
+      "trace": 1109,
+      "regime": "light",
+      "route": "light-1109.rou.xml",
+      "sha": "8f4fbfd62ef213c36d467811a6dd26c725ac3d2e3adb5bf47a29b0f6153284d6"
+    },
+    {
+      "split": "train",
+      "episode": 11,
+      "trace": 1110,
+      "regime": "directional",
+      "route": "directional-1110.rou.xml",
+      "sha": "a2f9feee9a10c259d6160b2fd412bacc6126e91887a5d2ba7c70463a3c2f0035"
+    },
+    {
+      "split": "train",
+      "episode": 12,
+      "trace": 1111,
+      "regime": "surge",
+      "route": "surge-1111.rou.xml",
+      "sha": "2e1c8cf3c2248645dcfefd34c6d09a86bd50c027e9f156fe79f67adfceefe7c6"
+    },
+    {
+      "split": "train",
+      "episode": 13,
+      "trace": 1112,
+      "regime": "light",
+      "route": "light-1112.rou.xml",
+      "sha": "d82edc10cb6b6179da30bca46c211f51b469c803b86f745a0411b697833bb4a3"
+    },
+    {
+      "split": "train",
+      "episode": 14,
+      "trace": 1113,
+      "regime": "directional",
+      "route": "directional-1113.rou.xml",
+      "sha": "bce5f7b2cdd8c2e42e36f1205b54c6981309c2540acc1d457da0d17c76959db7"
+    },
+    {
+      "split": "train",
+      "episode": 15,
+      "trace": 1114,
+      "regime": "surge",
+      "route": "surge-1114.rou.xml",
+      "sha": "6c5a9b42b1bb48cc5e5626429a855d5c3582e70b45c0ce3e333f71dcfb0e3456"
+    },
+    {
+      "split": "train",
+      "episode": 16,
+      "trace": 1115,
+      "regime": "light",
+      "route": "light-1115.rou.xml",
+      "sha": "25ce34515713e2b6bc500c6c5ae6aa3ba1fa8b416d33ccff41a3692e2ad5e2ae"
+    },
+    {
+      "split": "train",
+      "episode": 17,
+      "trace": 1116,
+      "regime": "directional",
+      "route": "directional-1116.rou.xml",
+      "sha": "9a82cfd427c7e2a376475ebf291cacb91badc4a0e460a7c4871ca2c0eed231be"
+    },
+    {
+      "split": "train",
+      "episode": 18,
+      "trace": 1117,
+      "regime": "surge",
+      "route": "surge-1117.rou.xml",
+      "sha": "57332cc0e3d35e241ac00d720f3117de09a8a998d774f4f8c2b17caa6a8e26b5"
+    },
+    {
+      "split": "train",
+      "episode": 19,
+      "trace": 1118,
+      "regime": "light",
+      "route": "light-1118.rou.xml",
+      "sha": "b101f7d4be44acdc533d84d173f042beee4776556c795f0bde512ec911ce3042"
+    },
+    {
+      "split": "train",
+      "episode": 20,
+      "trace": 1119,
+      "regime": "directional",
+      "route": "directional-1119.rou.xml",
+      "sha": "9b3d522b65964c22b856a315dd3454447e7537ef37f6d3bda0c278d25354978b"
+    },
+    {
+      "split": "train",
+      "episode": 21,
+      "trace": 1120,
+      "regime": "surge",
+      "route": "surge-1120.rou.xml",
+      "sha": "4b7a89ef85694a323be4a4d2133f98bb8233f162c571cf3573273ebc10409787"
+    },
+    {
+      "split": "train",
+      "episode": 22,
+      "trace": 1121,
+      "regime": "light",
+      "route": "light-1121.rou.xml",
+      "sha": "e1e3c94007a1c7b886b90f44995394521f77e940cc04ca2db8ef1097e9c4989e"
+    },
+    {
+      "split": "train",
+      "episode": 23,
+      "trace": 1122,
+      "regime": "directional",
+      "route": "directional-1122.rou.xml",
+      "sha": "b837db8f111fc996cb426861432ee3482fe25f5e5b4de04d71548007df848ecd"
+    },
+    {
+      "split": "train",
+      "episode": 24,
+      "trace": 1123,
+      "regime": "surge",
+      "route": "surge-1123.rou.xml",
+      "sha": "9654450904fdde180acecd8f7cda4eaaa7d9aa87e73f7e73e2e738fc031f9731"
+    },
+    {
+      "split": "train",
+      "episode": 25,
+      "trace": 1124,
+      "regime": "light",
+      "route": "light-1124.rou.xml",
+      "sha": "15bda26ddc28cbf417b7781e974f53088f9f92a84c729804d6232e2e96c42595"
+    },
+    {
+      "split": "train",
+      "episode": 26,
+      "trace": 1125,
+      "regime": "directional",
+      "route": "directional-1125.rou.xml",
+      "sha": "f4f5ef812f07ff01a44c4b491a173a26679760438605c4254bae3a6a4fe56f17"
+    },
+    {
+      "split": "train",
+      "episode": 27,
+      "trace": 1126,
+      "regime": "surge",
+      "route": "surge-1126.rou.xml",
+      "sha": "6cc66998f5514e87560f66ed720909ab9fad0ff07ab45df9852fa092d3067008"
+    },
+    {
+      "split": "train",
+      "episode": 28,
+      "trace": 1127,
+      "regime": "light",
+      "route": "light-1127.rou.xml",
+      "sha": "f34b678867db28b90c43a965c6c0077442313617e7c084bbad0660906deede55"
+    },
+    {
+      "split": "train",
+      "episode": 29,
+      "trace": 1128,
+      "regime": "directional",
+      "route": "directional-1128.rou.xml",
+      "sha": "a87775a0e1459ef433646890f7d8741de572c76262d9b8ad6137739050dda55f"
+    },
+    {
+      "split": "train",
+      "episode": 30,
+      "trace": 1129,
+      "regime": "surge",
+      "route": "surge-1129.rou.xml",
+      "sha": "a50bba744f7f2468129078ca342b4272a7be8c046203f9ef4a59b4f5fec0d7e1"
+    },
+    {
+      "split": "validation",
+      "episode": 1,
+      "trace": 2600,
+      "regime": "light",
+      "route": "light-2600.rou.xml",
+      "sha": "68487c0fb0437efb9b6c69becf49d38dc189959d25e2af31ab2c5355d77e335a"
+    },
+    {
+      "split": "validation",
+      "episode": 2,
+      "trace": 2601,
+      "regime": "directional",
+      "route": "directional-2601.rou.xml",
+      "sha": "7d5c5637b4230fcdd0280a4f2cb3499ea55b2b75144b523d32651996e6185f81"
+    },
+    {
+      "split": "validation",
+      "episode": 3,
+      "trace": 2602,
+      "regime": "surge",
+      "route": "surge-2602.rou.xml",
+      "sha": "f181b7c7f3e7e235b4f6b9563216df33fe42e5cb298f3756d8b40bcb6268d4dd"
+    },
+    {
+      "split": "validation",
+      "episode": 4,
+      "trace": 2603,
+      "regime": "light",
+      "route": "light-2603.rou.xml",
+      "sha": "0df3fc5b33fcd6fa0686a9feed3fd8d13944459bb2bc78450b51989f8892343d"
+    },
+    {
+      "split": "validation",
+      "episode": 5,
+      "trace": 2604,
+      "regime": "directional",
+      "route": "directional-2604.rou.xml",
+      "sha": "d1d2e9989914a279e6b238d076118d20fb4519f7e865d306298dc53936d4cbac"
+    },
+    {
+      "split": "validation",
+      "episode": 6,
+      "trace": 2605,
+      "regime": "surge",
+      "route": "surge-2605.rou.xml",
+      "sha": "e386e782aa6026c5f5d64022ca4e1bdcb9ed3a322296dde34cafd9d66feb6a70"
+    },
+    {
+      "split": "validation",
+      "episode": 7,
+      "trace": 2606,
+      "regime": "light",
+      "route": "light-2606.rou.xml",
+      "sha": "ac8be92d8be3b1d097955c4dcbefe29522008c4324689d27ba35adea2b1669c2"
+    },
+    {
+      "split": "validation",
+      "episode": 8,
+      "trace": 2607,
+      "regime": "directional",
+      "route": "directional-2607.rou.xml",
+      "sha": "87d9d7d82699fcc69e2bc0d6376a781deab12d72f53c6addc53aa07b580c8583"
+    },
+    {
+      "split": "validation",
+      "episode": 9,
+      "trace": 2608,
+      "regime": "surge",
+      "route": "surge-2608.rou.xml",
+      "sha": "2681c23cebcc03b190d582c7f76de4c780632e4d9b3892c149813bdc5b1f1f50"
+    },
+    {
+      "split": "validation",
+      "episode": 10,
+      "trace": 2609,
+      "regime": "light",
+      "route": "light-2609.rou.xml",
+      "sha": "2b1f17bfb12fe7b2957a80a9bb7bc3c7caf801ad345304ad0d012684dde9d1a9"
+    },
+    {
+      "split": "validation",
+      "episode": 11,
+      "trace": 2610,
+      "regime": "directional",
+      "route": "directional-2610.rou.xml",
+      "sha": "19c8befb9ce6c51317ad6ef27ef2607547063d713c04a900b3ff801fb2c75e79"
+    },
+    {
+      "split": "validation",
+      "episode": 12,
+      "trace": 2611,
+      "regime": "surge",
+      "route": "surge-2611.rou.xml",
+      "sha": "72e2b8e7a170ac5ad4c769a0e7630612cb1bb93954bb405bf8df4717443fad28"
+    }
+  ],
+  "fields": [
+    "green_a_queue",
+    "green_a_moving",
+    "green_a_trend",
+    "green_a_downstream",
+    "green_b_queue",
+    "green_b_moving",
+    "green_b_trend",
+    "green_b_downstream",
+    "red_a_queue",
+    "red_a_moving",
+    "red_a_trend",
+    "red_a_downstream",
+    "red_b_queue",
+    "red_b_moving",
+    "red_b_trend",
+    "red_b_downstream",
+    "pressure",
+    "down_queue",
+    "down_count",
+    "reverse_queue",
+    "peer_green",
+    "peer_red",
+    "pending",
+    "outstanding",
+    "recent_arrivals",
+    "J2",
+    "phase2",
+    "peer_age",
+    "peer_phase0",
+    "peer_phase1",
+    "peer_phase2",
+    "peer_phase3"
+  ],
+  "actions": [
+    0,
+    5,
+    10,
+    15
+  ],
+  "torch": "2.9.1+cpu",
+  "gamma": 0.9995,
+  "updates": 64,
+  "batch": 64,
+  "sync": 200,
+  "workers": 5,
+  "code": {
+    "research/phase49/pilot.py": "275169fba864a97fb84ffa86143be57bc721212ce5c1cbd097be9b4acd69e42c",
+    "research/phase49/agent.py": "f0fdbdc9f17b0436dc5c84079960974b68f312c06f2ff4bcd91b653c0b44e70f",
+    "research/phase40/agent.py": "b5717f6ff03a62d45535b4b5def4a880961efcf7260bf611a44ef1820e22c391",
+    "research/phase41/pilot.py": "54ec9ed27193bd429799a43fddc636f6106e18ab40a4e047165b35188d1eb5c7"
+  },
+  "base": "09c3838",
+  "step": 0.1,
+  "reward": "Phase 41 B",
+  "fairness": "No increases in secondary mean, p95 or unfinished vs B",
+  "primary": "failures first, common-complete delay by regime, check mean and p95 on each origin"
+}

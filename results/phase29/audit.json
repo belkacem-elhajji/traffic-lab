@@ -1,0 +1,13 @@
+{
+  "code": "4b5f554c92dbf7940518043bf2ef4db29239363c2a21a87bb84b21132c24b64c",
+  "source": {
+    "seconds": 177.10899999999674,
+    "hashes": {
+      "design.json": "dbc7b16df3e4e347e6e5588e0f3b7f0c22408af97529d655f607c6397e96a639",
+      "results.json": "8a30effc486508134bf6367d4b4929d68e9b77f9bb78b8f0e2c656dfd709cc9f"
+    }
+  },
+  "runs": 132,
+  "teleports": 0,
+  "collisions": 0
+}

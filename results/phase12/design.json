@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "trace": 2120,
+      "regime": "light",
+      "light": "J1",
+      "phase": 0,
+      "start": 450,
+      "seed": 12120,
+      "route": "light-2120.rou.xml",
+      "sha": "da3f2be4e3f390e8b2e2afa8c37e0eec712ebf37832c9cdc30b903bcf57900cf"
+    },
+    {
+      "trace": 2121,
+      "regime": "directional",
+      "light": "J1",
+      "phase": 0,
+      "start": 450,
+      "seed": 12121,
+      "route": "directional-2121.rou.xml",
+      "sha": "070eab29f538851d882b5f18df14bc3c272d2f60ce9d45bc2da511fbfc2425b6"
+    },
+    {
+      "trace": 2122,
+      "regime": "surge",
+      "light": "J1",
+      "phase": 0,
+      "start": 450,
+      "seed": 12122,
+      "route": "surge-2122.rou.xml",
+      "sha": "898c5ce9ca82bfef2dfc359d081828990fc40bbc20cf9073603396ec60cd997a"
+    },
+    {
+      "trace": 2123,
+      "regime": "light",
+      "light": "J1",
+      "phase": 2,
+      "start": 750,
+      "seed": 12123,
+      "route": "light-2123.rou.xml",
+      "sha": "2facdf52e4906d83c6c5f25a7e4aa970e9334964965b2bcc3e6f76b992180d98"
+    },
+    {
+      "trace": 2124,
+      "regime": "directional",
+      "light": "J1",
+      "phase": 2,
+      "start": 750,
+      "seed": 12124,
+      "route": "directional-2124.rou.xml",
+      "sha": "489d52ecf5c04d9e04e53ca18dd064533321e292ed802953f3d95191f2c7aba4"
+    },
+    {
+      "trace": 2125,
+      "regime": "surge",
+      "light": "J1",
+      "phase": 2,
+      "start": 750,
+      "seed": 12125,
+      "route": "surge-2125.rou.xml",
+      "sha": "6026d279e16155d8d8ac4460c29a47a70d1d033183eb857a2e940d9f02682ba3"
+    },
+    {
+      "trace": 2126,
+      "regime": "light",
+      "light": "J2",
+      "phase": 0,
+      "start": 750,
+      "seed": 12126,
+      "route": "light-2126.rou.xml",
+      "sha": "e01c53f9ed4024caca9d3630ca6a9d19d9111b1b2843f7b26928683a6b0bcd63"
+    },
+    {
+      "trace": 2127,
+      "regime": "directional",
+      "light": "J2",
+      "phase": 0,
+      "start": 750,
+      "seed": 12127,
+      "route": "directional-2127.rou.xml",
+      "sha": "00f34a991db990353f529a543bad61124db97f7c14b205373e8539613dbb7415"
+    },
+    {
+      "trace": 2128,
+      "regime": "surge",
+      "light": "J2",
+      "phase": 0,
+      "start": 750,
+      "seed": 12128,
+      "route": "surge-2128.rou.xml",
+      "sha": "fbd6880733b28b2e55a8eb9cd6bb814d52c4bb44b8b899b59ce09c9f5fe3a8b8"
+    },
+    {
+      "trace": 2129,
+      "regime": "light",
+      "light": "J2",
+      "phase": 2,
+      "start": 450,
+      "seed": 12129,
+      "route": "light-2129.rou.xml",
+      "sha": "6fb705f951cdf9656ee6db391f2bddfb5ece618cca946110b253086b2eb4c9b6"
+    },
+    {
+      "trace": 2130,
+      "regime": "directional",
+      "light": "J2",
+      "phase": 2,
+      "start": 450,
+      "seed": 12130,
+      "route": "directional-2130.rou.xml",
+      "sha": "a11bf63f8024fcb6f14da3874c0c0f5971eb745fd84c1f55e3cdb92aae2438c9"
+    },
+    {
+      "trace": 2131,
+      "regime": "surge",
+      "light": "J2",
+      "phase": 2,
+      "start": 450,
+      "seed": 12131,
+      "route": "surge-2131.rou.xml",
+      "sha": "f823359eeb1e5e8a0a56e092fc20ae77b473dc2ea9b5f73d63b3e79fcdbc09f0"
+    }
+  ],
+  "models": {
+    "phase8-mj18vhrc\\1000\\seed-11-ep-30.pt": "10ed49259d55a4ff5a81f7fd26469a23f101f6419e82e01604ed358d99633b67",
+    "phase8-mj18vhrc\\1000\\seed-23-ep-30.pt": "05233c94420cbda2858d494bb08706566023d9eeb96b274ebe591c3f1c15ed2b",
+    "phase8-mj18vhrc\\1000\\seed-37-ep-30.pt": "3c2ba2b7493bc0574baac2e37287b5ac56a8592d1767ce88cbb922f27b11add2",
+    "phase8-mj18vhrc\\1000\\seed-53-ep-30.pt": "80392299401eb83382e44135904f63a5987d3262354397be2bfc532035f8b93e",
+    "phase8-mj18vhrc\\1000\\seed-71-ep-30.pt": "a4595ad69a6d16693059029cadf8710eb8b2fd8cd02de36d13b8cd9ee96555bb",
+    "phase8-mj18vhrc\\250\\seed-11-ep-30.pt": "08e52e8a2c34c08e330f4b72455de9e12ef14a958e0e86bda0e8be57273c3785",
+    "phase8-mj18vhrc\\250\\seed-23-ep-30.pt": "9169a0aab2366b3e7b003e74d4c1528fddd5d899027abe7aa372de1fc7923c19",
+    "phase8-mj18vhrc\\250\\seed-37-ep-30.pt": "96a90a4b6935a931a19b3dc2bafdf6cc803e39250f46e4e2a95c83202ce244a9",
+    "phase8-mj18vhrc\\250\\seed-53-ep-30.pt": "06073539f3c3256c19bfa82eb1760f0c4044bed2c17eac169718b837dec717ae",
+    "phase8-mj18vhrc\\250\\seed-71-ep-30.pt": "4b106e929d26682780b8de5ae64ee1ab12d2f67b23dd301dccfe8a5779c7aab1",
+    "phase10-sa3b9ayn\\1000\\seed-11-ep-30.pt": "0de3e07766c6433d6dad2ecbb2989387170cc34a445cb3939d4cd8c64e80be98",
+    "phase10-sa3b9ayn\\1000\\seed-23-ep-30.pt": "b8a174fc287e6ea060cc02b0bcc70c51b6b2105f580aafc89c3e2bde2d8d092c",
+    "phase10-sa3b9ayn\\1000\\seed-37-ep-30.pt": "1cabb59b3585b523523588f4dbf9f9f6f6e12e049e42131cca6022bc67e285ff",
+    "phase10-sa3b9ayn\\1000\\seed-53-ep-30.pt": "0fc885e88eadfb151511b932eb7e5449086afb84caf4922583b5d289a0e4839b",
+    "phase10-sa3b9ayn\\1000\\seed-71-ep-30.pt": "73c05c31d62050d59ebd06ea47c2765ed0d64959b2dda901d102638a6c5b3d07",
+    "phase10-sa3b9ayn\\250\\seed-11-ep-30.pt": "41b72eca971deb704c067a928edb5cd0ab312cc23239638e34647a81ddd77f04",
+    "phase10-sa3b9ayn\\250\\seed-23-ep-30.pt": "9352691528836a37a60897a0296c2f63a63a332fa53057eb6f02463330097ddc",
+    "phase10-sa3b9ayn\\250\\seed-37-ep-30.pt": "1ba669413ca0bb1353c42aa4078d28c6cc6529169871afcee8167b8a16964c95",
+    "phase10-sa3b9ayn\\250\\seed-53-ep-30.pt": "5ae2092958c1db7258013ebdf6b3ff948064a4148fd8197df60001774db779f9",
+    "phase10-sa3b9ayn\\250\\seed-71-ep-30.pt": "d77b46d2168dc69fc41cefef5c125eb53d93d976dc81a5accec2a46b101828b6"
+  },
+  "workers": 6,
+  "driver": "d795b32c7e4bbd39335f3dc98480014ed1979d3ec4e4c99bec600fc9264ac3df",
+  "endpoint": "first free decision at or after 120 seconds",
+  "limit": 6000,
+  "criterion": "paired tail and online gap through clearance, exclude censored from return scores"
+}

@@ -1,0 +1,4 @@
+trace,arm,scheduled,trigger,light,t,extra_s,failed,pending,completion_pct,collisions,teleports,J1_onset,J2_onset,gridlock,mean_delay_s,p95_delay_s,mean_stopped_s,worst_origin_mean_s,p95_network_queue,arrived_at_horizon,end_s,unfinished,burden,arrived,active,last_J2_exit,final_J2,halted
+1833,original,1427,0,,,0,1,288,40.084092501751925,0,0,,2648,1,,,,,145,572,6000,430,2030.259985984583,997,142,2647,:J2_11_0=v580_1 :J2_2_0=v835_3 :J2_4_0=v775_5 :J2_8_0=v976_4,138
+1833,warning,1427,1,J2,2637,30,1,288,40.084092501751925,0,0,,2677,1,,,,,145,572,6000,430,2030.2641906096705,997,142,2676,:J2_11_0=v580_1 :J2_2_0=v835_3 :J2_4_0=v775_5 :J2_8_0=v976_4,138
+1833,traffic,1427,1,J1,2141,30,0,0,40.084092501751925,0,0,,,0,1117.6168,2206.08,226.6531,1717.2755,145,572,3689,0,1159.9852838121933,1427,0,3620,,0

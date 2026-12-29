@@ -1,0 +1,18 @@
+{
+  "source": "869358d804fb63c27bd4f75278115e079d31570faf1e94315b7bb2c526feac18",
+  "base": "dc8912f",
+  "script": "7b1a22b95980d31923aee2017b391e9a5934d8faff75836e7d4aef56aa4482ae",
+  "trace": 1833,
+  "seed": 11833,
+  "limit": 6000,
+  "predicted": {
+    "traffic": [
+      2141,
+      "J1"
+    ],
+    "warning": [
+      2637,
+      "J2"
+    ]
+  }
+}

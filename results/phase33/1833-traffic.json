@@ -1,0 +1,18 @@
+{
+  "trace": 1833,
+  "seed": 11833,
+  "route": "surge-1833.rou.xml",
+  "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+  "arm": "traffic",
+  "threshold": 34,
+  "folder": "traffic-1833-sgg1gzs0",
+  "hashes": {
+    "manifest.json": "dc261b6087e1e77747930c2d5d234ef4dc6b4d624f70a97958005272e12cefa9",
+    "signals.csv": "1b3186b4deb5d5c122e3363801488e1cc2728f2ad34c8946ef24994ed31771ab",
+    "queues.csv": "56f0078efff628f4ab801ec0e5af8b1ed7e0d0c30ce24689a0f2a062df97d642",
+    "trips.xml": "2b3c7809e9311b55397450fbb928f376f1b53e34c551e368f94ef8c8dee668b4",
+    "J1/monitor.csv": "19ef8277de304735e304972767dffe1055df494751fa4c18f513aaf8ffdff586",
+    "J2/monitor.csv": "22d2d0e8c9d13db4342773cf104a0f3907dc82563909cb9b8216d0f013091bad",
+    "choices.json": "e92917f9c5d6864ad7a0539e2373b5b3ecb4e3ec469c8a4c429cb092870c6002"
+  }
+}

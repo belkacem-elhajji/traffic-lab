@@ -1,0 +1,35 @@
+{
+  "code": "9d202e03ab3d29ecefe9e853a419347bd75da7705457de8b913bfe713c4f09cf",
+  "source": {
+    "seconds": 302.0940000000119,
+    "hashes": {
+      "design.json": "85fb6aee5be079bdb5d6588cba51af9e7ce595906a5322ac8a7506ce399449e1",
+      "protocol.json": "ba89d30f3a9102a9bb8943c31d957a22dc25a3341aba3786ab8e988e92805504",
+      "results.json": "dbe039657eb7374959b2c23bc6f97b0ff3c470d7098c4abc0199274dea423b27"
+    }
+  },
+  "pairs": 80,
+  "late": 6,
+  "rescued": 0,
+  "new_timeout": 0,
+  "both_timeout": 1,
+  "exact_p": 1.0,
+  "arms": {
+    "cutoff": {
+      "extensions": 45,
+      "failed": 1,
+      "gridlock": 1,
+      "unfinished": 1007,
+      "collisions": 0,
+      "teleports": 0
+    },
+    "full": {
+      "extensions": 51,
+      "failed": 1,
+      "gridlock": 1,
+      "unfinished": 1007,
+      "collisions": 0,
+      "teleports": 0
+    }
+  }
+}

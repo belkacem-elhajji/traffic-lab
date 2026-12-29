@@ -1,0 +1,4 @@
+vehicle,lane,origin,exit,pos,length,occupied_conflicts
+v466_1,:J1_2_0,-E2,E1,3.97,4.07,v1002_0 v457_4
+v457_4,:J1_5_0,-E1,E3,3.97,4.07,v1002_0 v466_1
+v1002_0,:J1_10_0,E0,E1,11.6,14.40,

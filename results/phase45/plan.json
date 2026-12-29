@@ -1,0 +1,279 @@
+{
+  "base": "cf40fba",
+  "code": "54f3b07c2fa0d5a4a0a4fbc41d70f1d0934c418d914d6166a13f93f4e74d001d",
+  "parent": "3c64b9d9096041bfe4c8c95228afbc0d7654d8fa1620f9be0c5881b42cd9bc38",
+  "cases": [
+    {
+      "trace": 2900,
+      "route": "light-2900.rou.xml",
+      "sha": "d8f1892e7a1bbf8610f0a6735b02d21ab2cce6649d5357ffebe1cc3023e8ae19",
+      "panel": "light"
+    },
+    {
+      "trace": 2901,
+      "route": "directional-2901.rou.xml",
+      "sha": "488ed8e537c1b891ce91167fa8cd132fa02cfd346d95a360488756e0a319198e",
+      "panel": "directional"
+    },
+    {
+      "trace": 2902,
+      "route": "surge-2902.rou.xml",
+      "sha": "37c5621eb50f0f21774291c1dc156877a7b1a7a5cbd3d0cf036887e961a3b480",
+      "panel": "surge"
+    },
+    {
+      "trace": 2903,
+      "route": "light-2903.rou.xml",
+      "sha": "e99ae01d32a914d99ce7b13f4dc911f4137285196f6b69f84f9b55ca6f8b7aeb",
+      "panel": "light"
+    },
+    {
+      "trace": 2904,
+      "route": "directional-2904.rou.xml",
+      "sha": "4061597a0637643c8fafa718991acc7787eb98204a83db758ce8d0051a37a451",
+      "panel": "directional"
+    },
+    {
+      "trace": 2905,
+      "route": "surge-2905.rou.xml",
+      "sha": "b1df408e36aa90c39315fe224f3010a55453104eb8826391b62022f32705fa07",
+      "panel": "surge"
+    },
+    {
+      "trace": 2906,
+      "route": "light-2906.rou.xml",
+      "sha": "ef09848c111dd85871c6071a55d5423f19a2fed987cb8dc958db637282b21bf6",
+      "panel": "light"
+    },
+    {
+      "trace": 2907,
+      "route": "directional-2907.rou.xml",
+      "sha": "2282ee24a20ef88a1fa21b88954e8190fceb1f500985d4a1ee9f28c3a2184ff2",
+      "panel": "directional"
+    },
+    {
+      "trace": 2908,
+      "route": "surge-2908.rou.xml",
+      "sha": "de60391fd1b1f2ad88406bbcdbc320614d7a3cbf6d8f6baf621caf3c2f16bc42",
+      "panel": "surge"
+    },
+    {
+      "trace": 2909,
+      "route": "light-2909.rou.xml",
+      "sha": "94935df0d557f30cea8f19199e44489ff1a4c960ce0a3c736abc1f5ed3ee5905",
+      "panel": "light"
+    },
+    {
+      "trace": 2910,
+      "route": "directional-2910.rou.xml",
+      "sha": "c48e705a3698c00fdfd5f4cf4771b1679af2d08d07a50dc647eaf2129d550bb9",
+      "panel": "directional"
+    },
+    {
+      "trace": 2911,
+      "route": "surge-2911.rou.xml",
+      "sha": "bd91e24b0288d3898eae681b6ca43a22c97da6dc4a904616e434aaa1b09aee4c",
+      "panel": "surge"
+    },
+    {
+      "trace": 2912,
+      "route": "light-2912.rou.xml",
+      "sha": "d7be2e55485406226fb0316339b8668446606b4908dc30344bd26cd9d71fa93b",
+      "panel": "light"
+    },
+    {
+      "trace": 2913,
+      "route": "directional-2913.rou.xml",
+      "sha": "c7b7a110f702a97ad45f95f16b6eec6b880ab5928b440c572973b1a117fae75d",
+      "panel": "directional"
+    },
+    {
+      "trace": 2914,
+      "route": "surge-2914.rou.xml",
+      "sha": "e2eb226c73a9fc9b41b5dd9c3dee8047155fecc12257cdc4019df81af15ef77f",
+      "panel": "surge"
+    },
+    {
+      "trace": 2915,
+      "route": "light-2915.rou.xml",
+      "sha": "83b40c125cb46d99d1c20b072dcce9a91f9fce82ea0bb390907b15ca6f950a24",
+      "panel": "light"
+    },
+    {
+      "trace": 2916,
+      "route": "directional-2916.rou.xml",
+      "sha": "6044fc11738d12c36a77caa49bb3cc9cb4af5921b214d470fc5ba2c2b5dfec54",
+      "panel": "directional"
+    },
+    {
+      "trace": 2917,
+      "route": "surge-2917.rou.xml",
+      "sha": "bc89a5a52569bd34303343e4a7c09f2dd17afd27252fc577a0ba06628d528729",
+      "panel": "surge"
+    },
+    {
+      "trace": 2918,
+      "route": "light-2918.rou.xml",
+      "sha": "cda34a2593063a53efa09e8fb681c96ae7b7333672d5e360ba3f007d0430935f",
+      "panel": "light"
+    },
+    {
+      "trace": 2919,
+      "route": "directional-2919.rou.xml",
+      "sha": "5b2e53f5a9f763ae042a7a67d7fe2ce64057084115ae04f1b7ee31163b35148b",
+      "panel": "directional"
+    },
+    {
+      "trace": 2920,
+      "route": "surge-2920.rou.xml",
+      "sha": "7285739227c17d6627f8624cbb4b8aa2a928d3fae39a7fef5a584906e7db4c19",
+      "panel": "surge"
+    },
+    {
+      "trace": 2921,
+      "route": "light-2921.rou.xml",
+      "sha": "28b80ffdbd07f840366b3c3b573085cc2eef12df5ea111f58bb1687afc5e535b",
+      "panel": "light"
+    },
+    {
+      "trace": 2922,
+      "route": "directional-2922.rou.xml",
+      "sha": "1239b5f5549a8f5a61a95ef1f91f7538b36fc55a2063e8e7762351af4a0e236e",
+      "panel": "directional"
+    },
+    {
+      "trace": 2923,
+      "route": "surge-2923.rou.xml",
+      "sha": "c5d361abfba1dce378c5cfbfb7fa573599a5f1ad4f74ed02c2bdfd59f575543a",
+      "panel": "surge"
+    }
+  ],
+  "arms": [
+    [
+      "B",
+      11
+    ],
+    [
+      "B",
+      23
+    ],
+    [
+      "B",
+      37
+    ],
+    [
+      "B",
+      53
+    ],
+    [
+      "B",
+      71
+    ],
+    [
+      "guard",
+      11
+    ],
+    [
+      "guard",
+      23
+    ],
+    [
+      "guard",
+      37
+    ],
+    [
+      "guard",
+      53
+    ],
+    [
+      "guard",
+      71
+    ],
+    [
+      "demand",
+      11
+    ],
+    [
+      "demand",
+      23
+    ],
+    [
+      "demand",
+      37
+    ],
+    [
+      "demand",
+      53
+    ],
+    [
+      "demand",
+      71
+    ],
+    [
+      "pending",
+      11
+    ],
+    [
+      "pending",
+      23
+    ],
+    [
+      "pending",
+      37
+    ],
+    [
+      "pending",
+      53
+    ],
+    [
+      "pending",
+      71
+    ],
+    [
+      "combined",
+      11
+    ],
+    [
+      "combined",
+      23
+    ],
+    [
+      "combined",
+      37
+    ],
+    [
+      "combined",
+      53
+    ],
+    [
+      "combined",
+      71
+    ],
+    [
+      "fixed30",
+      0
+    ],
+    [
+      "scripted",
+      0
+    ],
+    [
+      "actuated",
+      0
+    ],
+    [
+      "pressure",
+      0
+    ]
+  ],
+  "source": "1f94628d2fbdea3eeacdb28a609799941097f605d9b1d7f8768c2643dc33c87b",
+  "workers": 5,
+  "split": "validation",
+  "seed_offset": 10000,
+  "primary": "combined minus B per regime, failures then paired mean delay on shared completions",
+  "signals": "E0 due in last 120s >=18 and >=2x combined E2+E3, or >=10 E0 pending. Veto if either side pending.",
+  "target": "J1 phase 0 age 30 only, switch if phase 2 pressure strictly higher",
+  "guard": "target only with last 120s E0 mean >=12, each J1 side mean <=5 and zero halted now, >=120s between cancellations",
+  "fairness": "E2 and E3 separately, no increase in mean or p95 trip delay or unfinished counts. Report entry and completion. No assumed acceptable penalty.",
+  "reference": "Phase 44 guard, separate demand and pending arms, fixed30, fixed42, actuated and pressure"
+}

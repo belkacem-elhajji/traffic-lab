@@ -1,0 +1,22 @@
+{
+  "code": "c777e9e46d68a10c5a1d2176a4019da0c3bf0a1a2e0142aedddf16155e74178c",
+  "trace": 161,
+  "route": "7cf571c7569db44e81ea4eb92445b65aa9dc1ccf77c9ef6264657e802a31e3f4",
+  "seed": 11,
+  "epsilon": 1,
+  "updates": 0,
+  "counts": [
+    52,
+    35,
+    37,
+    38
+  ],
+  "seconds": 4.625,
+  "unfinished": 0,
+  "hashes": {
+    "manifest.json": "d1292b1042cf80db231e4fda847c0632cd2803a549283da0c2fc9b33182018a5",
+    "signals.csv": "47fb40a98a924d0f665af875e925dbaa1687a7ca81e6d5238eb66dd80f832379",
+    "decisions.json": "dc5c9a6533b97de09877d20c23c2f9f9995d57fde52846ed21d7ea26050aca5e",
+    "trips.xml": "bf07e01388cdeea8c050dec658141346c9ed367f6aef16c942ee7655562d47f1"
+  }
+}

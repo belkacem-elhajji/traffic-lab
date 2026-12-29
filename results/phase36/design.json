@@ -1,0 +1,177 @@
+{
+  "cases": [
+    {
+      "trace": 1833,
+      "light": "J1",
+      "t": 2141,
+      "route": "surge-1833.rou.xml",
+      "sha": "bb05c2d0c8ce62e8f3a1b84aca93869413de5097d92711989af71047b670606b",
+      "reference": "runs/phase33-qfrjxyqq/traffic-1833-sgg1gzs0",
+      "seed": 11833,
+      "focus": true
+    },
+    {
+      "trace": 1840,
+      "light": "J2",
+      "t": 789,
+      "route": "surge-1840.rou.xml",
+      "sha": "d37968e6979b7a65c92a66f5b86d8f1433db6c9503ad450d24474873bc4f39ab",
+      "reference": "runs/phase31-cgjepsnj/warning-1840-3hgzqm9g",
+      "seed": 11840,
+      "focus": true
+    },
+    {
+      "trace": 1834,
+      "light": "J2",
+      "t": 789,
+      "route": "surge-1834.rou.xml",
+      "sha": "41d0fc4ef132ccb091ce79bbd41571c2dfebc90e7272fbf50f207f4f0f8ef937",
+      "reference": "runs/phase31-cgjepsnj/warning-1834-zytm1a05",
+      "seed": 11834,
+      "focus": true
+    },
+    {
+      "trace": 1948,
+      "light": "J2",
+      "t": 789,
+      "route": "surge-1948.rou.xml",
+      "sha": "3e486c3de84ce85e6dadd2cec60c87fa4288beb1088b6dbe9d8669124f322247",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1948-nz2h7grp",
+      "seed": 11948,
+      "focus": true
+    },
+    {
+      "trace": 1943,
+      "light": "J1",
+      "t": 2200,
+      "route": "surge-1943.rou.xml",
+      "sha": "ba8c7c33ee1f5c31b6f0484054f85ba5e852767416c6daf836faa0210b21f066",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1943-zy_tx3zt",
+      "seed": 11943,
+      "focus": true
+    },
+    {
+      "trace": 1905,
+      "light": "J1",
+      "t": 2141,
+      "route": "surge-1905.rou.xml",
+      "sha": "6f401f375ee58f74c57c6a150e8ff01f28a05f8a6e96785e17e25086e7c4eb82",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1905-v3j0e3rb",
+      "seed": 11905,
+      "focus": false
+    },
+    {
+      "trace": 1915,
+      "light": "J1",
+      "t": 2907,
+      "route": "surge-1915.rou.xml",
+      "sha": "0205874234a8029bfeb19f1fef7f4565f55da747161d032b33e875497fcf111b",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1915-x0ctx9_s",
+      "seed": 11915,
+      "focus": false
+    },
+    {
+      "trace": 1925,
+      "light": "J1",
+      "t": 2141,
+      "route": "surge-1925.rou.xml",
+      "sha": "16369cb53e4144ce9382b853d0fc25d8159a929a5cc4ac01708a90c4a4b593dc",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1925-i20mjywa",
+      "seed": 11925,
+      "focus": false
+    },
+    {
+      "trace": 1926,
+      "light": "J2",
+      "t": 2373,
+      "route": "surge-1926.rou.xml",
+      "sha": "4dec2267a024b08c603d22c34ddb406532296867b731a1aff540e183235341ed",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1926-cguwc38i",
+      "seed": 11926,
+      "focus": false
+    },
+    {
+      "trace": 1929,
+      "light": "J1",
+      "t": 3460,
+      "route": "surge-1929.rou.xml",
+      "sha": "7255a523d8e8e0b8ec81814c16095438ba9e8f358e3ce80d404c91e1605f9041",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1929-a09hezut",
+      "seed": 11929,
+      "focus": false
+    },
+    {
+      "trace": 1901,
+      "light": "J1",
+      "t": 1334,
+      "route": "surge-1901.rou.xml",
+      "sha": "f5fd61105afe5ca64fcacc3f2954a3a79410ebaf47ea94d517a02548f8fe23a3",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1901-enyd53rr",
+      "seed": 11901,
+      "focus": false
+    },
+    {
+      "trace": 1907,
+      "light": "J1",
+      "t": 1669,
+      "route": "surge-1907.rou.xml",
+      "sha": "1b825645fa58f5606ab8506e5b303895dcade43325e3d7475cc8b65ff2391265",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1907-82175euw",
+      "seed": 11907,
+      "focus": false
+    },
+    {
+      "trace": 1911,
+      "light": "J1",
+      "t": 1675,
+      "route": "surge-1911.rou.xml",
+      "sha": "3dd4a0eba5a05212c4cfefa5fd42862a5a1c3de3bc2079a410d216074800f7f4",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1911-xl6kwnj_",
+      "seed": 11911,
+      "focus": false
+    },
+    {
+      "trace": 1903,
+      "light": "J2",
+      "t": 789,
+      "route": "surge-1903.rou.xml",
+      "sha": "88db26291d84b88b2f9eab32b81c468026e7c3eb446442ef64c4cbc0db9beb89",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1903-ryizv2m4",
+      "seed": 11903,
+      "focus": false
+    },
+    {
+      "trace": 1908,
+      "light": "J2",
+      "t": 1119,
+      "route": "surge-1908.rou.xml",
+      "sha": "5650c1190c41a519a3b556bdd97a98dbd5fce9352860fd4c7a2317563635cf35",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1908-ar4h_od_",
+      "seed": 11908,
+      "focus": false
+    },
+    {
+      "trace": 1909,
+      "light": "J2",
+      "t": 1581,
+      "route": "surge-1909.rou.xml",
+      "sha": "37b852dd019cb96a6f56663bdaaab0bccfd8c9a51daac72e2f0f7132f77482c6",
+      "reference": "runs/phase34-37r63fkb/full/traffic-1909-nz20mtk7",
+      "seed": 11909,
+      "focus": false
+    }
+  ],
+  "durations": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "base": "81f0c85",
+  "code": "dd947631f46dc294226806873e62cfa29897b2d164a19b9df4ccd4f6edf4f032",
+  "workers": 5,
+  "primary": "clearance and outstanding through 6000",
+  "controls": "other late cases and first three shared per junction"
+}

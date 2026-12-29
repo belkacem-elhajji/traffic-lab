@@ -1,0 +1,85 @@
+{
+  "snapshots": {
+    "0": "d19b8f5c96e4da33988a8096d7d834a5a5315491f83fc7c1c2d993e192b9df4c"
+  },
+  "rows": [
+    {
+      "split": "pilot",
+      "episode": 1,
+      "trace": 160,
+      "regime": "light",
+      "route": "light-160.rou.xml",
+      "sha": "1180f5d1f45c873848ba95ab2b9ff10aad6cc08f41dd2a550550d961e0ed4352",
+      "policy": "new11",
+      "folder": "new11-8qw7tgou",
+      "unfinished": 0,
+      "seconds": 1.672,
+      "decisions": 94,
+      "explored": 0,
+      "epsilon": 0,
+      "before": "6c865b68a55c49215447da865960bf7141f15db8b12c284c78a7dddaf377598f",
+      "after": "6c865b68a55c49215447da865960bf7141f15db8b12c284c78a7dddaf377598f",
+      "updates": 0,
+      "copies": 0,
+      "hashes": {
+        "manifest.json": "39203a3b02a8315978150462060fac8a5a4dfc2152785e3f161ed851a7495c18",
+        "queues.csv": "6ed588729816ca60076e0c1b1846058740ba10d3c30113e3049862edd811b075",
+        "signals.csv": "1546d4f68f7df0e500954334ab13a637c6466353d2d8ae4afe0c5d30fbf61870",
+        "trips.xml": "9477b331cbc6a1ed752ca625f17f1c16504bf7197a7d4d7f71b1803b4eb8cc81",
+        "decisions.json": "edab24fc4f0ea28d43794d74578b04580208c05dad3fbaf4c69e14d74f044321"
+      }
+    },
+    {
+      "split": "pilot",
+      "episode": 2,
+      "trace": 161,
+      "regime": "directional",
+      "route": "directional-161.rou.xml",
+      "sha": "7cf571c7569db44e81ea4eb92445b65aa9dc1ccf77c9ef6264657e802a31e3f4",
+      "policy": "new11",
+      "folder": "new11-uba8e0hh",
+      "unfinished": 0,
+      "seconds": 4.516,
+      "decisions": 186,
+      "explored": 0,
+      "epsilon": 0,
+      "before": "6c865b68a55c49215447da865960bf7141f15db8b12c284c78a7dddaf377598f",
+      "after": "6c865b68a55c49215447da865960bf7141f15db8b12c284c78a7dddaf377598f",
+      "updates": 0,
+      "copies": 0,
+      "hashes": {
+        "manifest.json": "913e573f142ab48b292e4168a4587f0b7a189c7a69d6462caffb7aba8a0f3e7f",
+        "queues.csv": "17523bf0e4622372a557029ee2b62b52f228eaf223f318914af07922e0b2715a",
+        "signals.csv": "1682de5373920c2dddef3f40afa187a0175768b160e3969bfefd8fef177327a4",
+        "trips.xml": "c7f65db562094f39fbcccb8e365ceb41e08b0c64f1cc88a837041fcc0ab70df4",
+        "decisions.json": "d143e1c3df95cfc6931ac699158dd4d236d2919ca8ced7c2f321ed0d28b3fc48"
+      }
+    },
+    {
+      "split": "pilot",
+      "episode": 3,
+      "trace": 162,
+      "regime": "surge",
+      "route": "surge-162.rou.xml",
+      "sha": "40a6bad9632d8252988ea23b2a6f431de12e15a84c9824f9cc432399d43a749b",
+      "policy": "new11",
+      "folder": "new11-x0v4sop9",
+      "unfinished": 0,
+      "seconds": 7.125,
+      "decisions": 220,
+      "explored": 0,
+      "epsilon": 0,
+      "before": "6c865b68a55c49215447da865960bf7141f15db8b12c284c78a7dddaf377598f",
+      "after": "6c865b68a55c49215447da865960bf7141f15db8b12c284c78a7dddaf377598f",
+      "updates": 0,
+      "copies": 0,
+      "hashes": {
+        "manifest.json": "f381538fe1d47702601d811e4b95ef43120eaac2207105697614e4639ab85990",
+        "queues.csv": "e20217f84c5a0fa88ebb1951fe765c463cf44bbdf24eb04aac0d9b145fc6d100",
+        "signals.csv": "84f368155dce839aef82ecf40148c63e419cfcd40493c0e151f04b950e424e7a",
+        "trips.xml": "b8f5089d2846a76966787d35f54d9b3cc823d15e20bee61beaaaee2a9d03b0b9",
+        "decisions.json": "924a928fc62de26c8af508a3620d627c7e710ef4a81133a027a993943150ed03"
+      }
+    }
+  ]
+}

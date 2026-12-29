@@ -1,0 +1,14 @@
+{
+  "code": "d0eadac5184873175a704bb934286f18bc104d41912413436ec0aabc378dcb9d",
+  "source": {
+    "seconds": 192.01600000000326,
+    "hashes": {
+      "design.json": "c6310f59a6a00f41209c699371d16bc8ef41c9668e116d5feeb8634819fa6463",
+      "results.json": "7a656509f417f81c8e3b2722eaeeab164071dfba624b1620c0d522da6207b934",
+      "matches.csv": "c323f4a9c0a4e3e17cec9b4d718f13cda9085c4f95b3ae101266ed1e5067079f"
+    }
+  },
+  "originals": 42,
+  "warnings": 126,
+  "no_warning": 144
+}

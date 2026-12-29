@@ -1,0 +1,16 @@
+regime,baseline,metric,delta,lower,upper
+light,native,mean_delay_s,8.748,6.91,10.581
+light,native,worst_origin_mean_s,13.874,8.615,18.021
+light,native,completion_pct,0.717,-0.06,1.732
+light,actuated,mean_delay_s,9.871,8.578,11.135
+light,actuated,worst_origin_mean_s,15.739,11.891,18.766
+light,actuated,completion_pct,-0.809,-2.223,0.243
+light,pressure,mean_delay_s,15.049,12.901,17.559
+light,pressure,worst_origin_mean_s,17.795,12.617,23.076
+light,pressure,completion_pct,-1.683,-2.87,-0.762
+directional,native,completion_pct,-1.171,-3.199,0.499
+directional,actuated,completion_pct,-3.122,-4.874,-1.14
+directional,pressure,completion_pct,-10.288,-13.096,-8.186
+surge,native,completion_pct,-2.527,-5.588,0.356
+surge,actuated,completion_pct,0.018,-3.217,2.842
+surge,pressure,completion_pct,1.092,-3.806,6.504

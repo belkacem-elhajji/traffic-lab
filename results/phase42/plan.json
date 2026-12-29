@@ -1,0 +1,204 @@
+{
+  "base": "151709f",
+  "code": "c4d6532c901ced49014a5412dab92968b73289d7985c52ef48bf0ccba4cd51c9",
+  "cases": [
+    {
+      "trace": 2601,
+      "route": "directional-2601.rou.xml",
+      "sha": "7d5c5637b4230fcdd0280a4f2cb3499ea55b2b75144b523d32651996e6185f81",
+      "panel": "old"
+    },
+    {
+      "trace": 2604,
+      "route": "directional-2604.rou.xml",
+      "sha": "d1d2e9989914a279e6b238d076118d20fb4519f7e865d306298dc53936d4cbac",
+      "panel": "old"
+    },
+    {
+      "trace": 2607,
+      "route": "directional-2607.rou.xml",
+      "sha": "87d9d7d82699fcc69e2bc0d6376a781deab12d72f53c6addc53aa07b580c8583",
+      "panel": "old"
+    },
+    {
+      "trace": 2610,
+      "route": "directional-2610.rou.xml",
+      "sha": "19c8befb9ce6c51317ad6ef27ef2607547063d713c04a900b3ff801fb2c75e79",
+      "panel": "old"
+    },
+    {
+      "trace": 2640,
+      "route": "directional-2640.rou.xml",
+      "sha": "be854b77b1be7c7178de0258782df6869f7a29ec31736c86da5b4c3aed3abbe6",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2641,
+      "route": "directional-2641.rou.xml",
+      "sha": "238652c892cbce2fa1716b9ed8914759b74ec3f705164bb544c5e09902cfbf5d",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2642,
+      "route": "directional-2642.rou.xml",
+      "sha": "22107a44c7f218f3b735e0d5a00c5a249b07aa66eaab5fd775ba732df9775ba0",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2643,
+      "route": "directional-2643.rou.xml",
+      "sha": "f1e96bd43f12df1e7457314ec9b38e172a662039a924eb44dfef146bd1e5a1fc",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2644,
+      "route": "directional-2644.rou.xml",
+      "sha": "8484d79f31400978d537eacfaa43cf185f5d75fb33687321336df42d82723d0c",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2645,
+      "route": "directional-2645.rou.xml",
+      "sha": "6c865d6a8a75f0a605315681557faa8b2e4deb21e5e9ef4d3edf3af69a7e5ae8",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2646,
+      "route": "directional-2646.rou.xml",
+      "sha": "b5207426df96984f021b721d0a8ce6b5d2b8b4f9ccee6d3c43c8abeb9928bd60",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2647,
+      "route": "directional-2647.rou.xml",
+      "sha": "9dcb7cb282ea3e9d8272b1ed80e66055962030920d8cd37b77c12dd27d40c4c7",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2648,
+      "route": "directional-2648.rou.xml",
+      "sha": "b9061554a565267f75a5bcf71728d59a622588e3ac7b1da592991d490c58d9e1",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2649,
+      "route": "directional-2649.rou.xml",
+      "sha": "e9ea69b6cec94491633c40348e7e087fc1033d0449ae667255da3686b1ae75c3",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2650,
+      "route": "directional-2650.rou.xml",
+      "sha": "a006d9a5723bcab23bf09418185f00a1db9bd6bfc19f5b044f530484ad555141",
+      "panel": "fresh"
+    },
+    {
+      "trace": 2651,
+      "route": "directional-2651.rou.xml",
+      "sha": "c1f5f70735ab107bba225044af302ae1514848ab6f8e94bdaad1a0d7bc9ea1f7",
+      "panel": "fresh"
+    }
+  ],
+  "arms": [
+    [
+      "B",
+      11
+    ],
+    [
+      "B",
+      23
+    ],
+    [
+      "B",
+      37
+    ],
+    [
+      "B",
+      53
+    ],
+    [
+      "B",
+      71
+    ],
+    [
+      "replaceJ1",
+      11
+    ],
+    [
+      "replaceJ1",
+      23
+    ],
+    [
+      "replaceJ1",
+      37
+    ],
+    [
+      "replaceJ1",
+      53
+    ],
+    [
+      "replaceJ1",
+      71
+    ],
+    [
+      "replaceJ2",
+      11
+    ],
+    [
+      "replaceJ2",
+      23
+    ],
+    [
+      "replaceJ2",
+      37
+    ],
+    [
+      "replaceJ2",
+      53
+    ],
+    [
+      "replaceJ2",
+      71
+    ],
+    [
+      "graded",
+      0
+    ],
+    [
+      "binary",
+      0
+    ],
+    [
+      "pressure",
+      0
+    ],
+    [
+      "cap45",
+      0
+    ],
+    [
+      "step5",
+      0
+    ],
+    [
+      "fixed30",
+      0
+    ],
+    [
+      "scripted",
+      0
+    ],
+    [
+      "actuated",
+      0
+    ]
+  ],
+  "source": "1f94628d2fbdea3eeacdb28a609799941097f605d9b1d7f8768c2643dc33c87b",
+  "workers": 5,
+  "split": "validation",
+  "seed_offset": 10000,
+  "primary": "fresh B minus graded, failures then paired mean delay on common complete routes",
+  "graded": "0 for negative current advantage, 5 through 2.5, 10 through 5, 15 above",
+  "sensitivity": "binary sign, 5s reconsideration, 1s cap45 and original pressure",
+  "replacement": "graded at one junction, frozen B at the other"
+}

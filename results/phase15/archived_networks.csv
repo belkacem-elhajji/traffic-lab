@@ -1,0 +1,11 @@
+arm,seed,light,update,observed,switches,vary,varying_clocks,clocks,changes,sensitive
+archived8,11,J1,750,2786,0,0,0,60,0,0
+archived8,11,J2,750,1632,1632,0,0,60,0,0
+archived8,23,J1,750,2786,2786,0,0,60,0,0
+archived8,23,J2,750,1632,1557,1,20,60,145,1
+archived8,37,J1,750,2786,2786,0,0,60,0,0
+archived8,37,J2,750,1632,0,0,0,60,0,0
+archived8,53,J1,750,2786,2786,0,0,60,0,0
+archived8,53,J2,750,1632,1632,0,0,60,0,0
+archived8,71,J1,750,2786,2786,0,0,60,0,0
+archived8,71,J2,750,1632,0,0,0,60,0,0
